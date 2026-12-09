@@ -756,7 +756,8 @@ Warnung: Die Serie konnte nicht im Projekt erfasst werden ({error}). Verwenden S
   <string key="resources.project.summary">{witness}: {pages} Seiten, {mapped} mit XML, {lines} Zeilen</string>
   <string key="dialog.filter.project">Varians-Synchro-Projekt</string>
   <string key="dialog.filter.images">Bilder</string>
-  <string key="viewer.status">{width} × {height} Pixel · Mausrad: Zoom; Ziehen: Verschieben</string>
+  <string key="viewer.status">{width} × {height} Pixel</string>
+  <string key="viewer.view.tip">Mausrad: Zoom; Ziehen: Verschieben; Doppelklick auf eine Zeile: Zoom auf die Zeile.</string>
   <string key="error.tei_alignment.reference_etre_ressource_tei">Die Referenz muss eine importierte TEI-Ressource sein</string>
   <string key="error.tei_alignment.lignes_tei_non_uniques">TEI-Zeilen nicht eindeutig (Seite + Nummer)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Unbekannter Vergleichstextzeuge</string>

@@ -763,7 +763,8 @@ Warning: the batch could not be registered in the project ({error}). Use “Atta
   <string key="resources.project.summary">{witness}: {pages} pages, {mapped} with XML, {lines} lines</string>
   <string key="dialog.filter.project">Varians-Synchro project</string>
   <string key="dialog.filter.images">Images</string>
-  <string key="viewer.status">{width} × {height} pixels · wheel: zoom; drag: move</string>
+  <string key="viewer.status">{width} × {height} pixels</string>
+  <string key="viewer.view.tip">Wheel: zoom; drag: move; double-click a line: zoom on the line.</string>
   <string key="error.tei_alignment.reference_etre_ressource_tei">The reference must be an imported TEI resource</string>
   <string key="error.tei_alignment.lignes_tei_non_uniques">Non-unique TEI lines (page + number)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Unknown target witness</string>

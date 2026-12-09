@@ -756,7 +756,8 @@ Attenzione: non è stato possibile registrare il lotto nel progetto ({error}). D
   <string key="resources.project.summary">{witness}: {pages} pagine, {mapped} con XML, {lines} righe</string>
   <string key="dialog.filter.project">Progetto Varians-Synchro</string>
   <string key="dialog.filter.images">Immagini</string>
-  <string key="viewer.status">{width} × {height} pixel · rotella: zoom; trascinare: spostare</string>
+  <string key="viewer.status">{width} × {height} pixel</string>
+  <string key="viewer.view.tip">Rotella: zoom; trascinare: spostare; doppio clic su una riga: zoom sulla riga.</string>
   <string key="error.tei_alignment.reference_etre_ressource_tei">Il riferimento deve essere una risorsa TEI importata</string>
   <string key="error.tei_alignment.lignes_tei_non_uniques">Righe TEI non univoche (pagina + numero)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Testimone di destinazione sconosciuto</string>

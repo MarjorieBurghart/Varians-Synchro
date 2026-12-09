@@ -756,7 +756,8 @@ rapport_export.json とガイドを参照してください。TEI 校訂版の�
   <string key="resources.project.summary">{witness}：{pages} ページ、XML あり {mapped}、{lines} 行</string>
   <string key="dialog.filter.project">Varians-Synchro プロジェクト</string>
   <string key="dialog.filter.images">画像</string>
-  <string key="viewer.status">{width} × {height} ピクセル · ホイール：ズーム、ドラッグ：移動</string>
+  <string key="viewer.status">{width} × {height} ピクセル</string>
+  <string key="viewer.view.tip">ホイール：ズーム、ドラッグ：移動、行をダブルクリック：その行を拡大。</string>
   <string key="error.tei_alignment.reference_etre_ressource_tei">参照元はインポート済みの TEI 資料である必要があります</string>
   <string key="error.tei_alignment.lignes_tei_non_uniques">TEI の行が一意ではありません（ページ＋番号）</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">比較対象の伝本が不明です</string>

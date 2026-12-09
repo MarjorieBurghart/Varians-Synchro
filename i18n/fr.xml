@@ -763,7 +763,8 @@ Attention : le lot n’a pas pu être rattaché au projet ({error}). Utilisez «
   <string key="resources.project.summary">{witness} : {pages} pages, {mapped} avec XML, {lines} lignes</string>
   <string key="dialog.filter.project">Projet Varians-Synchro</string>
   <string key="dialog.filter.images">Images</string>
-  <string key="viewer.status">{width} × {height} pixels · molette : zoom ; glisser : déplacer</string>
+  <string key="viewer.status">{width} × {height} pixels</string>
+  <string key="viewer.view.tip">Molette : zoom ; glisser : déplacer ; double-clic sur une ligne : zoom sur la ligne.</string>
   <string key="error.tei_alignment.reference_etre_ressource_tei">La référence doit être une ressource TEI importée</string>
   <string key="error.tei_alignment.lignes_tei_non_uniques">Lignes TEI non uniques (page + numéro)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Témoin cible inconnu</string>
