@@ -26,9 +26,19 @@ from .residual_alignment import apply_residual_extensions, suggest_residual_exte
 from .textual_progress import suggest_textual_progress
 from .ui_proposals import ask, line_names, named, ProposalReviewDialog, replaced_machine_groups
 from .ui_reading_order import ReadingOrderDialog
-from .ui_widgets import (_run_modal, QComboBox, QDialog, QLabel, QListWidget, QMessageBox,
+from .ui_widgets import (_run_modal, system_shortcut, QComboBox, QDialog, QLabel, QListWidget, QMessageBox,
                          QPushButton, QTabWidget)
 
+
+
+def pair_window_size(screen_width, screen_height):
+    """Taille de la fenêtre de synchronisation à l'ouverture, d'après la place
+    libre de l'écran : 94 % de la largeur (1170 pixels au plus), 92 % de la
+    hauteur. Jusqu'en V0.8.6.2, la hauteur s'arrêtait à 740 pixels : sous
+    macOS, aux commandes plus hautes, il ne restait presque rien aux images."""
+    width = min(1170, max(450, int(screen_width * .94)))
+    height = min(screen_height, max(320, int(screen_height * .92)))
+    return width, height
 
 class PairDialog(QDialog):
     """Visual-first manual alignment; HTR is optional secondary information."""
@@ -43,8 +53,7 @@ class PairDialog(QDialog):
         # Keep the WHOLE dialog inside the usable screen, including title/taskbars.
         screen = QApplication.primaryScreen()
         bounds = screen.availableGeometry() if screen else None
-        self.resize(min(1170, max(450, int(bounds.width() * .94))) if bounds else 1050,
-                    min(740, max(320, int(bounds.height() * .90))) if bounds else 700)
+        self.resize(*(pair_window_size(bounds.width(), bounds.height()) if bounds else (1050, 700)))
         base = next(w for w in project['witnesses'] if w['id'] == session['reference_witness_id'])
         target = next(w for w in project['witnesses'] if w['id'] == session['target_witness_id'])
         self.left_witness, self.right_witness = base, target
@@ -62,12 +71,25 @@ class PairDialog(QDialog):
         self._build_text_tab()
         self._build_review_list(main)
         self.status = QLabel(); self.status.setWordWrap(True); main.addWidget(self.status)
-        hint = QLabel(tr('alignment.edit.hint'))
-        hint.setWordWrap(True)
-        hint.setMaximumHeight(48)
-        main.addWidget(hint)
+        # The former hint below the status (alignment.edit.hint) said what the
+        # tooltips of « Associer » and « Dissocier » say: its row goes to the
+        # images (V0.8.6.3).
         self.tabs.setMinimumHeight(150)
         self.populate()
+        self._give_room_to_images()
+
+    def _give_room_to_images(self):
+        """The review area below the splitter at its smallest height (bars and
+        a short list), all the rest to the images."""
+        total = sum(self.review_splitter.sizes()) or self.review_splitter.sizeHint().height()
+        review = self._review_area.minimumSizeHint().height()
+        self.review_splitter.setSizes([max(1, total - review), review])
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if not getattr(self, '_review_sized', False) and self.review_splitter.height() > 0:
+            self._review_sized = True
+            self._give_room_to_images()
 
     def _build_actions(self, main):
         """Barre d'actions en haut de la fenêtre et leurs raccourcis."""
@@ -90,10 +112,13 @@ class PairDialog(QDialog):
         self.interpolate_button.clicked.connect(lambda: self.interpolate())
         top.addWidget(self.interpolate_button)
         top.addStretch(1)
-        # The menus (and the TEI search) on a second row: one row did not
-        # fit a laptop screen with Windows fonts (German, Russian).
+        # The menus on a second row: one row did not fit a laptop screen with
+        # Windows fonts (German, Russian). The overlay filter joins them
+        # (V0.8.6.3, one row less above the images); the TEI search, when
+        # there is one, has its own row below.
         top = QHBoxLayout(); main.addLayout(top)
         self._second_row = top
+        actions_row = top
         self.more_actions = QToolButton()
         self.more_actions.setText(tr('alignment.action.more'))
         self.more_actions.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
@@ -115,7 +140,7 @@ class PairDialog(QDialog):
         self.more_menu.addSeparator()
         self.more_menu.addAction(tr('common.close'), self.accept)
         self.more_actions.setMenu(self.more_menu)
-        top.addWidget(self.more_actions)
+        actions_row.addWidget(self.more_actions)
         self.scope_actions = QToolButton()
         self.scope_actions.setObjectName('witnessScopeButton')
         self.scope_actions.setText(tr('scope.menu'))
@@ -125,8 +150,7 @@ class PairDialog(QDialog):
         scope_menu.addAction(tr('scope.ignore'), lambda: self.change_scope(True))
         scope_menu.addAction(tr('scope.restore'), lambda: self.change_scope(False))
         self.scope_actions.setMenu(scope_menu)
-        top.addWidget(self.scope_actions)
-        top.addStretch(1)
+        actions_row.addWidget(self.scope_actions)
         self.assoc_shortcut=QShortcut(QKeySequence('Ctrl+Return'),self)
         self.assoc_shortcut.activated.connect(lambda: self.attach('correspondence'))
         self.assoc_shortcut2=QShortcut(QKeySequence('Ctrl+Enter'),self)
@@ -137,9 +161,10 @@ class PairDialog(QDialog):
 
     def _build_filters(self, main):
         """Consigne, cadres visibles, recherche dans le texte TEI, légende."""
-        title = QLabel(tr('ui.cliquez.sur.une.ligne.deja.liee.pour'))
-        title.setWordWrap(True); main.addWidget(title)
-        filter_row = QHBoxLayout(); main.addLayout(filter_row)
+        # The overlay filter beside the menus; the hint under the colour
+        # legend, in the same label (V0.8.6.3: two rows less above the images).
+        filter_row = self._second_row
+        filter_row.addSpacing(12)
         filter_row.addWidget(QLabel('Cadres visibles :'))
         self.overlay_filter = QComboBox()
         self.overlay_filter.setObjectName('alignmentOverlayFilter')
@@ -152,7 +177,7 @@ class PairDialog(QDialog):
         # do not confuse users with two competing default algorithms.
         filter_row.addStretch(1)
         if self._tei_left or self._tei_right:
-            filter_row = self._second_row        # beside the menus: room enough
+            filter_row = QHBoxLayout(); main.addLayout(filter_row)   # its own row
             filter_row.addWidget(QLabel(tr('tei.visual.search_label')))
             self.tei_search_side = QComboBox()
             if self._tei_left:
@@ -169,6 +194,7 @@ class PairDialog(QDialog):
             next_match = QPushButton(tr('tei.visual.search_next'))
             next_match.clicked.connect(self.next_tei_search)
             filter_row.addWidget(next_match)
+            filter_row.addStretch(1)
         self.overlay_filter.currentIndexChanged.connect(self._update_overlay_filter)
         self.legend = QLabel()
         self.legend.setWordWrap(True)
@@ -178,8 +204,14 @@ class PairDialog(QDialog):
         """Onglets ; le premier : les images des deux témoins côte à côte."""
         from .viewer import LineImagePanel
         self.tabs = QTabWidget()
-        main.addWidget(self.tabs, 1)
+        # Images above, review bar and list below a splitter: the list takes
+        # only the room it needs at first, and can give it to the images.
+        self.review_splitter = QSplitter(Qt.Orientation.Vertical)
+        self.review_splitter.setChildrenCollapsible(False)
+        self.review_splitter.addWidget(self.tabs)
+        main.addWidget(self.review_splitter, 1)
         visual = QWidget(); visual_layout = QVBoxLayout(visual)
+        visual_layout.setContentsMargins(2, 4, 2, 2)        # the tab already frames it
         split = QSplitter(Qt.Orientation.Horizontal)
         self.left_panel = LineImagePanel(self.left_witness, split)
         self.right_panel = LineImagePanel(self.right_witness, split)
@@ -225,7 +257,10 @@ class PairDialog(QDialog):
         # push the primary controls below the monitor's visible area.
         # V0.7.2: fast, ordered human review. Display order never changes
         # project/session storage order or stable correspondence IDs.
-        review_bar = QHBoxLayout(); main.addLayout(review_bar)
+        review_area = QWidget()
+        review_layout = QVBoxLayout(review_area)
+        review_layout.setContentsMargins(0, 0, 0, 0)
+        review_bar = QHBoxLayout(); review_layout.addLayout(review_bar)
         review_bar.addWidget(QLabel(tr('review.queue.label')))
         self.review_filter = QComboBox()
         for key, value in (
@@ -249,7 +284,7 @@ class PairDialog(QDialog):
         review_bar.addWidget(self.validate_review_button)
         review_bar.addStretch(1)
         # Second row: the bar did not fit a laptop screen on one row.
-        review_actions = QHBoxLayout(); main.addLayout(review_actions)
+        review_actions = QHBoxLayout(); review_layout.addLayout(review_actions)
         self.batch_review_button = QPushButton(tr('review.validate.selected'))
         self.batch_review_button.clicked.connect(self.validate_review_selection)
         review_actions.addWidget(self.batch_review_button)
@@ -262,7 +297,7 @@ class PairDialog(QDialog):
         self.revalidate_button.clicked.connect(self.revalidate_selection)
         review_actions.addWidget(self.revalidate_button)
         review_actions.addStretch(1)
-        self.links = QListWidget(); self.links.setMaximumHeight(125)
+        self.links = QListWidget()
         self.links.setMinimumHeight(50)
         self.links.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self._populating_links = False
@@ -270,15 +305,17 @@ class PairDialog(QDialog):
         self.links.itemActivated.connect(lambda _: self.focus_link())        # Entrée
         self.links.currentItemChanged.connect(self._review_focus_changed)
         self.review_filter.currentIndexChanged.connect(lambda _: self.populate())
-        main.addWidget(self.links)
+        review_layout.addWidget(self.links, 1)
+        self.review_splitter.addWidget(review_area)
+        self.review_splitter.setStretchFactor(0, 1)
+        self.review_splitter.setStretchFactor(1, 0)
+        self._review_area = review_area
         # Keyboard shortcuts are attached to the dialog and remain usable
         # while inspecting images. No shortcut validates a whole batch.
-        for seq, handler in (('F8', lambda: self.move_review(1)),
-                             ('Shift+F8', lambda: self.move_review(-1)),
-                             ('Alt+V', self.validate_and_next)):
-            shortcut = QShortcut(QKeySequence(seq), self)
-            shortcut.activated.connect(handler)
-            setattr(self, 'review_shortcut_' + seq.replace('+', '_'), shortcut)
+        for name, action, handler in (('F8', 'review_next', lambda: self.move_review(1)),
+                                      ('Shift_F8', 'review_previous', lambda: self.move_review(-1)),
+                                      ('Alt_V', 'validate_next', self.validate_and_next)):
+            setattr(self, 'review_shortcut_' + name, system_shortcut(action, self, handler))
 
     def open_reading_order(self):
         try:
@@ -380,7 +417,7 @@ class PairDialog(QDialog):
                 widget.item(index).setText(prefix + f"{line['page_label']} · {line['ordinal']:>3}  " +
                                          (line_text[:140] or tr('tei.visual.no_text' if tei_map
                                                                 else 'scope.no_htr')))
-        self.legend.setText(tr('scope.legend'))
+        self.legend.setText(tr('scope.legend') + '\n' + tr('ui.cliquez.sur.une.ligne.deja.liee.pour'))
         state = pair_progress(self.project, self.session)
         self._progress_summary = (
             f"{self.left_witness['id']} : {state['reference_covered']}/{state['reference_total']}" + tr('ui.lignes') +

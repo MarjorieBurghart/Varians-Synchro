@@ -4,7 +4,7 @@ Génération reproductible : `python tools/generate_module_inventory.py` depuis 
 Inspection statique AST : **aucun module applicatif n’est importé ni exécuté**.
 Les numéros de ligne sont ceux de **cette livraison uniquement**.
 
-**57 fichiers Python** dans `varians_synchro/` (dont `__init__.py`).
+**58 fichiers Python** dans `varians_synchro/` (dont `__init__.py`).
 
 ## `varians_synchro/__init__.py` (3 lignes)
 **Dépendances internes observées** : `core`
@@ -24,10 +24,10 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Objet (docstring source)** : Icône de l'application : le logo de Varians-Synchro. Les images de ``icons/`` (à côté de ``run.py``) sont produites à partir du logo (``logo/*.psd``) par ``tools/generate_icons.py``. Ce module ne charge PySide6 qu'à l'appel d'``application_icon`` : il s'importe sans Qt.
 **Fonctions au premier niveau** : `icon_files` (l.17), `application_icon` (l.22), `use_own_taskbar_entry` (l.33)
 
-## `varians_synchro/automatic.py` (172 lignes)
+## `varians_synchro/automatic.py` (189 lignes)
 **Objet (docstring source)** : Conservative, offline, deterministic TEI/HTR line alignment proposals. No generative AI or source modification. Only unassigned intervals are eligible. The sequence matcher detects shared textual spans, projects matched character intervals to physical lines, and NEVER labels interpolation as verified.
 **Dépendances internes observées** : `alignment`, `errors`
-**Fonctions au premier niveau** : `normalize` (l.19), `_concatenate` (l.27), `_free_spans` (l.37), `propose_alignment` (l.45), `apply_proposals` (l.153)
+**Fonctions au premier niveau** : `_kept` (l.22), `normalize` (l.29), `_concatenate` (l.44), `_free_spans` (l.54), `propose_alignment` (l.62), `apply_proposals` (l.170)
 
 ## `varians_synchro/bulk_binding.py` (204 lignes)
 **Objet (docstring source)** : Conservative batch page↔ALTO/PAGE proposals and atomic confirmation. Strong matches use explicit XML imageFilename / unique filename stems. The ordinal fallback is ALWAYS labeled as provisional and requires user approval. No matching operation modifies page order, line IDs or source data.
@@ -88,9 +88,9 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Classes déclarées au premier niveau** : `Section` (l.25), `Hit` (l.34), `Utf16Positions` (l.106)
 **Fonctions au premier niveau** : `fold` (l.43), `query_terms` (l.61), `search` (l.71), `_excerpt` (l.92)
 
-## `varians_synchro/i18n.py` (121 lignes)
+## `varians_synchro/i18n.py` (127 lignes)
 **Objet (docstring source)** : Varians-Synchro localization: XML catalogs, same schema as Varians. The files ``i18n/fr.xml`` and ``i18n/en.xml`` live beside ``run.py``. All UI message values (including the French defaults) come from these files. Application state, source texts, folio labels and manuscripts are NEVER translated.
-**Fonctions au premier niveau** : `_load_one` (l.21), `_parameters` (l.39), `reload_catalogs` (l.43), `available_languages` (l.71), `language_labels` (l.75), `set_language` (l.80), `get_language` (l.87), `tr` (l.91), `is_catalog_text` (l.104), `french` (l.110), `translate_template` (l.117)
+**Fonctions au premier niveau** : `_load_one` (l.23), `_parameters` (l.41), `reload_catalogs` (l.45), `available_languages` (l.73), `language_labels` (l.77), `set_language` (l.82), `get_language` (l.89), `tr` (l.93), `is_catalog_text` (l.110), `french` (l.116), `translate_template` (l.123)
 
 ## `varians_synchro/imaging.py` (432 lignes)
 **Objet (docstring source)** : IIIF/local page registry, ALTO-to-page mapping, export for external HTR. Images and ALTO are immutable external inputs. An export is a temporary working copy.
@@ -185,6 +185,10 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `app_icon`, `core`, `i18n`, `physical_alignment`, `project_state`, `ui_main_window`, `varians_export`, `varians_project_export`
 **Fonctions au premier niveau** : `frozen` (l.42), `_data_folder` (l.47), `_translations` (l.54), `_help` (l.80), `_resources` (l.88), `_project` (l.98), `_alignment` (l.115), `_window` (l.134), `run` (l.165)
 
+## `varians_synchro/shortcuts.py` (131 lignes)
+**Objet (docstring source)** : Raccourcis clavier selon le système (V0.8.6.3), sans Qt, comme dans Varians. Sur macOS, Qt fait de « Ctrl » la touche ⌘ (Commande) : « Ctrl+S » y est ⌘S. Restent deux difficultés, que ce module règle : - les touches F1 à F12 demandent la touche fn sur la plupart des Mac, et certains portables n'en ont pas : l'aide (F1), la recherche dans l'aide (F3, Maj+F3) et le parcours des groupes à vérifier (F8, Maj+F8) reçoivent un équivalent (⌘?, ⌘G et ⇧⌘G, ⌘↓ et ⌘↑) ; - ⌥ + lettre y tape un caractère (⌥V : « √ ») : « Valider et suivant » (Alt+V) reçoit ⌥⌘V. ``sequences(action)`` donne les séquences d'une action, au format portable de ``QKeySequence`` (
+**Fonctions au premier niveau** : `is_mac` (l.41), `sequences` (l.45), `_canonical` (l.73), `_mac_text` (l.87), `_replace` (l.97), `display` (l.105), `display_html` (l.117)
+
 ## `varians_synchro/spyder_launch.py` (82 lignes)
 **Objet (docstring source)** : Safe Spyder entrypoint: start the Qt GUI in a separate Python process. No Qt imports are permitted here. A single Spyder kernel may load a different Qt binding or platform plugin; creating Qt widgets in that same native process can terminate the kernel without raising a Python exception.
 **Fonctions au premier niveau** : `in_spyder_kernel` (l.20), `isolated_environment` (l.42), `log_directory` (l.53), `launch_isolated` (l.63)
@@ -209,11 +213,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `bulk_binding`, `errors`, `i18n`, `ui_widgets`
 **Classes déclarées au premier niveau** : `ProtectedBindingComboBox` (l.14), `BatchBindingDialog` (l.26)
 
-## `varians_synchro/ui_help.py` (292 lignes)
+## `varians_synchro/ui_help.py` (293 lignes)
 **Objet (docstring source)** : Aide intégrée de Varians-Synchro : le guide ``help/<langue>.html`` affiché dans une fenêtre du logiciel (et non plus un fichier ouvert par une autre application). La fenêtre n'est pas modale : on lit l'aide en travaillant. ``open_help`` en garde une par fenêtre parente ; ouverte depuis la fenêtre de synchronisation (elle-même modale), elle en est l'enfant et reste donc utilisable. Recherche reprise de Varians (``help_search``) : un champ (Ctrl+F), la liste des sections qui contiennent tous les mots, avec un extrait, et les occurrences surlignées, parcourues par ◀ ▶ (F3, Maj+F3). Le sommaire, fait de liens, n'est pas une section.
-**Dépendances internes observées** : `error_log_ui`, `errors`, `help_search`, `i18n`, `ui_widgets`
-**Classes déclarées au premier niveau** : `HelpDialog` (l.41)
-**Fonctions au premier niveau** : `help_path` (l.31), `open_help` (l.274)
+**Dépendances internes observées** : `error_log_ui`, `errors`, `help_search`, `i18n`, `shortcuts`, `ui_widgets`
+**Classes déclarées au premier niveau** : `HelpDialog` (l.42)
+**Fonctions au premier niveau** : `help_path` (l.32), `open_help` (l.275)
 
 ## `varians_synchro/ui_main_window.py` (729 lignes)
 **Objet (docstring source)** : Fenêtre principale de Varians-Synchro : projet et témoins, pages, synchronisation, avancement et exports.
@@ -225,10 +229,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `errors`, `hd_registry`, `i18n`, `imaging`, `page_management`, `page_order`, `physical_alignment`, `reading_stream`, `ui_batch_binding`, `ui_widgets`, `viewer`
 **Classes déclarées au premier niveau** : `DraggablePagesList` (l.27), `HDDownloadThread` (l.40), `HTRExportThread` (l.77), `PagesDialog` (l.102)
 
-## `varians_synchro/ui_pair.py` (972 lignes)
+## `varians_synchro/ui_pair.py` (1009 lignes)
 **Objet (docstring source)** : Fenêtre « Synchronisation visuelle entre témoins » : groupes de lignes de deux témoins, propositions, révision rapide et revalidation.
 **Dépendances internes observées** : `correspondence_navigation`, `errors`, `exceptions`, `i18n`, `interpolation`, `line_scope`, `overlay_filters`, `physical_alignment`, `rapid_review`, `reading_stream`, `residual_alignment`, `tei_binding`, `textual_progress`, `ui_proposals`, `ui_reading_order`, `ui_widgets`, `viewer`
-**Classes déclarées au premier niveau** : `PairDialog` (l.33)
+**Classes déclarées au premier niveau** : `PairDialog` (l.43)
+**Fonctions au premier niveau** : `pair_window_size` (l.34)
 
 ## `varians_synchro/ui_proposals.py` (88 lignes)
 **Objet (docstring source)** : Fenêtre où l'on choisit, parmi des propositions calculées, celles à enregistrer ; outils communs aux fenêtres de propositions de la synchronisation (HTR–HTR, progression textuelle, interpolation géométrique, lignes résiduelles). La fenêtre ne fait que montrer et sélectionner : chaque appelant garde ses vérifications, ses confirmations et son enregistrement (``add_buttons``).
@@ -256,11 +261,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `errors`, `i18n`, `tei_binding`, `tei_visual`, `ui_widgets`, `viewer`
 **Classes déclarées au premier niveau** : `TEILineFetchThread` (l.23), `TEIReviewCard` (l.39), `TEIPhysicalBindingDialog` (l.164)
 
-## `varians_synchro/ui_widgets.py` (407 lignes)
+## `varians_synchro/ui_widgets.py` (417 lignes)
 **Objet (docstring source)** : Widgets Qt qui traduisent leurs textes, ouverture modale d'une fenêtre et appels différés liés à une fenêtre. Les fenêtres de l'interface utilisent ces classes à la place de celles de PySide6 : un texte passé à ``QLabel``, ``setWindowTitle`` ou ``QMessageBox.warning`` est une clé de traduction (ou un texte français connu des catalogues) et s'affiche dans la langue choisie. Sous macOS, deux comportements de Qt sont compensés ici : le titre d'une boîte de message, que Qt n'y affiche pas, en devient le message principal (``set_alert_texts``) ; Entrée ouvre l'élément choisi d'une liste, ce que Qt n'y fait pas (``_ReturnOpens``).
-**Dépendances internes observées** : `i18n`
-**Classes déclarées au premier niveau** : `QLabel` (l.182), `QPushButton` (l.198), `_ReturnOpens` (l.212), `QListWidget` (l.229), `QComboBox` (l.237), `QTabWidget` (l.244), `QTreeWidget` (l.249), `QDialog` (l.257), `QMainWindow` (l.316), `QMessageBox` (l.368), `QInputDialog` (l.389), `QFileDialog` (l.398)
-**Fonctions au premier niveau** : `_run_modal` (l.29), `call_soon` (l.41), `start_detached` (l.60), `install_qt_translation` (l.101), `fit_to_screen` (l.123), `_stop_detached_threads` (l.136), `_text_format` (l.142), `plain_tip` (l.153), `page_image_reader_ok` (l.165), `decode_page_image` (l.170), `on_macos` (l.207), `title_of` (l.324), `set_alert_texts` (l.330), `message_box` (l.346), `_answer` (l.359)
+**Dépendances internes observées** : `i18n`, `shortcuts`
+**Classes déclarées au premier niveau** : `QLabel` (l.193), `QPushButton` (l.209), `_ReturnOpens` (l.223), `QListWidget` (l.240), `QComboBox` (l.248), `QTabWidget` (l.255), `QTreeWidget` (l.260), `QDialog` (l.268), `QMainWindow` (l.326), `QMessageBox` (l.378), `QInputDialog` (l.399), `QFileDialog` (l.408)
+**Fonctions au premier niveau** : `_run_modal` (l.30), `call_soon` (l.42), `start_detached` (l.61), `install_qt_translation` (l.102), `fit_to_screen` (l.124), `_stop_detached_threads` (l.137), `_text_format` (l.143), `plain_tip` (l.154), `page_image_reader_ok` (l.166), `decode_page_image` (l.171), `system_shortcut` (l.183), `on_macos` (l.218), `title_of` (l.334), `set_alert_texts` (l.340), `message_box` (l.356), `_answer` (l.369)
 
 ## `varians_synchro/validation.py` (193 lignes)
 **Objet (docstring source)** : Read-only V0.7.4 preflight for documentary streams and physical pairs. The audit NEVER repairs historical links, guesses an omission, or modifies data. Warnings may reflect unavailable external resources on a different workstation. Hard errors mark contradictions that must not be silently treated as reliable.
@@ -277,10 +282,10 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `core`, `errors`, `hd_registry`, `tei_binding`, `varians_export`, `witness_ids`
 **Fonctions au premier niveau** : `_varians_safe_id` (l.34), `_source_path` (l.39), `_relative_or_absolute` (l.46), `_cache_varians_manifest` (l.52), `blank_tei_edition` (l.101), `export_varians_project` (l.146)
 
-## `varians_synchro/viewer.py` (763 lignes)
+## `varians_synchro/viewer.py` (800 lignes)
 **Objet (docstring source)** : Reusable manuscript page viewer with clickable ALTO overlay. Images can be IIIF or local. Full physical lines are the interaction unit; HTR is supplementary and never needed for visual selection. A 4200px-wide IIIF request provides useful magnification without downloading all canvases.
 **Dépendances internes observées** : `alto_geometry`, `errors`, `i18n`, `imaging`, `overlay_filters`, `overlay_selection`, `page_order`, `physical_alignment`, `reading_stream`, `selection_policy`, `ui_widgets`
-**Classes déclarées au premier niveau** : `FetchThread` (l.32), `ZoomableGraphicsView` (l.59), `ClickableLine` (l.80), `WitnessLineList` (l.149), `LineImagePanel` (l.171), `PageViewer` (l.746)
+**Classes déclarées au premier niveau** : `FetchThread` (l.32), `ZoomableGraphicsView` (l.59), `ClickableLine` (l.105), `WitnessLineList` (l.174), `LineImagePanel` (l.196), `PageViewer` (l.783)
 
 ## `varians_synchro/witness_ids.py` (69 lignes)
 **Objet (docstring source)** : Sigle d'un témoin et identifiant XML que Varians en tire. Varians-Synchro garde le sigle saisi comme identifiant du témoin (il entre dans l'identifiant de chaque ligne et ne change donc jamais). Varians, lui, a besoin d'un ``xml:id`` (NCName) : quand le sigle n'en est pas un, il en tire un par :func:`witness_id_for_siglum` et garde le sigle pour l'affichage (``siglum`` dans project.xml, ``<idno type="siglum">`` dans la TEI). Cette règle est celle de Varians (module ``witness_ids``, V0.9.2.8.2), reprise à l'identique : les exports nomment les témoins et leurs fichiers comme Varians les nommerait (« BnF lat. 123 » → « BnF_lat._123 »). Module sa

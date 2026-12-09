@@ -756,7 +756,8 @@ Varování: dávku se nepodařilo zaznamenat do projektu ({error}). Po kontrole 
   <string key="resources.project.summary">{witness}: {pages} stran, {mapped} s XML, {lines} řádků</string>
   <string key="dialog.filter.project">Projekt Varians-Synchro</string>
   <string key="dialog.filter.images">Obrázky</string>
-  <string key="viewer.status">{width} × {height} pixelů · kolečko: zoom; tažení: posun</string>
+  <string key="viewer.status">{width} × {height} pixelů</string>
+  <string key="viewer.view.tip">Kolečko: zoom; tažení: posun; dvojklik na řádek: přiblížení řádku.</string>
   <string key="error.tei_alignment.reference_etre_ressource_tei">Reference musí být importovaný zdroj TEI</string>
   <string key="error.tei_alignment.lignes_tei_non_uniques">Řádky TEI nejsou jedinečné (stránka + číslo)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Neznámý cílový svědek</string>

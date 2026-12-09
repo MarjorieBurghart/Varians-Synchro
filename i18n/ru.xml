@@ -756,7 +756,8 @@
   <string key="resources.project.summary">{witness}: страниц {pages}, с XML {mapped}, строк {lines}</string>
   <string key="dialog.filter.project">Проект Varians-Synchro</string>
   <string key="dialog.filter.images">Изображения</string>
-  <string key="viewer.status">{width} × {height} пикселей · колесо: масштаб; перетаскивание: перемещение</string>
+  <string key="viewer.status">{width} × {height} пикселей</string>
+  <string key="viewer.view.tip">Колесо: масштаб; перетаскивание: перемещение; двойной щелчок по строке: увеличить строку.</string>
   <string key="error.tei_alignment.reference_etre_ressource_tei">Опорным должен быть импортированный ресурс TEI</string>
   <string key="error.tei_alignment.lignes_tei_non_uniques">Неуникальные строки TEI (страница + номер)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Неизвестный целевой свидетель</string>
