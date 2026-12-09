@@ -24,10 +24,10 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Objet (docstring source)** : Icône de l'application : le logo de Varians-Synchro. Les images de ``icons/`` (à côté de ``run.py``) sont produites à partir du logo (``logo/*.psd``) par ``tools/generate_icons.py``. Ce module ne charge PySide6 qu'à l'appel d'``application_icon`` : il s'importe sans Qt.
 **Fonctions au premier niveau** : `icon_files` (l.17), `application_icon` (l.22), `use_own_taskbar_entry` (l.33)
 
-## `varians_synchro/automatic.py` (172 lignes)
+## `varians_synchro/automatic.py` (189 lignes)
 **Objet (docstring source)** : Conservative, offline, deterministic TEI/HTR line alignment proposals. No generative AI or source modification. Only unassigned intervals are eligible. The sequence matcher detects shared textual spans, projects matched character intervals to physical lines, and NEVER labels interpolation as verified.
 **Dépendances internes observées** : `alignment`, `errors`
-**Fonctions au premier niveau** : `normalize` (l.19), `_concatenate` (l.27), `_free_spans` (l.37), `propose_alignment` (l.45), `apply_proposals` (l.153)
+**Fonctions au premier niveau** : `_kept` (l.22), `normalize` (l.29), `_concatenate` (l.44), `_free_spans` (l.54), `propose_alignment` (l.62), `apply_proposals` (l.170)
 
 ## `varians_synchro/bulk_binding.py` (204 lignes)
 **Objet (docstring source)** : Conservative batch page↔ALTO/PAGE proposals and atomic confirmation. Strong matches use explicit XML imageFilename / unique filename stems. The ordinal fallback is ALWAYS labeled as provisional and requires user approval. No matching operation modifies page order, line IDs or source data.

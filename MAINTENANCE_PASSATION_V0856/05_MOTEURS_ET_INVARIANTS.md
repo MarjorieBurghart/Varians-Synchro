@@ -43,6 +43,8 @@ Avant de donner un autre XML à une page, l'interface dit ce que cela touche (`p
 | Absences confirmées | `exceptions.py` | Prévisualisation puis inscription d'une absence motivée | Aucun inventaire de « non liées » ne vaut une absence |
 | Périmètre | `line_scope.py` | Exclusion/réintégration de lignes physiques | Conflits à résoudre dans **toutes** les sessions concernées |
 
+Texte comparé (`automatic.normalize`, employé par `automatic.py` et `interpolation._htr_similarity`) : lettres et chiffres de toutes les écritures (catégories Unicode L et N, signes vocaliques espacés Mc), en minuscules, sans signes diacritiques (Mn retirés avant `casefold`, qui ferait de l'iota souscrit un iota plein) ni tatwil ; NFKD ramène pleine et demi-chasse à la forme simple ; æ → ae, œ → oe ; v → u, j → i. Avant V0.8.6.3, seuls a à z et 0 à 9 restaient : tout texte non latin était vide.
+
 Dans `textual_progress._weights` : HTR utilisable si longueur plausible ; sinon largeur géométrique, calibrée par région, puis normalisation uniforme. Le calcul est par **intervalles entre repères**, non un étirement aveugle de toute une page. Cette hiérarchie est documentairement motivée, mais sa précision dépend de la qualité du HTR et du réglage des repères.
 
 ## Invariants qui doivent rester couverts par des tests
