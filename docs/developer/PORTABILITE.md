@@ -56,6 +56,10 @@ indiqué par `PYTHON`) depuis le dossier de l'application ; sous macOS/Linux
   `QApplication` (Spyder/Jupyter) ou dans un nouveau processus.
 - La synchronisation physique ALTO–ALTO, l'interpolation géométrique et les
   fichiers `.vsynch` sont indépendants de la plateforme.
+- Raccourcis : sous macOS, les touches de fonction demandent fn et ⌥ plus une
+  lettre tape un caractère ; `shortcuts.py` donne des équivalents du Mac
+  (⌘?, ⌘G, ⌘↓, ⌥⌘V…) et écrit les raccourcis des textes et de l'aide à la
+  manière du Mac. Voir `MAINTENANCE_PASSATION_V0856/09_INTERFACE_ET_I18N.md`.
 
 ### Limites de validation
 
