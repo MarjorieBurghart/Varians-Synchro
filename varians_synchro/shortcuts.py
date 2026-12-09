@@ -110,11 +110,22 @@ def display(text: str, platform: str | None = None) -> str:
 
 
 _TAG = re.compile(r'(<[^>]*>)')
+_KBD = re.compile(r'<kbd\b[^>]*>$')
+_MODIFIER_SYMBOLS = dict(_SYMBOLS)
 
 
 def display_html(html: str, platform: str | None = None) -> str:
     """``display`` sur le texte d'une page HTML, hors des balises et de leurs
-    attributs."""
+    attributs. Sous macOS, un modificateur seul dans ``<kbd>`` (l'aide écrit
+    « <kbd>Ctrl</kbd>+clic ») prend aussi son symbole : ⌘, ⇧, ⌥."""
     if not html or not is_mac(platform):
         return html
-    return ''.join(part if part.startswith('<') else display(part, platform) for part in _TAG.split(html))
+    parts = _TAG.split(html)
+    for index, part in enumerate(parts):
+        if part.startswith('<'):
+            continue
+        if index and _KBD.match(parts[index - 1]) and part.strip() in _MODIFIERS:
+            parts[index] = part.replace(part.strip(), _MODIFIER_SYMBOLS[_MODIFIERS[part.strip()]])
+        else:
+            parts[index] = display(part, platform)
+    return ''.join(parts)

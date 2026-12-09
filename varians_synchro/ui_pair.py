@@ -26,7 +26,7 @@ from .residual_alignment import apply_residual_extensions, suggest_residual_exte
 from .textual_progress import suggest_textual_progress
 from .ui_proposals import ask, line_names, named, ProposalReviewDialog, replaced_machine_groups
 from .ui_reading_order import ReadingOrderDialog
-from .ui_widgets import (_run_modal, QComboBox, QDialog, QLabel, QListWidget, QMessageBox,
+from .ui_widgets import (_run_modal, system_shortcut, QComboBox, QDialog, QLabel, QListWidget, QMessageBox,
                          QPushButton, QTabWidget)
 
 
@@ -273,12 +273,10 @@ class PairDialog(QDialog):
         main.addWidget(self.links)
         # Keyboard shortcuts are attached to the dialog and remain usable
         # while inspecting images. No shortcut validates a whole batch.
-        for seq, handler in (('F8', lambda: self.move_review(1)),
-                             ('Shift+F8', lambda: self.move_review(-1)),
-                             ('Alt+V', self.validate_and_next)):
-            shortcut = QShortcut(QKeySequence(seq), self)
-            shortcut.activated.connect(handler)
-            setattr(self, 'review_shortcut_' + seq.replace('+', '_'), shortcut)
+        for name, action, handler in (('F8', 'review_next', lambda: self.move_review(1)),
+                                      ('Shift_F8', 'review_previous', lambda: self.move_review(-1)),
+                                      ('Alt_V', 'validate_next', self.validate_and_next)):
+            setattr(self, 'review_shortcut_' + name, system_shortcut(action, self, handler))
 
     def open_reading_order(self):
         try:

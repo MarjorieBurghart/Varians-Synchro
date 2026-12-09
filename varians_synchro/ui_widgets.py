@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (QComboBox as QtComboBox, QDialog as QtDialog,
                                QTreeWidget as QtTreeWidget)
 
 from .i18n import tr
+from .shortcuts import sequences
 
 
 def _run_modal(dialog):
@@ -179,6 +180,16 @@ def decode_page_image(data):
     return reader.read() if page_image_reader_ok(reader) else QImage()
 
 
+def system_shortcut(action, parent, slot):
+    """Le raccourci de *action* (``shortcuts.ACTIONS``) sur *parent*, avec
+    les séquences du système : sous macOS, l'équivalent du Mac d'abord
+    (⌘?, ⌘G, ⌘↓…), la touche F ensuite."""
+    shortcut = QShortcut(parent)
+    shortcut.setKeys([QKeySequence(sequence) for sequence in sequences(action)])
+    shortcut.activated.connect(slot)
+    return shortcut
+
+
 class QLabel(QtLabel):
     """Label translating its text, shown as plain text (``rich=True`` for
     markup written by the program itself)."""
@@ -271,8 +282,7 @@ class QDialog(QtDialog):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if self.help_anchor is not None:
-            self._help_shortcut = QShortcut(QKeySequence('F1'), self)
-            self._help_shortcut.activated.connect(self.open_help)
+            self._help_shortcut = system_shortcut('help', self, self.open_help)
 
     def setWindowTitle(self, title):
         return super().setWindowTitle(tr(title))

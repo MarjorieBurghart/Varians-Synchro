@@ -29,6 +29,14 @@ def _isolated_error_log(tmp_path_factory, monkeypatch):
         error_log.uninstall()
 
 
+@pytest.fixture(autouse=True)
+def _shortcuts_of_windows_and_linux(monkeypatch):
+    """Les raccourcis de Windows et Linux pour tous les tests, même sous
+    macOS (CI) : ``test_mac_shortcuts_qt.py`` vérifie ceux du Mac."""
+    from varians_synchro import shortcuts
+    monkeypatch.setattr(shortcuts, 'PLATFORM', 'linux')
+
+
 def pytest_sessionfinish(session, exitstatus):
     if 'PySide6.QtWidgets' not in sys.modules:
         return

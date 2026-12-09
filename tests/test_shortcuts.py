@@ -80,6 +80,18 @@ def test_html_tags_and_attributes_are_left_alone():
     assert display_html(html, 'linux') == html
 
 
+def test_a_modifier_alone_in_a_key_tag_takes_its_mac_symbol():
+    """L'aide écrit « <kbd>Ctrl</kbd>+clic » : sous macOS, Qt fait de Ctrl
+    la touche ⌘ pour les clics aussi."""
+    html = '<li><kbd>Ctrl</kbd>+clic ; <kbd>Maj</kbd>+clic (<kbd>Ctrl</kbd>, <kbd>Maj</kbd>)</li>'
+    assert display_html(html, 'darwin') == ('<li><kbd>⌘</kbd>+clic ; <kbd>⇧</kbd>+clic '
+                                            '(<kbd>⌘</kbd>, <kbd>⇧</kbd>)</li>')
+    for name, symbol in (('Strg', '⌘'), ('Umschalt', '⇧'), ('Maiusc', '⇧'), ('Shift', '⇧'), ('Alt', '⌥')):
+        assert display_html(f'<kbd>{name}</kbd>', 'darwin') == f'<kbd>{symbol}</kbd>'
+    assert display_html('<b>Ctrl</b> la touche Ctrl', 'darwin') == '<b>Ctrl</b> la touche Ctrl'
+    assert display_html(html, 'linux') == html
+
+
 def test_the_platform_can_be_set_for_the_tests(monkeypatch):
     monkeypatch.setattr(shortcuts, 'PLATFORM', 'darwin')
     assert sequences('review_next') == ('Ctrl+Down', 'F8') and display('F8') == '⌘↓'
