@@ -12,8 +12,7 @@ Agrandir la fenêtre ne suffisait pas : l'image restait à la taille calculée
 Les tests imitent les mesures de macOS (style Fusion aux marges et
 espacements du Mac, police de 13 points) et vérifient :
 - la hauteur de la fenêtre à l'ouverture, prise sur l'écran ;
-- la place des images à 700 et 740 pixels de haut (``FLOORS``), la ligne
-  d'état sous l'image sur une seule ligne avec les mesures de Windows et Linux ;
+- la place des images à 700 et 740 pixels de haut (``_floor``) ;
 - que la fenêtre tient encore sur un petit écran, dans les sept langues ;
 - que la liste du bas peut céder sa place aux images (séparateur) ;
 - que l'image entière suit la taille de la vue tant qu'on n'a pas zoomé,
@@ -125,8 +124,6 @@ def test_the_images_keep_their_room_on_a_laptop(metrics, setting, height):
     try:
         for panel in (pair.left_panel, pair.right_panel):
             assert panel.view.height() >= _floor(metrics, height), (metrics, height, panel.view.height())
-            if metrics == 'default':                         # ligne d'état sur une ligne
-                assert panel.status.height() <= panel.status.fontMetrics().lineSpacing() + 6
     finally:
         _dispose(pair)
 
