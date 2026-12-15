@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QKeySequence, QShortcut
-from PySide6.QtWidgets import (QAbstractItemView, QApplication, QHBoxLayout, QLineEdit, QMenu,
+from PySide6.QtGui import QColor, QKeySequence, QShortcut
+from PySide6.QtWidgets import (QAbstractItemView, QApplication, QHBoxLayout, QLineEdit, QMenu, QSizePolicy,
                                QSplitter, QToolButton, QVBoxLayout, QWidget)
 
 from .correspondence_navigation import build_pair_navigation_index
@@ -26,22 +26,68 @@ from .residual_alignment import apply_residual_extensions, suggest_residual_exte
 from .textual_progress import suggest_textual_progress
 from .ui_proposals import ask, line_names, named, ProposalReviewDialog, replaced_machine_groups
 from .ui_reading_order import ReadingOrderDialog
-from .ui_widgets import (_run_modal, system_shortcut, QComboBox, QDialog, QLabel, QListWidget, QMessageBox,
+from .group_labels import compact_line_names
+from .shortcuts import is_mac
+from .viewer import LegendSwatch, OneLineFirstLabel, line_style
+from .ui_widgets import (_run_modal, call_soon, system_shortcut, FlowLayout, QComboBox, QDialog, QLabel, QListWidget, QMessageBox,
                          QPushButton, QTabWidget)
 
 
 
 def pair_window_size(screen_width, screen_height):
     """Taille de la fenêtre de synchronisation à l'ouverture, d'après la place
-    libre de l'écran : 94 % de la largeur (1170 pixels au plus), 92 % de la
-    hauteur. Jusqu'en V0.8.6.2, la hauteur s'arrêtait à 740 pixels : sous
-    macOS, aux commandes plus hautes, il ne restait presque rien aux images."""
-    width = min(1170, max(450, int(screen_width * .94)))
+    libre de l'écran : 96 % de la largeur, 92 % de la hauteur. Jusqu'en
+    V0.8.6.2, la hauteur s'arrêtait à 740 pixels : sous macOS, aux commandes
+    plus hautes, il ne restait presque rien aux images. La largeur s'arrêtait
+    à 1170 pixels jusqu'à l'étape 1 de V0.8.6.3 : le panneau de vérification
+    est désormais à droite des images."""
+    width = min(screen_width, max(450, int(screen_width * .96)))
     height = min(screen_height, max(320, int(screen_height * .92)))
     return width, height
 
+
+# The colour legend, beside the list of groups: (outline, text).
+_LEGEND = (
+    (line_style('default'), 'legend.unsynchronised'),
+    (line_style('manual_validated'), 'legend.manual'),
+    (line_style('automatic_validated'), 'legend.automatic'),
+    (line_style('ignored'), 'legend.ignored'),
+    (line_style('', active=True), 'legend.selected'),
+    (line_style('', counterpart=True), 'legend.counterpart'),
+    (line_style('absence'), 'legend.absence'),
+    # Dashed, whatever the colour: a group to check.
+    ((QColor(70, 70, 70), QColor(0, 0, 0, 0), 2.0, Qt.PenStyle.DashLine), 'legend.to_check'),
+)
+
+
+def _beside(*widgets):
+    """Widgets kept together on one row (a label and its field) when the
+    row they belong to wraps."""
+    box = QWidget()
+    layout = QHBoxLayout(box)
+    layout.setContentsMargins(0, 0, 0, 0)
+    for widget in widgets:
+        layout.addWidget(widget)
+    return box
+
+
+def _flowing(*widgets):
+    """Widgets on one row, which wraps in a narrow panel (FlowLayout)."""
+    box = QWidget()
+    layout = FlowLayout(box)
+    for widget in widgets:
+        layout.addWidget(widget)
+    return box
+
+
 class PairDialog(QDialog):
-    """Visual-first manual alignment; HTR is optional secondary information."""
+    """Visual-first manual alignment; HTR is optional secondary information.
+
+    Since step 1 of V0.8.6.3 the manuscripts come first: one bar of commands
+    at the top, one row per witness above its image, and the review (list of
+    groups, colour legend, state) in a panel on the right, which can be
+    widened or hidden. Until V0.8.6.2 the images had 14 % of the window
+    height on a laptop."""
     # F1 : l'aide, à la section de cette fenêtre (enfant de la fenêtre,
     # donc utilisable bien que celle-ci soit modale).
     help_anchor = 'synchronisation'
@@ -62,44 +108,57 @@ class PairDialog(QDialog):
         self._tei_right = linked_tei_texts(project, target['id'])
         self._tei_search_hits = []
         self._tei_search_index = -1
+        self._focus_state = None          # (geometry, window state) in focus mode
         self.left_lines = physical_lines(base)
         self.right_lines = physical_lines(target)
         main = QVBoxLayout(self)
+        main.setContentsMargins(6, 6, 6, 6)
+        main.setSpacing(4)
         self._build_actions(main)
         self._build_filters(main)
+        self._build_view_buttons()
         self._build_visual_tab(main)
         self._build_text_tab()
         self._build_review_list(main)
-        self.status = QLabel(); self.status.setWordWrap(True); main.addWidget(self.status)
-        # The former hint below the status (alignment.edit.hint) said what the
-        # tooltips of « Associer » and « Dissocier » say: its row goes to the
-        # images (V0.8.6.3).
+        self._build_focus_bar(main)
+        self._connect_view_buttons()
         self.tabs.setMinimumHeight(150)
         self.populate()
         self._give_room_to_images()
 
     def _give_room_to_images(self):
-        """The review area below the splitter at its smallest height (bars and
-        a short list), all the rest to the images."""
-        total = sum(self.review_splitter.sizes()) or self.review_splitter.sizeHint().height()
-        review = self._review_area.minimumSizeHint().height()
-        self.review_splitter.setSizes([max(1, total - review), review])
+        """The review panel on the right at about a quarter of the width
+        (340 pixels at most), all the rest to the images."""
+        total = sum(self.review_splitter.sizes()) or self.review_splitter.width()
+        side = max(self._review_area.minimumSizeHint().width(), min(340, int(total * .24)))
+        self.review_splitter.setSizes([max(1, total - side), side])
 
-    def resizeEvent(self, event):
-        super().resizeEvent(event)
-        if not getattr(self, '_review_sized', False) and self.review_splitter.height() > 0:
+    def showEvent(self, event):
+        """The share of the review panel once the window has its size: set
+        during a resize, before the layout, it left the panel at its minimum
+        width (or wider than meant, under Windows)."""
+        super().showEvent(event)
+        if not getattr(self, '_review_sized', False):
             self._review_sized = True
-            self._give_room_to_images()
+            call_soon(self, self._give_room_to_images)
 
     def _build_actions(self, main):
-        """Barre d'actions en haut de la fenêtre et leurs raccourcis."""
+        """La barre du haut et ses raccourcis : actions, menus, puis (ajoutés
+        ensuite) cadres visibles, recherche TEI et boutons d'affichage."""
         # Primary action always stays at the TOP: it must never disappear
         # beneath a large image or below a small laptop's visible screen.
-        top = QHBoxLayout(); main.addLayout(top)
+        # One bar (V0.8.6.3) instead of two rows of actions, a hint, the
+        # legend and the tabs: it wraps to a second row only when the window
+        # is too narrow (FlowLayout), never hiding a command.
+        self.toolbar = QWidget()
+        self.toolbar.setObjectName('alignmentToolbar')
+        top = FlowLayout(self.toolbar)
+        main.addWidget(self.toolbar)
+        self._toolbar_row = top
         self.associate_button = QPushButton(tr('alignment.action.link_lines'))
         self.associate_button.setObjectName('associateLinesButton')
         self.associate_button.setToolTip(tr('alignment.action.link_lines.tip.extended'))
-        self.associate_button.setMinimumHeight(34)
+        self.associate_button.setMinimumHeight(30)
         self.associate_button.clicked.connect(lambda: self.attach('correspondence'))
         top.addWidget(self.associate_button)
         self.unlink_button = QPushButton(tr('alignment.action.unlink_lines'))
@@ -111,14 +170,6 @@ class PairDialog(QDialog):
         self.interpolate_button.setToolTip(tr('progress.action.tip'))
         self.interpolate_button.clicked.connect(lambda: self.interpolate())
         top.addWidget(self.interpolate_button)
-        top.addStretch(1)
-        # The menus on a second row: one row did not fit a laptop screen with
-        # Windows fonts (German, Russian). The overlay filter joins them
-        # (V0.8.6.3, one row less above the images); the TEI search, when
-        # there is one, has its own row below.
-        top = QHBoxLayout(); main.addLayout(top)
-        self._second_row = top
-        actions_row = top
         self.more_actions = QToolButton()
         self.more_actions.setText(tr('alignment.action.more'))
         self.more_actions.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
@@ -140,7 +191,7 @@ class PairDialog(QDialog):
         self.more_menu.addSeparator()
         self.more_menu.addAction(tr('common.close'), self.accept)
         self.more_actions.setMenu(self.more_menu)
-        actions_row.addWidget(self.more_actions)
+        top.addWidget(self.more_actions)
         self.scope_actions = QToolButton()
         self.scope_actions.setObjectName('witnessScopeButton')
         self.scope_actions.setText(tr('scope.menu'))
@@ -150,7 +201,7 @@ class PairDialog(QDialog):
         scope_menu.addAction(tr('scope.ignore'), lambda: self.change_scope(True))
         scope_menu.addAction(tr('scope.restore'), lambda: self.change_scope(False))
         self.scope_actions.setMenu(scope_menu)
-        actions_row.addWidget(self.scope_actions)
+        top.addWidget(self.scope_actions)
         self.assoc_shortcut=QShortcut(QKeySequence('Ctrl+Return'),self)
         self.assoc_shortcut.activated.connect(lambda: self.attach('correspondence'))
         self.assoc_shortcut2=QShortcut(QKeySequence('Ctrl+Enter'),self)
@@ -160,61 +211,154 @@ class PairDialog(QDialog):
 
 
     def _build_filters(self, main):
-        """Consigne, cadres visibles, recherche dans le texte TEI, légende."""
-        # The overlay filter beside the menus; the hint under the colour
-        # legend, in the same label (V0.8.6.3: two rows less above the images).
-        filter_row = self._second_row
-        filter_row.addSpacing(12)
-        filter_row.addWidget(QLabel('Cadres visibles :'))
+        """Cadres visibles et recherche dans le texte TEI, dans la barre du haut."""
+        top = self._toolbar_row
         self.overlay_filter = QComboBox()
         self.overlay_filter.setObjectName('alignmentOverlayFilter')
         self.overlay_filter.addItem(tr('alignment.filter.all'), FILTER_ALL)
         self.overlay_filter.addItem(tr('alignment.filter.unlinked'), FILTER_UNLINKED)
         self.overlay_filter.addItem(tr('alignment.filter.automatic_review'), FILTER_AUTOMATIC_REVIEW)
         self.overlay_filter.setToolTip(tr('alignment.filter.tip'))
-        filter_row.addWidget(self.overlay_filter)
+        top.addWidget(_beside(QLabel('Cadres visibles :'), self.overlay_filter))
         # The V0.6 residual tool remains in the compatibility menu only;
         # do not confuse users with two competing default algorithms.
-        filter_row.addStretch(1)
         if self._tei_left or self._tei_right:
-            filter_row = QHBoxLayout(); main.addLayout(filter_row)   # its own row
-            filter_row.addWidget(QLabel(tr('tei.visual.search_label')))
             self.tei_search_side = QComboBox()
             if self._tei_left:
                 self.tei_search_side.addItem(self.left_witness['id'], 'reference')
             if self._tei_right:
                 self.tei_search_side.addItem(self.right_witness['id'], 'target')
-            filter_row.addWidget(self.tei_search_side)
             self.tei_search_edit = QLineEdit()
             self.tei_search_edit.setPlaceholderText(tr('tei.visual.search'))
             self.tei_search_edit.setMaximumWidth(230)
             self.tei_search_edit.textChanged.connect(self.reset_tei_search)
             self.tei_search_edit.returnPressed.connect(self.next_tei_search)
-            filter_row.addWidget(self.tei_search_edit)
             next_match = QPushButton(tr('tei.visual.search_next'))
             next_match.clicked.connect(self.next_tei_search)
-            filter_row.addWidget(next_match)
-            filter_row.addStretch(1)
+            top.addWidget(_beside(QLabel(tr('tei.visual.search_label')), self.tei_search_side,
+                                  self.tei_search_edit, next_match))
         self.overlay_filter.currentIndexChanged.connect(self._update_overlay_filter)
-        self.legend = QLabel()
-        self.legend.setWordWrap(True)
-        main.addWidget(self.legend)
+
+    def _build_view_buttons(self):
+        """Au bout de la barre : vue textuelle et panneau de vérification,
+        des interrupteurs (V0.8.6.3 ; la vue textuelle était un onglet)."""
+        self.text_view_button = QPushButton(tr('alignment.view.text'))
+        self.text_view_button.setCheckable(True)
+        self.text_view_button.setToolTip(tr('alignment.view.text.tip'))
+        self._toolbar_row.addWidget(self.text_view_button)
+        self.review_button = QPushButton(tr('alignment.view.review'))
+        self.review_button.setCheckable(True)
+        self.review_button.setChecked(True)
+        self.review_button.setToolTip(tr('alignment.view.review.tip'))
+        self._toolbar_row.addWidget(self.review_button)
+        self.focus_button = QPushButton(tr('alignment.view.focus'))
+        self.focus_button.setCheckable(True)
+        self.focus_button.setToolTip(tr('alignment.view.focus.tip'))
+        self._toolbar_row.addWidget(self.focus_button)
+
+    def _connect_view_buttons(self):
+        self.text_view_button.toggled.connect(lambda on: self.tabs.setCurrentIndex(1 if on else 0))
+        # A group or a search found in the list brings the images back.
+        self.tabs.currentChanged.connect(self._sync_text_view_button)
+        self.review_button.toggled.connect(self._review_area.setVisible)
+        self.focus_button.toggled.connect(self.set_focus_mode)
+        self.focus_shortcut = system_shortcut('focus_mode', self, self.toggle_focus_mode)
+
+    def _build_focus_bar(self, main):
+        """La barre étroite du mode concentration, sous la barre du haut
+        (cachée hors de ce mode) : l'essentiel pour associer et vérifier."""
+        self.focus_bar = QWidget()
+        self.focus_bar.setObjectName('alignmentFocusBar')
+        row = FlowLayout(self.focus_bar)
+        for name, key, tip, handler in (
+            ('focus_associate_button', 'alignment.action.link_lines', 'alignment.action.link_lines.tip.extended',
+             lambda: self.attach('correspondence')),
+            ('focus_unlink_button', 'alignment.action.unlink_lines', 'alignment.action.unlink_lines.tip',
+             lambda: self.detach_lines()),
+            ('focus_previous_button', 'review.previous', '', lambda: self.move_review(-1)),
+            ('focus_next_button', 'review.next', '', lambda: self.move_review(1)),
+            ('focus_validate_button', 'review.validate.next', '', lambda: self.validate_and_next()),
+            ('focus_exit_button', 'alignment.focus.exit', 'alignment.focus.exit.tip',
+             lambda: self.focus_button.setChecked(False)),
+        ):
+            button = QPushButton(tr(key))
+            if tip:
+                button.setToolTip(tr(tip))
+            button.clicked.connect(lambda checked=False, run=handler: run())
+            row.addWidget(button)
+            setattr(self, name, button)
+        self.focus_bar.hide()
+        main.insertWidget(1, self.focus_bar)
+
+    def in_focus_mode(self):
+        return self._focus_state is not None
+
+    def toggle_focus_mode(self):
+        self.focus_button.setChecked(not self.focus_button.isChecked())
+
+    def set_focus_mode(self, on):
+        """Mode concentration (V0.8.6.3) : les images seules, sur tout
+        l'écran ; la barre du haut et le panneau de vérification cachés, une
+        barre étroite à leur place. En plein écran, sauf sous macOS, où le
+        plein écran d'une fenêtre modale ouvre un autre bureau : la fenêtre y
+        est agrandie. En sortant, la fenêtre reprend sa taille et le panneau
+        de vérification son état (bouton Vérification)."""
+        if bool(on) == self.in_focus_mode():
+            return
+        if on:
+            self._focus_state = (self.saveGeometry(), self.windowState())
+            self.toolbar.hide()
+            self._review_area.hide()
+            self.focus_bar.show()
+            if is_mac():
+                self.showMaximized()
+            else:
+                self.showFullScreen()
+        else:
+            geometry, state = self._focus_state
+            self._focus_state = None
+            self.focus_bar.hide()
+            self.toolbar.show()
+            self._review_area.setVisible(self.review_button.isChecked())
+            if state & Qt.WindowState.WindowMaximized:
+                self.showMaximized()
+            else:
+                self.showNormal()
+                self.restoreGeometry(geometry)
+
+    def reject(self):
+        """Échap quitte d'abord le mode concentration ; hors de ce mode, il
+        ferme la fenêtre, comme avant."""
+        if self.in_focus_mode():
+            self.focus_button.setChecked(False)
+            return
+        super().reject()
+
+    def _sync_text_view_button(self, index):
+        self.text_view_button.blockSignals(True)
+        self.text_view_button.setChecked(index == 1)
+        self.text_view_button.blockSignals(False)
 
     def _build_visual_tab(self, main):
-        """Onglets ; le premier : les images des deux témoins côte à côte."""
+        """Les images des deux témoins côte à côte ; à leur droite, sous un
+        séparateur, le panneau de vérification (``_build_review_list``)."""
         from .viewer import LineImagePanel
         self.tabs = QTabWidget()
-        # Images above, review bar and list below a splitter: the list takes
-        # only the room it needs at first, and can give it to the images.
-        self.review_splitter = QSplitter(Qt.Orientation.Vertical)
+        # The text view is chosen with a button of the bar: no tab row.
+        self.tabs.tabBar().hide()
+        self.tabs.setDocumentMode(True)
+        self.review_splitter = QSplitter(Qt.Orientation.Horizontal)
         self.review_splitter.setChildrenCollapsible(False)
         self.review_splitter.addWidget(self.tabs)
         main.addWidget(self.review_splitter, 1)
         visual = QWidget(); visual_layout = QVBoxLayout(visual)
-        visual_layout.setContentsMargins(2, 4, 2, 2)        # the tab already frames it
+        visual_layout.setContentsMargins(0, 0, 0, 0)
         split = QSplitter(Qt.Orientation.Horizontal)
         self.left_panel = LineImagePanel(self.left_witness, split)
         self.right_panel = LineImagePanel(self.right_witness, split)
+        for panel in (self.left_panel, self.right_panel):
+            # The usage hint, which took a row above the images (V0.8.6.3).
+            panel.view.setToolTip(tr('viewer.view.tip') + '\n' + tr('ui.cliquez.sur.une.ligne.deja.liee.pour'))
         self.left_panel.set_tei_line_texts(self._tei_left)
         self.right_panel.set_tei_line_texts(self._tei_right)
         self.left_panel.line_clicked.connect(lambda uid: self._show_counterparts('reference', uid))
@@ -252,16 +396,16 @@ class PairDialog(QDialog):
         self.tabs.addTab(text_page, 'Vue textuelle (facultative)')
 
     def _build_review_list(self, main):
-        """Barre de révision, liste des groupes et raccourcis de révision."""
-        # Links/results area is compact and scrollable, never allowed to
-        # push the primary controls below the monitor's visible area.
+        """Panneau de vérification à droite des images : barre de révision,
+        liste des groupes, légende des couleurs, état de l'alignement."""
         # V0.7.2: fast, ordered human review. Display order never changes
         # project/session storage order or stable correspondence IDs.
+        # V0.8.6.3: beside the images rather than below them. A page in
+        # portrait is limited by the height of the screen, not its width.
         review_area = QWidget()
         review_layout = QVBoxLayout(review_area)
-        review_layout.setContentsMargins(0, 0, 0, 0)
-        review_bar = QHBoxLayout(); review_layout.addLayout(review_bar)
-        review_bar.addWidget(QLabel(tr('review.queue.label')))
+        review_layout.setContentsMargins(4, 0, 0, 0)
+        review_layout.setSpacing(4)
         self.review_filter = QComboBox()
         for key, value in (
             ('review.filter.all', 'all'),
@@ -272,7 +416,16 @@ class PairDialog(QDialog):
         ):
             self.review_filter.addItem(tr(key), value)
         self.review_filter.setCurrentIndex(1)  # pending by default
-        review_bar.addWidget(self.review_filter)
+        # Sized on a few characters, not on its longest choice: beside its
+        # label, it made the panel 436 pixels wide under Windows. It takes
+        # the width of the panel anyway.
+        self.review_filter.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.review_filter.setMinimumContentsLength(6)
+        self.review_filter.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        # The label above the menu when the panel is narrow: side by side,
+        # they set the minimum width of the panel (CI, Windows fonts).
+        review_layout.addWidget(_flowing(QLabel(tr('review.queue.label')), self.review_filter))
+        review_bar = FlowLayout(); review_layout.addLayout(review_bar)
         self.previous_review_button = QPushButton(tr('review.previous'))
         self.previous_review_button.clicked.connect(lambda: self.move_review(-1))
         review_bar.addWidget(self.previous_review_button)
@@ -282,9 +435,7 @@ class PairDialog(QDialog):
         self.validate_review_button = QPushButton(tr('review.validate.next'))
         self.validate_review_button.clicked.connect(self.validate_and_next)
         review_bar.addWidget(self.validate_review_button)
-        review_bar.addStretch(1)
-        # Second row: the bar did not fit a laptop screen on one row.
-        review_actions = QHBoxLayout(); review_layout.addLayout(review_actions)
+        review_actions = FlowLayout(); review_layout.addLayout(review_actions)
         self.batch_review_button = QPushButton(tr('review.validate.selected'))
         self.batch_review_button.clicked.connect(self.validate_review_selection)
         review_actions.addWidget(self.batch_review_button)
@@ -296,9 +447,11 @@ class PairDialog(QDialog):
         self.revalidate_button.setToolTip(tr('alignment.stale.revalidate.tip'))
         self.revalidate_button.clicked.connect(self.revalidate_selection)
         review_actions.addWidget(self.revalidate_button)
-        review_actions.addStretch(1)
         self.links = QListWidget()
         self.links.setMinimumHeight(50)
+        # Short entries (lines in a row grouped), wrapped in the narrow
+        # panel; the complete entry in the tooltip.
+        self.links.setWordWrap(True)
         self.links.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self._populating_links = False
         self.links.itemDoubleClicked.connect(lambda _: self.focus_link())
@@ -306,6 +459,23 @@ class PairDialog(QDialog):
         self.links.currentItemChanged.connect(self._review_focus_changed)
         self.review_filter.currentIndexChanged.connect(lambda _: self.populate())
         review_layout.addWidget(self.links, 1)
+        # The colour legend stays visible, as samples of the outlines.
+        self.legend = QWidget()
+        self.legend.setToolTip(tr('scope.legend'))
+        legend_row = FlowLayout(self.legend)
+        self.legend_items = []
+        for style, key in _LEGEND:
+            swatch = LegendSwatch(style)
+            # On one line when there is room; a long name (« correspondance
+            # consultée ») wraps rather than widening the panel.
+            label = OneLineFirstLabel(tr(key))
+            label.setWordWrap(True)
+            legend_row.addWidget(_beside(swatch, label))
+            self.legend_items.append((swatch, label))
+        review_layout.addWidget(self.legend)
+        self.status = QLabel()
+        self.status.setWordWrap(True)
+        review_layout.addWidget(self.status)
         self.review_splitter.addWidget(review_area)
         self.review_splitter.setStretchFactor(0, 1)
         self.review_splitter.setStretchFactor(1, 0)
@@ -361,6 +531,8 @@ class PairDialog(QDialog):
         self.links.clear()
         name_a = {l['id']: f"{l['page_label']}:{l['ordinal']}" for l in self.left_lines}
         name_b = {l['id']: f"{l['page_label']}:{l['ordinal']}" for l in self.right_lines}
+        place_a = {l['id']: (l['page_label'], l['ordinal']) for l in self.left_lines}
+        place_b = {l['id']: (l['page_label'], l['ordinal']) for l in self.right_lines}
         left_styles, right_styles = {}, {}
         for link in self.session['links']:
             style = style_for_link(link)
@@ -372,23 +544,31 @@ class PairDialog(QDialog):
         for link in ordered_links(self.project, self.session,
                                   self.review_filter.currentData() or 'all'):
             changed = tr('ui.ligne.modifiee')
-            a = ', '.join(name_a.get(x, changed) for x in link['reference_ids']) or '∅'
-            b = ', '.join(name_b.get(x, changed) for x in link['target_ids']) or '∅'
             from PySide6.QtWidgets import QListWidgetItem
-            if link.get('kind') == 'absence':
-                source_label = self.left_witness['id'] if link['reference_ids'] else self.right_witness['id']
-                missing_label = self.right_witness['id'] if link['reference_ids'] else self.left_witness['id']
-                detail = a if link['reference_ids'] else b
-                content = tr('exception.link.label', source=source_label,
-                             lines=detail, missing=missing_label)
-            else:
-                content = (f"[{tr('alignment.state.' + link['state'])}]  {a} ↔ {b}"
-                           f"  · {tr('alignment.kind.' + link['kind'])}")
+            # Short entry (lines in a row grouped: « 2v:45–47 ») in the narrow
+            # panel; every line named in the tooltip (V0.8.6.3).
+            texts = []
+            for a, b in ((compact_line_names(place_a, link['reference_ids'], changed),
+                          compact_line_names(place_b, link['target_ids'], changed)),
+                         (', '.join(name_a.get(x, changed) for x in link['reference_ids']) or '∅',
+                          ', '.join(name_b.get(x, changed) for x in link['target_ids']) or '∅')):
+                if link.get('kind') == 'absence':
+                    source_label = self.left_witness['id'] if link['reference_ids'] else self.right_witness['id']
+                    missing_label = self.right_witness['id'] if link['reference_ids'] else self.left_witness['id']
+                    detail = a if link['reference_ids'] else b
+                    content = tr('exception.link.label', source=source_label,
+                                 lines=detail, missing=missing_label)
+                else:
+                    content = (f"[{tr('alignment.state.' + link['state'])}]  {a} ↔ {b}"
+                               f"  · {tr('alignment.kind.' + link['kind'])}")
+                if link['id'] in stale:
+                    content = tr('alignment.stale.tag') + ' ' + content
+                texts.append(content)
+            entry = QListWidgetItem(texts[0])
+            tip = texts[1]
             if link['id'] in stale:
-                content = tr('alignment.stale.tag') + ' ' + content
-            entry = QListWidgetItem(content)
-            if link['id'] in stale:
-                entry.setToolTip(tr('alignment.stale.revalidate.tip'))
+                tip += '\n' + tr('alignment.stale.revalidate.tip')
+            entry.setToolTip(tip)
             entry.setData(Qt.ItemDataRole.UserRole, link['id'])
             self.links.addItem(entry)
         self._populating_links = False
@@ -417,7 +597,6 @@ class PairDialog(QDialog):
                 widget.item(index).setText(prefix + f"{line['page_label']} · {line['ordinal']:>3}  " +
                                          (line_text[:140] or tr('tei.visual.no_text' if tei_map
                                                                 else 'scope.no_htr')))
-        self.legend.setText(tr('scope.legend') + '\n' + tr('ui.cliquez.sur.une.ligne.deja.liee.pour'))
         state = pair_progress(self.project, self.session)
         self._progress_summary = (
             f"{self.left_witness['id']} : {state['reference_covered']}/{state['reference_total']}" + tr('ui.lignes') +

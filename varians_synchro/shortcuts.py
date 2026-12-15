@@ -5,8 +5,8 @@ Restent deux difficultés, que ce module règle :
 
 - les touches F1 à F12 demandent la touche fn sur la plupart des Mac, et
   certains portables n'en ont pas : l'aide (F1), la recherche dans l'aide
-  (F3, Maj+F3) et le parcours des groupes à vérifier (F8, Maj+F8) reçoivent
-  un équivalent (⌘?, ⌘G et ⇧⌘G, ⌘↓ et ⌘↑) ;
+  (F3, Maj+F3), le parcours des groupes à vérifier (F8, Maj+F8) et le mode
+  concentration (F11) reçoivent un équivalent (⌘?, ⌘G et ⇧⌘G, ⌘↓ et ⌘↑, ⇧⌘F) ;
 - ⌥ + lettre y tape un caractère (⌥V : « √ ») : « Valider et suivant »
   (Alt+V) reçoit ⌥⌘V.
 
@@ -35,6 +35,10 @@ ACTIONS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     'review_next': (('F8',), ('Ctrl+Down', 'F8')),
     'review_previous': (('Shift+F8',), ('Ctrl+Up', 'Shift+F8')),
     'validate_next': (('Alt+V',), ('Ctrl+Alt+V', 'Alt+V')),
+    # Mode concentration de la fenêtre de synchronisation : F11 montre le
+    # bureau sous macOS ; ⇧⌘F plutôt que ⌃⌘F, que le système peut prendre
+    # pour le plein écran de la fenêtre principale.
+    'focus_mode': (('F11',), ('Ctrl+Shift+F', 'F11')),
 }
 
 
