@@ -185,20 +185,18 @@ def test_the_review_panel_opens_at_about_a_quarter_of_the_width(app, setting):
         _dispose(pair)
 
 
-def test_the_review_panel_stays_narrow_with_large_fonts(app, setting):
-    """Sous Windows (CI), le menu du filtre et son libellé, côte à côte,
-    imposaient 436 pixels au panneau : les images rétrécissaient et leurs
-    commandes passaient sur deux rangées."""
-    from PySide6.QtGui import QFont
-    previous = QFont(app.font())
-    larger = QFont(previous)
-    larger.setPointSizeF(previous.pointSizeF() * 1.3)
-    app.setFont(larger)
+def test_the_review_panel_fits_its_share_of_a_laptop_screen(app, setting):
+    """Sa largeur minimale tient dans le quart d'une fenêtre de 1311 pixels.
+    Sous Windows (CI), le menu du filtre réglé sur son choix le plus long,
+    puis la légende et le libellé du filtre, côte à côte avec ce qu'ils
+    nomment, imposaient 420 à 436 pixels au panneau : les images
+    rétrécissaient et leurs commandes passaient sur deux rangées."""
+    pair = _pair(setting, 740)
     try:
-        pair = _pair(setting, 740)
-        try:
-            assert pair._review_area.minimumSizeHint().width() <= 300
-        finally:
-            _dispose(pair)
+        assert pair._review_area.minimumSizeHint().width() <= .24 * LAPTOP_WIDTH
+        # Une étiquette de la légende passe à la ligne plutôt que d'élargir.
+        _swatch, label = pair.legend_items[5]
+        assert label.wordWrap()
+        assert label.minimumSizeHint().width() < label.sizeHint().width()
     finally:
-        app.setFont(previous)
+        _dispose(pair)

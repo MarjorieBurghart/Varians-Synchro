@@ -28,7 +28,7 @@ from .ui_proposals import ask, line_names, named, ProposalReviewDialog, replaced
 from .ui_reading_order import ReadingOrderDialog
 from .group_labels import compact_line_names
 from .shortcuts import is_mac
-from .viewer import LegendSwatch, line_style
+from .viewer import LegendSwatch, OneLineFirstLabel, line_style
 from .ui_widgets import (_run_modal, call_soon, system_shortcut, FlowLayout, QComboBox, QDialog, QLabel, QListWidget, QMessageBox,
                          QPushButton, QTabWidget)
 
@@ -66,6 +66,15 @@ def _beside(*widgets):
     box = QWidget()
     layout = QHBoxLayout(box)
     layout.setContentsMargins(0, 0, 0, 0)
+    for widget in widgets:
+        layout.addWidget(widget)
+    return box
+
+
+def _flowing(*widgets):
+    """Widgets on one row, which wraps in a narrow panel (FlowLayout)."""
+    box = QWidget()
+    layout = FlowLayout(box)
     for widget in widgets:
         layout.addWidget(widget)
     return box
@@ -413,7 +422,9 @@ class PairDialog(QDialog):
         self.review_filter.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.review_filter.setMinimumContentsLength(6)
         self.review_filter.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        review_layout.addWidget(_beside(QLabel(tr('review.queue.label')), self.review_filter))
+        # The label above the menu when the panel is narrow: side by side,
+        # they set the minimum width of the panel (CI, Windows fonts).
+        review_layout.addWidget(_flowing(QLabel(tr('review.queue.label')), self.review_filter))
         review_bar = FlowLayout(); review_layout.addLayout(review_bar)
         self.previous_review_button = QPushButton(tr('review.previous'))
         self.previous_review_button.clicked.connect(lambda: self.move_review(-1))
@@ -455,7 +466,10 @@ class PairDialog(QDialog):
         self.legend_items = []
         for style, key in _LEGEND:
             swatch = LegendSwatch(style)
-            label = QLabel(tr(key))
+            # On one line when there is room; a long name (« correspondance
+            # consultée ») wraps rather than widening the panel.
+            label = OneLineFirstLabel(tr(key))
+            label.setWordWrap(True)
             legend_row.addWidget(_beside(swatch, label))
             self.legend_items.append((swatch, label))
         review_layout.addWidget(self.legend)

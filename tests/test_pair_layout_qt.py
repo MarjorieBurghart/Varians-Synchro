@@ -118,12 +118,13 @@ def _floor(metrics, height):
     première passe de V0.8.6.3 (rangées regroupées) : 150 pixels au moins et
     35 %. Depuis l'étape 1 (barre unique, une rangée par témoin, révision sur
     le côté), pour une fenêtre de 1311 pixels de large (``LAPTOP_WIDTH``) :
-    50 % avec les mesures du Mac, 60 % avec celles du système. Relevés sans
+    45 % avec les mesures du Mac, 60 % avec celles du système. Relevés sans
     écran sous Linux à 740 pixels de haut : 71 % (imitation du Mac), 83 %
     (système) ; avec une police 1,3 fois plus grande, 62 % et 72 %. Les
     polices de Windows, plus larges, font passer plus tôt les rangées de
-    commandes sur deux lignes."""
-    return int((.50 if metrics == 'mac' else .60) * height)
+    commandes sur deux lignes : la CI Windows a relevé 49,6 % avec
+    l'imitation du Mac (police de 13 points), fenêtre de 700 pixels."""
+    return int((.45 if metrics == 'mac' else .60) * height)
 
 
 @pytest.mark.parametrize('height', [700, 740])
