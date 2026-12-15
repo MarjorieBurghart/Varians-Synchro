@@ -113,7 +113,7 @@
   <string key="ui.alignement.tei">Alignement TEI</string>
   <string key="ui.aucun.texte.supplementaire.requis.les.images.et">Aucun texte supplémentaire requis : les images et ALTO des témoins suffisent pour commencer.</string>
   <string key="ui.un.texte.txt.md.peut.servir.de">Un texte TXT/MD peut servir de pivot technique ; ce n’est pas nécessairement un témoin éditorial.</string>
-  <string key="ui.les.lb.de.la.tei.indiquent.les">Les &lt;lb/&gt; de la TEI indiquent les lignes du témoin de référence pour l’export Varians.</string>
+  <string key="ui.les.lb.de.la.tei.indiquent.les">Les &lt;lb/&gt; de la TEI indiquent les lignes du témoin pivot pour l’export Varians.</string>
   <string key="ui.ajoutez.un.premier.temoin">Ajoutez un premier témoin.</string>
   <string key="ui.aucune.synchronisation.entre.alto.enregistree">Aucune synchronisation entre ALTO enregistrée.</string>
   <string key="ui.aucun.lien.physique.perime.detecte">Aucun lien physique périmé détecté.</string>
@@ -234,7 +234,7 @@ Toutes ces propositions restent incertaines. Contrôlez les images et validez le
   <string key="alignment.saved_project_reminder">Enregistrez ensuite le projet .vsynch avec le bouton Enregistrer de la fenêtre principale.</string>
   <string key="alignment.manual.select_proposals">Sélectionnez uniquement les propositions à enregistrer ; Ctrl+A pour tout sélectionner.</string>
   <string key="alignment.progress.title">Progression des alignements</string>
-  <string key="alignment.no_tei">Importez une TEI en indiquant son témoin de référence.</string>
+  <string key="alignment.no_tei">Importez une TEI en indiquant le témoin qu’elle transcrit.</string>
   <string key="alignment.no_alto">Associez au moins un ALTO à une page d’un témoin secondaire.</string>
   <string key="alignment.empty">Aucune session d’alignement enregistrée.</string>
   <string key="alignment.auto.title">Alignement automatique</string>
@@ -369,8 +369,8 @@ Appliquer ?</string>
   <string key="export.varians.tooltip">Exporter les synchronisations physiques en deux ensembles : liens validés et propositions à vérifier.</string>
   <string key="export.varians.title">Exportation des alignements pour Varians</string>
   <string key="export.varians.no_witness">Ajoutez au moins un témoin avant de lancer un export.</string>
-  <string key="export.varians.choose_base">Témoin de référence physique (provisoire) :</string>
-  <string key="export.varians.warning">Cet export utilise les lignes physiques du témoin choisi comme référence. Sans correspondance établie avec les &lt;lb/&gt; d’une édition TEI, il ne garantit pas encore la synchronisation texte–images dans Varians. Les groupes périmés sont exclus. Produire deux ensembles séparés (validés / propositions) ?</string>
+  <string key="export.varians.choose_base">Témoin pivot (lignes physiques, provisoire) :</string>
+  <string key="export.varians.warning">Cet export utilise les lignes physiques du témoin choisi comme pivot. Sans correspondance établie avec les &lt;lb/&gt; d’une édition TEI, il ne garantit pas encore la synchronisation texte–images dans Varians. Les groupes périmés sont exclus. Produire deux ensembles séparés (validés / propositions) ?</string>
   <string key="export.varians.choose_empty">Choisissez un dossier VIDE pour les JSON de Varians</string>
   <string key="export.varians.success">Fichiers créés dans : {path}
 Lignes avec base_keys par témoin secondaire (validées / travail) : {summary}
@@ -486,7 +486,7 @@ Le réordonnancement ne modifie pas les sources.</string>
   <string key="resources.project.no_witness">Ajoutez un premier témoin.</string>
   <string key="resources.project.no_alignment">Aucune synchronisation entre témoins enregistrée.</string>
   <string key="resources.project.no_broken_links">Aucune référence de ligne périmée détectée.</string>
-  <string key="resources.project.alignment_help">Le pivot désigne le témoin de référence des synchronisations et de l’export vers Varians. La TEI n’est pas obligatoire.</string>
+  <string key="resources.project.alignment_help">Le pivot est le témoin sur lequel les autres sont alignés, pour les synchronisations et l’export vers Varians. La TEI n’est pas obligatoire.</string>
   <string key="resources.project.choose_path">Choisir maintenant le fichier du nouveau projet</string>
   <string key="resources.project.current_path">Veuillez choisir un autre chemin : ce fichier contient déjà le projet actuellement ouvert.</string>
   <string key="resources.witness.new">Ajouter un témoin…</string>
@@ -769,7 +769,7 @@ Attention : le lot n’a pas pu être rattaché au projet ({error}). Utilisez «
   <string key="error.tei_alignment.lignes_tei_non_uniques">Lignes TEI non uniques (page + numéro)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Témoin cible inconnu</string>
   <string key="error.tei_alignment.associez_moins_alto_pages">Associez au moins un ALTO aux pages de ce témoin</string>
-  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">Le témoin secondaire doit être distinct de la base</string>
+  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">Le témoin secondaire doit être distinct du témoin pivot</string>
   <string key="error.tei_alignment.correspondance_exige_lignes_deux">Une correspondance exige des lignes des deux côtés</string>
   <string key="error.tei_alignment.absence_exactement_cote_vide">Une absence a exactement un côté vide</string>
   <string key="error.tei_alignment.type_statut_invalide">Type ou statut invalide</string>
@@ -876,7 +876,7 @@ Attention : le lot n’a pas pu être rattaché au projet ({error}). Utilisez «
   <string key="error.tei_visual.image_decodee_vide">Image décodée vide.</string>
   <string key="error.tei_visual.recadrage_demande_hors_limage">Le recadrage demandé est hors de l’image.</string>
   <string key="error.tei_visual.coordonnees_ligne_physique_indisponibles">Coordonnées de la ligne physique indisponibles.</string>
-  <string key="error.export.temoin_base_possede_aucune">Le témoin de base ne possède aucune ligne de segmentation liée à une image.</string>
+  <string key="error.export.temoin_base_possede_aucune">Le témoin pivot ne possède aucune ligne de segmentation liée à une image.</string>
   <string key="error.export.temoin_pivot_absent_fichiers">Témoin pivot absent des fichiers JSON</string>
   <string key="error.export.temoin_pivot_porte_role">Le témoin pivot ne porte pas le rôle attendu</string>
   <string key="error.export.cles_physiques_temoin_pivot">Clés physiques du témoin pivot non uniques</string>
@@ -913,7 +913,7 @@ Attention : le lot n’a pas pu être rattaché au projet ({error}). Utilisez «
   <string key="error.resources.empty_xml">XML vide : {path}</string>
   <string key="error.resources.not_tei">Il ne s’agit pas d’une édition TEI : {name}</string>
   <string key="error.export.ambiguous_sessions">Plusieurs sessions ambiguës pour {reference} ↔ {target}</string>
-  <string key="error.export.unknown_reference">Témoin de référence inconnu : {witness}</string>
+  <string key="error.export.unknown_reference">Témoin pivot inconnu : {witness}</string>
   <string key="error.export.inconsistent_pivot">{witness} : pivot incohérent dans le JSON</string>
   <string key="error.export.repeated_line">{witness} : numéro de ligne répété sur une page</string>
   <string key="error.export.invalid_base_keys">{witness} : base_keys invalides ou dupliquées</string>

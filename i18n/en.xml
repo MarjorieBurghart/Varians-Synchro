@@ -11,7 +11,7 @@
   <string key="alignment.counterpart.none">No saved counterpart for this line.</string>
   <string key="alignment.counterpart.hint">Link highlighted in pink, without selecting lines for editing.</string>
   <string key="project.mode.alto_only">Images and ALTO only</string>
-  <string key="project.mode.pivot">Earlier edition / reference text</string>
+  <string key="project.mode.pivot">Earlier edition / pivot text</string>
   <string key="project.mode.tei">TEI transcription with &lt;lb/&gt;</string>
   <string key="alignment.window.title">Visual witness alignment — Varians-Synchro</string>
   <string key="alignment.action.link_lines">Link selected lines</string>
@@ -72,7 +72,7 @@
   <string key="navigation.progress">4 · Finalize</string>
   <string key="ui.les.sources.ne.sont.jamais.modifiees.enregistrez">Source files are never modified. Save your .vsynch project after making changes.</string>
   <string key="ui.h3.ressources.du.projet.h3">&lt;h3&gt;Project resources&lt;/h3&gt;</string>
-  <string key="ui.choisissez.les.ressources.disponibles.ce.choix.est">Choose the resources you have. You can add a TEI file or reference text later.</string>
+  <string key="ui.choisissez.les.ressources.disponibles.ce.choix.est">Choose the resources you have. You can add a TEI file or pivot text later.</string>
   <string key="ui.situation.de.depart">Starting point:</string>
   <string key="witness.add">Add witness</string>
   <string key="source.images.local">Local images</string>
@@ -87,7 +87,7 @@
   <string key="ui.chaque.page.peut.etre.liee.a.une">Each page may use a local image OR an IIIF canvas. ALTO files only need to cover relevant pages.</string>
   <string key="ui.ouvrir.les.pages.et.associer.les.alto">Open pages and link ALTO files</string>
   <string key="ui.h3.synchroniser.les.temoins.h3">&lt;h3&gt;Align witnesses&lt;/h3&gt;</string>
-  <string key="alignment.reference.label">Technical reference:</string>
+  <string key="alignment.reference.label">Technical pivot:</string>
   <string key="alignment.target.label">Witness to align:</string>
   <string key="alignment.open_visual">Open visual line alignment</string>
   <string key="ui.alignement.tei.compatibilite.v0.5">TEI alignment (V0.5 compatibility)</string>
@@ -104,7 +104,7 @@
   <string key="ui.identifiant.stable.par.ex.t1">Stable identifier (e.g. T1)</string>
   <string key="ui.adresse.du.manifest.iiif">IIIF manifest URL</string>
   <string key="ui.manifest.conserve">Manifest saved</string>
-  <string key="ui.texte.pivot">Reference text</string>
+  <string key="ui.texte.pivot">Pivot text</string>
   <string key="ui.edition.tei">TEI edition</string>
   <string key="ui.operation.impossible">Operation failed</string>
   <string key="ui.creez.dabord.un.temoin">Create a witness first.</string>
@@ -112,8 +112,8 @@
   <string key="ui.alignement">Alignment</string>
   <string key="ui.alignement.tei">TEI alignment</string>
   <string key="ui.aucun.texte.supplementaire.requis.les.images.et">No reference text is needed: witness images and ALTO files are sufficient to start.</string>
-  <string key="ui.un.texte.txt.md.peut.servir.de">A TXT/MD text may be used as a technical reference; it need not be an editorial witness.</string>
-  <string key="ui.les.lb.de.la.tei.indiquent.les">TEI &lt;lb/&gt; elements mark reference-witness lines for the Varians export.</string>
+  <string key="ui.un.texte.txt.md.peut.servir.de">A TXT/MD text may be used as a technical pivot; it need not be an editorial witness.</string>
+  <string key="ui.les.lb.de.la.tei.indiquent.les">TEI &lt;lb/&gt; elements mark pivot-witness lines for the Varians export.</string>
   <string key="ui.ajoutez.un.premier.temoin">Add your first witness.</string>
   <string key="ui.aucune.synchronisation.entre.alto.enregistree">No ALTO-to-ALTO alignment saved yet.</string>
   <string key="ui.aucun.lien.physique.perime.detecte">No outdated physical-line links found.</string>
@@ -163,7 +163,7 @@ selection</string>
   <string key="ui.intervalle.s.ignore.s"> skipped intervals.</string>
   <string key="ui.lignes"> lines · </string>
   <string key="ui.groupes"> groups · </string>
-  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">An earlier text has been saved as an optional reference.</string>
+  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">An earlier text has been saved as an optional pivot.</string>
   <string key="ui.pages.associees.a.un.alto">pages linked to ALTO</string>
   <string key="ui.aucune.association.non.ambigue.trouvee.par.les">No unambiguous matches based on file names.
 Select pages to link manually.</string>
@@ -171,7 +171,7 @@ Select pages to link manually.</string>
 They have not been verified: check ALTO boxes on the images.
 Apply?</string>
   <string key="ui.selectionnez.des.pages.iiif.dans.la.liste">Select IIIF pages in the list.</string>
-  <string key="ui.vous.pouvez.aligner.directement.les.lignes.alto">You can align two witnesses directly from their ALTO line boxes, with no HTR, TEI or earlier edition. You may change the technical reference later.</string>
+  <string key="ui.vous.pouvez.aligner.directement.les.lignes.alto">You can align two witnesses directly from their ALTO line boxes, with no HTR, TEI or earlier edition. You may change the technical pivot later.</string>
   <string key="ui.sessions.tei.heritees">Legacy TEI sessions:</string>
   <string key="ui.aucune.tei.de.reference.na.ete.importee">No reference TEI was imported. TEI is not needed for direct ALTO alignment.</string>
   <string key="ui.lhtr.nest.quun.indice.facultatif.les.propositions">HTR is optional supporting evidence. Suggested links remain UNCERTAIN until visual review.
@@ -181,7 +181,7 @@ Choose which groups to save; all are preselected.</string>
   <string key="ui.page.s.associee.s">pages linked,</string>
   <string key="ui.ignoree.s">ignored.</string>
   <string key="ui.non.enregistre">· unsaved</string>
-  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">The earlier edition is saved as an optional reference. Reference-text-to-HTR matching is planned for a later version; visual ALTO alignment is available now.</string>
+  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">The earlier edition is saved as an optional pivot. Pivot-text-to-HTR matching is planned for a later version; visual ALTO alignment is available now.</string>
   <string key="ui.une.tei.avec.lb.peut.servir.de">A TEI file with &lt;lb/&gt; may be used as an editorial reference through the legacy TEI editor. You can also align ALTO lines directly.</string>
   <string key="ui.groupes.sauvegardes">groups saved,</string>
   <string key="ui.ignores.ils.necessitent.une.verification.sur.les">skipped.
@@ -223,7 +223,7 @@ All suggested links remain uncertain. Review the images, validate correct links,
   <string key="common.error_export">Export error</string>
   <string key="alignment.sync_title">Synchronization</string>
   <string key="alignment.reference.select_title">TEI reference</string>
-  <string key="alignment.reference.select_prompt">Choose reference witness</string>
+  <string key="alignment.reference.select_prompt">Choose the reference</string>
   <string key="alignment.target.select_prompt">Choose secondary witness</string>
   <string key="alignment.manual.multiselect_hint">Multiple selection: Ctrl / Shift. A line can belong to only one alignment.</string>
   <string key="alignment.mode.label">Mode:</string>
@@ -234,7 +234,7 @@ All suggested links remain uncertain. Review the images, validate correct links,
   <string key="alignment.saved_project_reminder">Then save the .vsynch project using Save in the main window.</string>
   <string key="alignment.manual.select_proposals">Select only the suggestions to save; Ctrl+A selects all.</string>
   <string key="alignment.progress.title">Alignment progress</string>
-  <string key="alignment.no_tei">Import a TEI file and specify its reference witness.</string>
+  <string key="alignment.no_tei">Import a TEI file and specify the witness it transcribes.</string>
   <string key="alignment.no_alto">Link an ALTO file to at least one page of a secondary witness.</string>
   <string key="alignment.empty">No saved alignment session.</string>
   <string key="alignment.auto.title">Automatic alignment</string>
@@ -357,9 +357,9 @@ Apply?</string>
   <string key="alignment.residual.save">Save selected extensions</string>
   <string key="alignment.residual.saved">{groups} group(s) extended, {lines} line(s) added. Review the dashed-blue correspondences before validation.</string>
   <string key="export.varians.only_base">Add and align a secondary witness before exporting correspondences.</string>
-  <string key="export.varians.audit_warning">Warning: the reference witness « {base} » correctly has no base_keys. The secondary witnesses below lack validated or exportable correspondences. Figures: lines with base_keys in validated / working.</string>
+  <string key="export.varians.audit_warning">Warning: the pivot witness « {base} » correctly has no base_keys. The secondary witnesses below lack validated or exportable correspondences. Figures: lines with base_keys in validated / working.</string>
   <string key="export.varians.audit_confirmation">Continue despite these warnings? To use proposals not yet validated, load the JSON from working/ rather than validated/.</string>
-  <string key="export.varians.reason.no_direct_session">no direct alignment session with the reference witness</string>
+  <string key="export.varians.reason.no_direct_session">no direct alignment session with the pivot</string>
   <string key="export.varians.reason.no_saved_links">no saved correspondences</string>
   <string key="export.varians.reason.stale_or_ignored">stale links or out-of-scope lines</string>
   <string key="export.varians.reason.absence_only">confirmed absences only</string>
@@ -369,8 +369,8 @@ Apply?</string>
   <string key="export.varians.tooltip">Export physical alignments in two sets: validated links and links requiring review.</string>
   <string key="export.varians.title">Export alignments for Varians</string>
   <string key="export.varians.no_witness">Add at least one witness before exporting.</string>
-  <string key="export.varians.choose_base">Temporary physical reference witness:</string>
-  <string key="export.varians.warning">This export uses physical lines of the chosen witness as its reference. Until these lines are mapped to the &lt;lb/&gt; elements of an edition TEI, edition-to-image synchronization in Varians is not yet assured. Stale groups are excluded. Produce separate validated / working sets?</string>
+  <string key="export.varians.choose_base">Pivot witness (physical lines, temporary):</string>
+  <string key="export.varians.warning">This export uses physical lines of the witness chosen as pivot. Until these lines are mapped to the &lt;lb/&gt; elements of an edition TEI, edition-to-image synchronization in Varians is not yet assured. Stale groups are excluded. Produce separate validated / working sets?</string>
   <string key="export.varians.choose_empty">Choose an EMPTY folder for the Varians JSON files</string>
   <string key="export.varians.success">Files written to: {path}
 Secondary lines with base_keys (validated / working): {summary}
@@ -397,7 +397,7 @@ See rapport_export.json and the guide: keys are physical until a TEI edition is 
   <string key="progress.action.tip">Estimate textual progression between validated links, across pages when necessary.</string>
   <string key="progress.legacy.geometry">Old geometric interpolation (compatibility)</string>
   <string key="progress.title">Text-quantity alignment — preview</string>
-  <string key="progress.summary">{count} suggested groups; {intervals} calculated intervals of {total}. Proposed lines: reference {ref}, target {target}.</string>
+  <string key="progress.summary">{count} suggested groups; {intervals} calculated intervals of {total}. Proposed lines: pivot {ref}, target {target}.</string>
   <string key="progress.preview.tip">Suggestions are uncertain. htr = recognized character count, geometry = visual line length, uniform = equal weight. Review before saving; manual and validated links are protected.</string>
   <string key="progress.warnings">Intervals requiring attention:</string>
   <string key="progress.warning.crossing_or_overlapping_anchors">Two validated anchors contradict reading order: correct the anchors.</string>
@@ -486,7 +486,7 @@ Reordering does not change sources.</string>
   <string key="resources.project.no_witness">Add your first witness.</string>
   <string key="resources.project.no_alignment">No witness alignment has been saved yet.</string>
   <string key="resources.project.no_broken_links">No outdated line references detected.</string>
-  <string key="resources.project.alignment_help">The pivot is the reference witness for alignments and export to Varians. A TEI edition is optional.</string>
+  <string key="resources.project.alignment_help">The pivot is the witness the others are aligned with, for alignments and the export to Varians. A TEI edition is optional.</string>
   <string key="resources.project.choose_path">Choose where to save the new project</string>
   <string key="resources.project.current_path">Choose a different location: this file belongs to the currently open project.</string>
   <string key="resources.witness.new">Add witness…</string>
@@ -769,7 +769,7 @@ Warning: the batch could not be registered in the project ({error}). Use “Atta
   <string key="error.tei_alignment.lignes_tei_non_uniques">Non-unique TEI lines (page + number)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Unknown target witness</string>
   <string key="error.tei_alignment.associez_moins_alto_pages">Link at least one ALTO file to this witness’s pages</string>
-  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">The secondary witness must differ from the reference witness</string>
+  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">The secondary witness must differ from the pivot witness</string>
   <string key="error.tei_alignment.correspondance_exige_lignes_deux">A correspondence requires lines on both sides</string>
   <string key="error.tei_alignment.absence_exactement_cote_vide">An absence has exactly one empty side</string>
   <string key="error.tei_alignment.type_statut_invalide">Invalid type or state</string>
@@ -876,7 +876,7 @@ Warning: the batch could not be registered in the project ({error}). Use “Atta
   <string key="error.tei_visual.image_decodee_vide">Decoded image is empty.</string>
   <string key="error.tei_visual.recadrage_demande_hors_limage">The requested crop is outside the image.</string>
   <string key="error.tei_visual.coordonnees_ligne_physique_indisponibles">Physical line coordinates unavailable.</string>
-  <string key="error.export.temoin_base_possede_aucune">The reference witness has no segmentation line linked to an image.</string>
+  <string key="error.export.temoin_base_possede_aucune">The pivot witness has no segmentation line linked to an image.</string>
   <string key="error.export.temoin_pivot_absent_fichiers">Pivot witness missing from the JSON files</string>
   <string key="error.export.temoin_pivot_porte_role">The pivot witness does not have the expected role</string>
   <string key="error.export.cles_physiques_temoin_pivot">Non-unique physical keys in the pivot witness</string>
@@ -913,7 +913,7 @@ Warning: the batch could not be registered in the project ({error}). Use “Atta
   <string key="error.resources.empty_xml">Empty XML: {path}</string>
   <string key="error.resources.not_tei">Not a TEI edition: {name}</string>
   <string key="error.export.ambiguous_sessions">Several ambiguous sessions for {reference} ↔ {target}</string>
-  <string key="error.export.unknown_reference">Unknown reference witness: {witness}</string>
+  <string key="error.export.unknown_reference">Unknown pivot witness: {witness}</string>
   <string key="error.export.inconsistent_pivot">{witness}: inconsistent pivot in the JSON</string>
   <string key="error.export.repeated_line">{witness}: line number repeated on a page</string>
   <string key="error.export.invalid_base_keys">{witness}: invalid or duplicate base_keys</string>

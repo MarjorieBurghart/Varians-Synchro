@@ -11,7 +11,7 @@
   <string key="alignment.counterpart.none">Pro tento řádek není uložena žádná korespondence.</string>
   <string key="alignment.counterpart.hint">Korespondence je růžově zvýrazněna, ale není vybrána pro práci.</string>
   <string key="project.mode.alto_only">Pouze obrázky a ALTO</string>
-  <string key="project.mode.pivot">Starší edice / referenční text</string>
+  <string key="project.mode.pivot">Starší edice / pivotní text</string>
   <string key="project.mode.tei">Přepis TEI s &lt;lb/&gt;</string>
   <string key="alignment.window.title">Vizuální zarovnání svědků — Varians-Synchro</string>
   <string key="alignment.action.link_lines">Propojit řádky</string>
@@ -72,7 +72,7 @@
   <string key="navigation.progress">4 · Dokončení</string>
   <string key="ui.les.sources.ne.sont.jamais.modifiees.enregistrez">Zdrojové soubory se nemění. Po úpravách uložte projekt .vsynch.</string>
   <string key="ui.h3.ressources.du.projet.h3">&lt;h3&gt;Zdroje projektu&lt;/h3&gt;</string>
-  <string key="ui.choisissez.les.ressources.disponibles.ce.choix.est">Vyberte dostupné zdroje. Soubor TEI nebo referenční text lze přidat později.</string>
+  <string key="ui.choisissez.les.ressources.disponibles.ce.choix.est">Vyberte dostupné zdroje. Soubor TEI nebo pivotní text lze přidat později.</string>
   <string key="ui.situation.de.depart">Výchozí situace:</string>
   <string key="witness.add">Přidat svědka</string>
   <string key="source.images.local">Místní obrázky</string>
@@ -104,7 +104,7 @@
   <string key="ui.identifiant.stable.par.ex.t1">Stálý identifikátor (např. T1)</string>
   <string key="ui.adresse.du.manifest.iiif">Adresa URL manifestu IIIF</string>
   <string key="ui.manifest.conserve">Manifest uložen</string>
-  <string key="ui.texte.pivot">Referenční text</string>
+  <string key="ui.texte.pivot">Pivotní text</string>
   <string key="ui.edition.tei">Edice TEI</string>
   <string key="ui.operation.impossible">Operaci nelze provést</string>
   <string key="ui.creez.dabord.un.temoin">Nejprve vytvořte svědka.</string>
@@ -112,8 +112,8 @@
   <string key="ui.alignement">Zarovnání</string>
   <string key="ui.alignement.tei">Zarovnání TEI</string>
   <string key="ui.aucun.texte.supplementaire.requis.les.images.et">Referenční text není nutný: k zahájení stačí obrázky svědků a soubory ALTO.</string>
-  <string key="ui.un.texte.txt.md.peut.servir.de">Text TXT/MD lze použít jako technickou referenci; nemusí jít o edičního svědka.</string>
-  <string key="ui.les.lb.de.la.tei.indiquent.les">Elementy &lt;lb/&gt; v TEI označují řádky referenčního svědka pro export do Varians.</string>
+  <string key="ui.un.texte.txt.md.peut.servir.de">Text TXT/MD lze použít jako technický pivot; nemusí jít o edičního svědka.</string>
+  <string key="ui.les.lb.de.la.tei.indiquent.les">Elementy &lt;lb/&gt; v TEI označují řádky pivotního svědka pro export do Varians.</string>
   <string key="ui.ajoutez.un.premier.temoin">Přidejte prvního svědka.</string>
   <string key="ui.aucune.synchronisation.entre.alto.enregistree">Zatím nebylo uloženo žádné zarovnání ALTO–ALTO.</string>
   <string key="ui.aucun.lien.physique.perime.detecte">Nebyla nalezena žádná zastaralá propojení fyzických řádků.</string>
@@ -162,7 +162,7 @@ výběr</string>
   <string key="ui.intervalle.s.ignore.s"> ignorovaných intervalů.</string>
   <string key="ui.lignes"> řádků  · </string>
   <string key="ui.groupes"> skupin  · </string>
-  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">Starší text byl uložen jako volitelná reference.</string>
+  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">Starší text byl uložen jako volitelný pivot.</string>
   <string key="ui.pages.associees.a.un.alto">stránky přiřazené k ALTO</string>
   <string key="ui.aucune.association.non.ambigue.trouvee.par.les">Podle názvů souborů nebyla nalezena jednoznačná shoda.
 Stránky k přiřazení vyberte ručně.</string>
@@ -170,7 +170,7 @@ Stránky k přiřazení vyberte ručně.</string>
 Dosud nebyly ověřeny: zkontrolujte rámečky ALTO na obrázcích.
 Použít?</string>
   <string key="ui.selectionnez.des.pages.iiif.dans.la.liste">Vyberte stránky IIIF ze seznamu.</string>
-  <string key="ui.vous.pouvez.aligner.directement.les.lignes.alto">Dva svědky můžete zarovnat přímo podle rámečků řádků ALTO, bez HTR, TEI nebo starší edice. Technickou referenci lze změnit později.</string>
+  <string key="ui.vous.pouvez.aligner.directement.les.lignes.alto">Dva svědky můžete zarovnat přímo podle rámečků řádků ALTO, bez HTR, TEI nebo starší edice. Technický pivot lze změnit později.</string>
   <string key="ui.sessions.tei.heritees">Starší relace TEI:</string>
   <string key="ui.aucune.tei.de.reference.na.ete.importee">Nebyla importována referenční TEI. K přímému zarovnání ALTO není TEI potřeba.</string>
   <string key="ui.lhtr.nest.quun.indice.facultatif.les.propositions">HTR je pouze pomocný údaj. Návrhy zůstávají NEJISTÉ až do vizuální kontroly. Vyberte skupiny k uložení; všechny jsou předvybrány.</string>
@@ -179,7 +179,7 @@ Použít?</string>
   <string key="ui.page.s.associee.s">přiřazených stránek,</string>
   <string key="ui.ignoree.s">ignorováno.</string>
   <string key="ui.non.enregistre">· neuloženo</string>
-  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">Starší edice byla uložena jako volitelná reference. Porovnávání referenčního textu s HTR je plánováno pro pozdější verzi; vizuální zarovnání ALTO je dostupné již nyní.</string>
+  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">Starší edice byla uložena jako volitelný pivot. Porovnávání pivotního textu s HTR je plánováno pro pozdější verzi; vizuální zarovnání ALTO je dostupné již nyní.</string>
   <string key="ui.une.tei.avec.lb.peut.servir.de">Soubor TEI s &lt;lb/&gt; může sloužit jako ediční reference ve starším editoru TEI. Řádky ALTO lze také zarovnávat přímo.</string>
   <string key="ui.groupes.sauvegardes">Skupiny uloženy</string>
   <string key="ui.ignores.ils.necessitent.une.verification.sur.les">ignorováno. Je nutná kontrola na obrázcích.</string>
@@ -219,7 +219,7 @@ Použít?</string>
   <string key="common.error_export">Chyba exportu</string>
   <string key="alignment.sync_title">Synchronizace</string>
   <string key="alignment.reference.select_title">Reference TEI</string>
-  <string key="alignment.reference.select_prompt">Vyberte referenčního svědka</string>
+  <string key="alignment.reference.select_prompt">Vyberte referenci</string>
   <string key="alignment.target.select_prompt">Vyberte druhého svědka</string>
   <string key="alignment.manual.multiselect_hint">Vícenásobný výběr: Ctrl / Shift. Jeden řádek může být součástí jen jednoho zarovnání.</string>
   <string key="alignment.mode.label">Režim:</string>
@@ -230,7 +230,7 @@ Použít?</string>
   <string key="alignment.saved_project_reminder">Poté uložte projekt .vsynch pomocí tlačítka „Uložit“ v hlavním okně.</string>
   <string key="alignment.manual.select_proposals">Vyberte jen návrhy, které chcete uložit; Ctrl+A vybere všechny.</string>
   <string key="alignment.progress.title">Průběh zarovnání</string>
-  <string key="alignment.no_tei">Importujte soubor TEI a určete jeho referenčního svědka.</string>
+  <string key="alignment.no_tei">Importujte soubor TEI a určete svědka, kterého přepisuje.</string>
   <string key="alignment.no_alto">Přiřaďte soubor ALTO alespoň jedné stránce druhého svědka.</string>
   <string key="alignment.empty">Žádná uložená relace zarovnání.</string>
   <string key="alignment.auto.title">Automatické zarovnání</string>
@@ -352,9 +352,9 @@ Použít?</string>
   <string key="alignment.residual.save">Uložit vybraná rozšíření</string>
   <string key="alignment.residual.saved">Rozšířeno {groups} skupin, přidáno {lines} řádků. Před potvrzením zkontrolujte modrá přerušovaná propojení.</string>
   <string key="export.varians.only_base">Před exportem propojení přidejte a zarovnejte druhého svědka.</string>
-  <string key="export.varians.audit_warning">Varování: referenční svědek « {base} » správně nemá žádné base_keys. Níže uvedení další svědci nemají ověřená nebo exportovatelná propojení. Údaje: řádky s base_keys (ověřené / pracovní).</string>
+  <string key="export.varians.audit_warning">Varování: pivotní svědek « {base} » správně nemá žádné base_keys. Níže uvedení další svědci nemají ověřená nebo exportovatelná propojení. Údaje: řádky s base_keys (ověřené / pracovní).</string>
   <string key="export.varians.audit_confirmation">Pokračovat navzdory varováním? Chcete-li použít dosud neověřené návrhy, načtěte soubory JSON ze složky working/ namísto validated/.</string>
-  <string key="export.varians.reason.no_direct_session">žádná přímá relace zarovnání s referenčním svědkem</string>
+  <string key="export.varians.reason.no_direct_session">žádná přímá relace zarovnání s pivotním svědkem</string>
   <string key="export.varians.reason.no_saved_links">žádná uložená propojení</string>
   <string key="export.varians.reason.stale_or_ignored">zastaralá propojení nebo řádky mimo vymezený rozsah</string>
   <string key="export.varians.reason.absence_only">pouze potvrzené absence</string>
@@ -364,8 +364,8 @@ Použít?</string>
   <string key="export.varians.tooltip">Exportovat fyzická zarovnání ve dvou sadách: ověřená propojení a propojení vyžadující kontrolu.</string>
   <string key="export.varians.title">Export zarovnání pro Varians</string>
   <string key="export.varians.no_witness">Před exportem přidejte alespoň jednoho svědka.</string>
-  <string key="export.varians.choose_base">Fyzický referenční svědek (prozatímní):</string>
-  <string key="export.varians.warning">Tento export používá fyzické řádky vybraného svědka jako referenci. Dokud se tyto řádky nepřiřadí k elementům &lt;lb/&gt; edice TEI, synchronizace edice s obrázky ve Varians není zaručena. Zastaralé skupiny jsou vyloučeny. Vytvořit samostatné sady validated/ a working/?</string>
+  <string key="export.varians.choose_base">Pivotní svědek (fyzické řádky, prozatímní):</string>
+  <string key="export.varians.warning">Tento export používá fyzické řádky svědka zvoleného jako pivot. Dokud se tyto řádky nepřiřadí k elementům &lt;lb/&gt; edice TEI, synchronizace edice s obrázky ve Varians není zaručena. Zastaralé skupiny jsou vyloučeny. Vytvořit samostatné sady validated/ a working/?</string>
   <string key="export.varians.choose_empty">Vybrat PRÁZDNOU složku pro JSON Varians</string>
   <string key="export.varians.success">Soubory zapsány do: {path}
 Řádky dalších svědků s base_keys (ověřené / pracovní): {summary}
@@ -392,7 +392,7 @@ Viz rapport_export.json a příručka: do přiřazení edice TEI klíče odkazuj
   <string key="progress.action.tip">Vypočítat postup textu mezi potvrzenými kotvami i přes více stránek.</string>
   <string key="progress.legacy.geometry">Starší geometrická interpolace (kompatibilita)</string>
   <string key="progress.title">Zarovnání podle objemu textu — náhled</string>
-  <string key="progress.summary">{count} navržených skupin; {intervals} vypočtených intervalů z {total}. Navržené řádky: reference {ref}, cíl {target}.</string>
+  <string key="progress.summary">{count} navržených skupin; {intervals} vypočtených intervalů z {total}. Navržené řádky: pivot {ref}, cíl {target}.</string>
   <string key="progress.preview.tip">Návrhy jsou nejisté. htr = počet rozpoznaných znaků, geometry = vizuální délka řádku, uniform = rovnoměrná váha. Před uložením zkontrolujte; ruční a ověřená propojení jsou chráněna.</string>
   <string key="progress.warnings">Intervaly vyžadující pozornost:</string>
   <string key="progress.warning.crossing_or_overlapping_anchors">Dvě ověřené kotvy odporují pořadí čtení: opravte je.</string>
@@ -481,7 +481,7 @@ Upraví se {affected} nejistých automatických skupin; vytvoří se {groups} sk
   <string key="resources.project.no_witness">Přidejte prvního svědka.</string>
   <string key="resources.project.no_alignment">Dosud není uloženo žádné zarovnání svědků.</string>
   <string key="resources.project.no_broken_links">Nebyly nalezeny zastaralé odkazy na řádky.</string>
-  <string key="resources.project.alignment_help">Pivot je referenční svědek pro zarovnání a export do Varians. TEI není povinná.</string>
+  <string key="resources.project.alignment_help">Pivot je svědek, se kterým se zarovnávají ostatní, pro zarovnání a export do Varians. TEI není povinná.</string>
   <string key="resources.project.choose_path">Vybrat soubor nového projektu</string>
   <string key="resources.project.current_path">Vyberte jinou cestu: tento soubor patří právě otevřenému projektu.</string>
   <string key="resources.witness.new">Přidat svědka…</string>
@@ -629,7 +629,7 @@ Jeho synchronizace ({sessions}) a jejich skupiny ({groups}, z toho potvrzené: {
   <string key="ui.alignment.pair_status">{reference} ↔ {target}: skupiny: {groups}, řádky: {reference_covered}/{reference_total} a {target_covered}/{target_total}</string>
   <string key="ui.alignment.list.tip">Dvojklikem na dvojici nebo klávesou Enter otevřete její zarovnání. Jedním kliknutím ji vyberete v obou nabídkách.</string>
   <string key="ui.final.export_project.action">Vytvořit předvyplněný projekt Varians…</string>
-  <string key="ui.final.export_project.tip">Připravit složku projektu s project.xml, kopií referenční TEI, svědky a soubory JSON zarovnání. Ověřte kompatibilitu s nainstalovanou verzí Varians.</string>
+  <string key="ui.final.export_project.tip">Připravit složku projektu s project.xml, kopií pivotní TEI, svědky a soubory JSON zarovnání. Ověřte kompatibilitu s nainstalovanou verzí Varians.</string>
   <string key="ui.final.export_project.no_tei">K pivotu není přiřazena žádná edice TEI: projekt Varians dostane prázdnou edici TEI, jako při volbě „Začít novou transkripci“ ve Varians.</string>
   <string key="ui.final.export_project.prepare_pivot">Chcete-li v ní připravit značky &lt;pb/&gt; a &lt;lb/&gt; pivotu: ve Varians v nabídce Soubor → „Nastavení projektu…“ zaškrtněte „Připravit značky &lt;pb/&gt; pivotního svědka v prázdném TEI“.</string>
   <string key="ui.final.export_project.confirm">Export používá známý formát Varians project.xml a odkazuje na vaše obrázky a zdroje ALTO/PAGE. Na jiném počítači může být třeba upravit externí cesty. Pokračovat?</string>
@@ -671,8 +671,8 @@ Kopie byly zaznamenány v projektu. Nezapomeňte uložit soubor .vsynch.</string
   <string key="ui.audit.issue.stale_or_ignored_line">Chybějící nebo ignorovaný řádek ve vazbě</string>
   <string key="ui.audit.issue.line_in_multiple_groups">Řádek použit ve více vazbách</string>
   <string key="ui.audit.issue.cannot_analyze_anchors">Nelze analyzovat kotvy korespondencí</string>
-  <string key="ui.audit.issue.unknown_export_base">Neznámá reference exportu</string>
-  <string key="ui.audit.issue.secondary_no_base_keys">Druhý svědek bez exportovatelné korespondence s referencí</string>
+  <string key="ui.audit.issue.unknown_export_base">Neznámý pivot exportu</string>
+  <string key="ui.audit.issue.secondary_no_base_keys">Druhý svědek bez exportovatelné korespondence s pivotem</string>
   <string key="ui.audit.issue.secondary_only_uncertain">Druhý svědek obsahuje pouze neověřené návrhy</string>
   <string key="ui.audit.issue.export_preflight_failed">Export fyzických referencí nelze provést</string>
   <string key="ui.audit.issue.anchor_anchors_out_of_order">Kotvy v rozporném pořadí</string>
@@ -762,7 +762,7 @@ Varování: dávku se nepodařilo zaznamenat do projektu ({error}). Po kontrole 
   <string key="error.tei_alignment.lignes_tei_non_uniques">Řádky TEI nejsou jedinečné (stránka + číslo)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Neznámý cílový svědek</string>
   <string key="error.tei_alignment.associez_moins_alto_pages">Přiřaďte ke stránkám tohoto svědka alespoň jeden soubor ALTO</string>
-  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">Druhý svědek musí být jiný než referenční svědek</string>
+  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">Druhý svědek musí být jiný než pivotní svědek</string>
   <string key="error.tei_alignment.correspondance_exige_lignes_deux">Korespondence vyžaduje řádky na obou stranách</string>
   <string key="error.tei_alignment.absence_exactement_cote_vide">Absence má právě jednu prázdnou stranu</string>
   <string key="error.tei_alignment.type_statut_invalide">Neplatný typ nebo stav</string>
@@ -869,7 +869,7 @@ Varování: dávku se nepodařilo zaznamenat do projektu ({error}). Po kontrole 
   <string key="error.tei_visual.image_decodee_vide">Dekódovaný obrázek je prázdný.</string>
   <string key="error.tei_visual.recadrage_demande_hors_limage">Požadované oříznutí leží mimo obrázek.</string>
   <string key="error.tei_visual.coordonnees_ligne_physique_indisponibles">Souřadnice fyzického řádku nejsou dostupné.</string>
-  <string key="error.export.temoin_base_possede_aucune">Referenční svědek nemá žádný řádek segmentace propojený s obrázkem.</string>
+  <string key="error.export.temoin_base_possede_aucune">Pivotní svědek nemá žádný řádek segmentace propojený s obrázkem.</string>
   <string key="error.export.temoin_pivot_absent_fichiers">Pivotní svědek v souborech JSON chybí</string>
   <string key="error.export.temoin_pivot_porte_role">Pivotní svědek nemá očekávanou roli</string>
   <string key="error.export.cles_physiques_temoin_pivot">Fyzické klíče pivotního svědka nejsou jedinečné</string>
@@ -906,7 +906,7 @@ Varování: dávku se nepodařilo zaznamenat do projektu ({error}). Po kontrole 
   <string key="error.resources.empty_xml">Prázdné XML: {path}</string>
   <string key="error.resources.not_tei">Nejde o edici TEI: {name}</string>
   <string key="error.export.ambiguous_sessions">Více nejednoznačných relací pro {reference} ↔ {target}</string>
-  <string key="error.export.unknown_reference">Neznámý referenční svědek: {witness}</string>
+  <string key="error.export.unknown_reference">Neznámý pivotní svědek: {witness}</string>
   <string key="error.export.inconsistent_pivot">{witness}: nekonzistentní pivot v JSON</string>
   <string key="error.export.repeated_line">{witness}: opakované číslo řádku na stránce</string>
   <string key="error.export.invalid_base_keys">{witness}: neplatné nebo duplicitní base_keys</string>

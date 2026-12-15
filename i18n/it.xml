@@ -11,7 +11,7 @@
   <string key="alignment.counterpart.none">Nessuna corrispondenza registrata per questa riga.</string>
   <string key="alignment.counterpart.hint">Corrispondenza evidenziata in rosa, non selezionata per il lavoro.</string>
   <string key="project.mode.alto_only">Solo immagini e ALTO</string>
-  <string key="project.mode.pivot">Edizione precedente / testo di riferimento</string>
+  <string key="project.mode.pivot">Edizione precedente / testo pivot</string>
   <string key="project.mode.tei">Trascrizione TEI con &lt;lb/&gt;</string>
   <string key="alignment.window.title">Allineamento visivo dei testimoni — Varians-Synchro</string>
   <string key="alignment.action.link_lines">Collega le righe</string>
@@ -72,7 +72,7 @@
   <string key="navigation.progress">4 · Finalizzare</string>
   <string key="ui.les.sources.ne.sont.jamais.modifiees.enregistrez">Le sorgenti non vengono mai modificate. Salva il progetto .vsynch dopo le operazioni.</string>
   <string key="ui.h3.ressources.du.projet.h3">&lt;h3&gt;Risorse del progetto&lt;/h3&gt;</string>
-  <string key="ui.choisissez.les.ressources.disponibles.ce.choix.est">Selezionare le risorse disponibili. Un file TEI o un testo di riferimento può essere aggiunto in seguito.</string>
+  <string key="ui.choisissez.les.ressources.disponibles.ce.choix.est">Selezionare le risorse disponibili. Un file TEI o un testo pivot può essere aggiunto in seguito.</string>
   <string key="ui.situation.de.depart">Situazione iniziale:</string>
   <string key="witness.add">Aggiungi testimone</string>
   <string key="source.images.local">Immagini locali</string>
@@ -104,7 +104,7 @@
   <string key="ui.identifiant.stable.par.ex.t1">Identificativo stabile (es. T1)</string>
   <string key="ui.adresse.du.manifest.iiif">URL del manifest IIIF</string>
   <string key="ui.manifest.conserve">Manifest salvato</string>
-  <string key="ui.texte.pivot">Testo di riferimento</string>
+  <string key="ui.texte.pivot">Testo pivot</string>
   <string key="ui.edition.tei">Edizione TEI</string>
   <string key="ui.operation.impossible">Operazione impossibile</string>
   <string key="ui.creez.dabord.un.temoin">Crea prima un testimone.</string>
@@ -112,8 +112,8 @@
   <string key="ui.alignement">Allineamento</string>
   <string key="ui.alignement.tei">Allineamento TEI</string>
   <string key="ui.aucun.texte.supplementaire.requis.les.images.et">Non occorre un testo di riferimento: per iniziare bastano le immagini dei testimoni e i file ALTO.</string>
-  <string key="ui.un.texte.txt.md.peut.servir.de">Un testo TXT/MD può servire da riferimento tecnico; non deve necessariamente essere un testimone editoriale.</string>
-  <string key="ui.les.lb.de.la.tei.indiquent.les">Gli elementi TEI &lt;lb/&gt; indicano le righe del testimone di riferimento per l'esportazione verso Varians.</string>
+  <string key="ui.un.texte.txt.md.peut.servir.de">Un testo TXT/MD può servire da pivot tecnico; non deve necessariamente essere un testimone editoriale.</string>
+  <string key="ui.les.lb.de.la.tei.indiquent.les">Gli elementi TEI &lt;lb/&gt; indicano le righe del testimone pivot per l'esportazione verso Varians.</string>
   <string key="ui.ajoutez.un.premier.temoin">Aggiungere il primo testimone.</string>
   <string key="ui.aucune.synchronisation.entre.alto.enregistree">Nessun allineamento ALTO–ALTO ancora salvato.</string>
   <string key="ui.aucun.lien.physique.perime.detecte">Nessun collegamento obsoleto tra righe fisiche rilevato.</string>
@@ -162,7 +162,7 @@ selezione</string>
   <string key="ui.intervalle.s.ignore.s"> intervalli ignorati.</string>
   <string key="ui.lignes"> righe  · </string>
   <string key="ui.groupes"> gruppi  · </string>
-  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">Un testo precedente è stato conservato come riferimento facoltativo.</string>
+  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">Un testo precedente è stato conservato come pivot facoltativo.</string>
   <string key="ui.pages.associees.a.un.alto">pagine associate ad ALTO</string>
   <string key="ui.aucune.association.non.ambigue.trouvee.par.les">Nessuna corrispondenza univoca trovata in base ai nomi dei file.
 Selezionare le pagine da associare manualmente.</string>
@@ -170,7 +170,7 @@ Selezionare le pagine da associare manualmente.</string>
 Non sono state verificate: controllare i riquadri ALTO sulle immagini.
 Applicare?</string>
   <string key="ui.selectionnez.des.pages.iiif.dans.la.liste">Seleziona pagine IIIF nell'elenco.</string>
-  <string key="ui.vous.pouvez.aligner.directement.les.lignes.alto">È possibile allineare direttamente due testimoni a partire dai riquadri delle righe ALTO, senza HTR, TEI o edizioni precedenti. Il riferimento tecnico può essere modificato in seguito.</string>
+  <string key="ui.vous.pouvez.aligner.directement.les.lignes.alto">È possibile allineare direttamente due testimoni a partire dai riquadri delle righe ALTO, senza HTR, TEI o edizioni precedenti. Il pivot tecnico può essere modificato in seguito.</string>
   <string key="ui.sessions.tei.heritees">Sessioni TEI precedenti:</string>
   <string key="ui.aucune.tei.de.reference.na.ete.importee">Nessuna TEI di riferimento importata. La TEI non è necessaria per l'allineamento diretto ALTO.</string>
   <string key="ui.lhtr.nest.quun.indice.facultatif.les.propositions">L'HTR è solo un'indicazione facoltativa. Le proposte restano INCERTE fino alla verifica visiva. Seleziona i gruppi da salvare; sono tutti preselezionati.</string>
@@ -179,7 +179,7 @@ Applicare?</string>
   <string key="ui.page.s.associee.s">pagine associate,</string>
   <string key="ui.ignoree.s">ignorate.</string>
   <string key="ui.non.enregistre">· non salvato</string>
-  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">L'edizione precedente è conservata come riferimento facoltativo. La corrispondenza tra testo di riferimento e HTR è prevista per una versione futura; l'allineamento visivo ALTO è già disponibile.</string>
+  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">L'edizione precedente è conservata come pivot facoltativo. La corrispondenza tra testo pivot e HTR è prevista per una versione futura; l'allineamento visivo ALTO è già disponibile.</string>
   <string key="ui.une.tei.avec.lb.peut.servir.de">Un file TEI con &lt;lb/&gt; può fungere da riferimento editoriale tramite il precedente editor TEI. È anche possibile allineare direttamente le righe ALTO.</string>
   <string key="ui.groupes.sauvegardes">Gruppi salvati</string>
   <string key="ui.ignores.ils.necessitent.une.verification.sur.les">ignorati. È necessaria la verifica sulle immagini.</string>
@@ -219,7 +219,7 @@ Applicare?</string>
   <string key="common.error_export">Errore di esportazione</string>
   <string key="alignment.sync_title">Sincronizzazione</string>
   <string key="alignment.reference.select_title">Riferimento TEI</string>
-  <string key="alignment.reference.select_prompt">Scegliere il testimone di riferimento</string>
+  <string key="alignment.reference.select_prompt">Scegliere il riferimento</string>
   <string key="alignment.target.select_prompt">Scegliere il testimone secondario</string>
   <string key="alignment.manual.multiselect_hint">Selezione multipla: Ctrl / Maiusc. Una riga può appartenere a un solo allineamento.</string>
   <string key="alignment.mode.label">Modalità:</string>
@@ -230,7 +230,7 @@ Applicare?</string>
   <string key="alignment.saved_project_reminder">Salvare poi il progetto .vsynch tramite «Salva» nella finestra principale.</string>
   <string key="alignment.manual.select_proposals">Selezionare solo i suggerimenti da salvare; Ctrl+A li seleziona tutti.</string>
   <string key="alignment.progress.title">Avanzamento dell'allineamento</string>
-  <string key="alignment.no_tei">Importare un file TEI e indicarne il testimone di riferimento.</string>
+  <string key="alignment.no_tei">Importare un file TEI e indicare il testimone che trascrive.</string>
   <string key="alignment.no_alto">Associare un file ALTO ad almeno una pagina di un testimone secondario.</string>
   <string key="alignment.empty">Nessuna sessione di allineamento salvata.</string>
   <string key="alignment.auto.title">Allineamento automatico</string>
@@ -352,9 +352,9 @@ Applicare?</string>
   <string key="alignment.residual.save">Salvare le estensioni selezionate</string>
   <string key="alignment.residual.saved">{groups} gruppi estesi, {lines} righe aggiunte. Controllare le corrispondenze blu tratteggiate prima della convalida.</string>
   <string key="export.varians.only_base">Aggiungere e allineare un testimone secondario prima di esportare le corrispondenze.</string>
-  <string key="export.varians.audit_warning">Attenzione: il testimone di riferimento « {base} » non ha correttamente alcun base_keys. I testimoni secondari seguenti non dispongono di corrispondenze convalidate o esportabili. Valori: righe con base_keys (convalidate / di lavoro).</string>
+  <string key="export.varians.audit_warning">Attenzione: il testimone pivot « {base} » non ha correttamente alcun base_keys. I testimoni secondari seguenti non dispongono di corrispondenze convalidate o esportabili. Valori: righe con base_keys (convalidate / di lavoro).</string>
   <string key="export.varians.audit_confirmation">Continuare nonostante gli avvisi? Per usare suggerimenti non ancora convalidati, caricare il JSON da working/ anziché da validated/.</string>
-  <string key="export.varians.reason.no_direct_session">nessuna sessione di allineamento diretto con il testimone di riferimento</string>
+  <string key="export.varians.reason.no_direct_session">nessuna sessione di allineamento diretto con il pivot</string>
   <string key="export.varians.reason.no_saved_links">nessuna corrispondenza salvata</string>
   <string key="export.varians.reason.stale_or_ignored">collegamenti obsoleti o righe fuori ambito</string>
   <string key="export.varians.reason.absence_only">solo assenze confermate</string>
@@ -364,8 +364,8 @@ Applicare?</string>
   <string key="export.varians.tooltip">Esportare allineamenti fisici in due serie: collegamenti convalidati e collegamenti da verificare.</string>
   <string key="export.varians.title">Esportazione allineamenti per Varians</string>
   <string key="export.varians.no_witness">Aggiungi almeno un testimone prima dell'esportazione.</string>
-  <string key="export.varians.choose_base">Testimone fisico di riferimento (provvisorio):</string>
-  <string key="export.varians.warning">Questa esportazione utilizza come riferimento le righe fisiche del testimone scelto. Finché tali righe non sono associate agli elementi &lt;lb/&gt; di un'edizione TEI, la sincronizzazione tra edizione e immagini in Varians non è garantita. I gruppi obsoleti sono esclusi. Generare serie separate validated/ e working/?</string>
+  <string key="export.varians.choose_base">Testimone pivot (righe fisiche, provvisorio):</string>
+  <string key="export.varians.warning">Questa esportazione utilizza le righe fisiche del testimone scelto come pivot. Finché tali righe non sono associate agli elementi &lt;lb/&gt; di un'edizione TEI, la sincronizzazione tra edizione e immagini in Varians non è garantita. I gruppi obsoleti sono esclusi. Generare serie separate validated/ e working/?</string>
   <string key="export.varians.choose_empty">Scegli una cartella VUOTA per i JSON Varians</string>
   <string key="export.varians.success">File scritti in: {path}
 Righe dei testimoni secondari con base_keys (convalidate / di lavoro): {summary}
@@ -392,7 +392,7 @@ Consultare rapport_export.json e la guida: le chiavi si riferiscono alle righe f
   <string key="progress.action.tip">Calcola la progressione testuale tra ancore convalidate, anche su più pagine.</string>
   <string key="progress.legacy.geometry">Vecchia interpolazione geometrica (compatibilità)</string>
   <string key="progress.title">Allineamento per quantità di testo — anteprima</string>
-  <string key="progress.summary">{count} gruppi proposti; {intervals} intervalli calcolati su {total}. Righe proposte: riferimento {ref}, destinazione {target}.</string>
+  <string key="progress.summary">{count} gruppi proposti; {intervals} intervalli calcolati su {total}. Righe proposte: pivot {ref}, destinazione {target}.</string>
   <string key="progress.preview.tip">I suggerimenti sono incerti. htr = numero di caratteri riconosciuti, geometry = lunghezza visiva della riga, uniform = peso uguale. Verificare prima di salvare; i collegamenti manuali e convalidati sono protetti.</string>
   <string key="progress.warnings">Intervalli che richiedono attenzione:</string>
   <string key="progress.warning.crossing_or_overlapping_anchors">Due ancore convalidate contraddicono l'ordine di lettura: correggerle.</string>
@@ -481,7 +481,7 @@ Saranno adeguati {affected} gruppi automatici incerti; saranno creati {groups} g
   <string key="resources.project.no_witness">Aggiungi un primo testimone.</string>
   <string key="resources.project.no_alignment">Nessun allineamento tra testimoni salvato.</string>
   <string key="resources.project.no_broken_links">Nessun riferimento a righe obsoleto rilevato.</string>
-  <string key="resources.project.alignment_help">Il pivot è il testimone di riferimento per l'allineamento e l'esportazione in Varians. La TEI non è obbligatoria.</string>
+  <string key="resources.project.alignment_help">Il pivot è il testimone a cui gli altri sono allineati, per l'allineamento e l'esportazione in Varians. La TEI non è obbligatoria.</string>
   <string key="resources.project.choose_path">Scegli il file del nuovo progetto</string>
   <string key="resources.project.current_path">Scegli un altro percorso: questo file appartiene al progetto già aperto.</string>
   <string key="resources.witness.new">Aggiungi testimone…</string>
@@ -762,7 +762,7 @@ Attenzione: non è stato possibile registrare il lotto nel progetto ({error}). D
   <string key="error.tei_alignment.lignes_tei_non_uniques">Righe TEI non univoche (pagina + numero)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Testimone di destinazione sconosciuto</string>
   <string key="error.tei_alignment.associez_moins_alto_pages">Associa almeno un ALTO alle pagine di questo testimone</string>
-  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">Il testimone secondario deve essere diverso da quello di base</string>
+  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">Il testimone secondario deve essere diverso dal testimone pivot</string>
   <string key="error.tei_alignment.correspondance_exige_lignes_deux">Una corrispondenza richiede righe su entrambi i lati</string>
   <string key="error.tei_alignment.absence_exactement_cote_vide">Un'assenza ha esattamente un lato vuoto</string>
   <string key="error.tei_alignment.type_statut_invalide">Tipo o stato non valido</string>
@@ -869,7 +869,7 @@ Attenzione: non è stato possibile registrare il lotto nel progetto ({error}). D
   <string key="error.tei_visual.image_decodee_vide">Immagine decodificata vuota.</string>
   <string key="error.tei_visual.recadrage_demande_hors_limage">Il ritaglio richiesto è fuori dall’immagine.</string>
   <string key="error.tei_visual.coordonnees_ligne_physique_indisponibles">Coordinate della riga fisica non disponibili.</string>
-  <string key="error.export.temoin_base_possede_aucune">Il testimone di base non ha alcuna riga di segmentazione collegata a un'immagine.</string>
+  <string key="error.export.temoin_base_possede_aucune">Il testimone pivot non ha alcuna riga di segmentazione collegata a un'immagine.</string>
   <string key="error.export.temoin_pivot_absent_fichiers">Testimone pivot assente dai file JSON</string>
   <string key="error.export.temoin_pivot_porte_role">Il testimone pivot non ha il ruolo previsto</string>
   <string key="error.export.cles_physiques_temoin_pivot">Chiavi fisiche del testimone pivot non univoche</string>
@@ -906,7 +906,7 @@ Attenzione: non è stato possibile registrare il lotto nel progetto ({error}). D
   <string key="error.resources.empty_xml">XML vuoto: {path}</string>
   <string key="error.resources.not_tei">Non si tratta di un’edizione TEI: {name}</string>
   <string key="error.export.ambiguous_sessions">Più sessioni ambigue per {reference} ↔ {target}</string>
-  <string key="error.export.unknown_reference">Testimone di riferimento sconosciuto: {witness}</string>
+  <string key="error.export.unknown_reference">Testimone pivot sconosciuto: {witness}</string>
   <string key="error.export.inconsistent_pivot">{witness}: pivot incoerente nel JSON</string>
   <string key="error.export.repeated_line">{witness}: numero di riga ripetuto in una pagina</string>
   <string key="error.export.invalid_base_keys">{witness}: base_keys non valide o duplicate</string>

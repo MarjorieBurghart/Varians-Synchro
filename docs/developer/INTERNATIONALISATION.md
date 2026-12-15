@@ -34,3 +34,7 @@ Le guide utilisateur, `help/<langue>.html`, existe dans les mêmes sept langues.
 ## Relecture
 
 Les traductions sont complètes, mais n'ont pas toutes été relues par des locuteurs natifs spécialistes de la critique textuelle : vocabulaire éditorial, pluriels et rendu dans Qt restent à vérifier (`docs/I18N_NATIVE_REVIEW_V0855.md`).
+
+## Le témoin pivot
+
+Le témoin sur lequel les autres sont alignés s'appelle **pivot** dans toutes les langues (pivot, Pivot-Textzeuge, testimone pivot, pivotní svědek, опорный свидетель, ピボット伝本), comme dans Varians. Jamais « témoin de base » ou « manuscrit de base » (base witness, Leithandschrift, základní rukopis, 底本…), qui désigne en philologie le manuscrit dont l'édition suit le texte ; jamais non plus « témoin de référence » (reference witness, Referenztextzeuge…). Dans la fenêtre de synchronisation, le témoin de gauche est le « pivot technique » choisi à l'étape 3, qui ne change pas le pivot du projet. `tests/test_i18n_pivot_terms.py` le vérifie, catalogues et aide (V0.8.6.3).

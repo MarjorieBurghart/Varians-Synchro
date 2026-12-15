@@ -55,7 +55,7 @@ def create_session(project, base_resource_id, target_witness_id):
     if not target_lines(witness): raise ValueError('Associez au moins un ALTO aux pages de ce témoin')
     base_res = next(r for r in project['text_resources'] if r['id'] == base_resource_id)
     if base_res.get('witness_id') == target_witness_id:
-        raise ValueError('Le témoin secondaire doit être distinct de la base')
+        raise ValueError('Le témoin secondaire doit être distinct du témoin pivot')
     for session in project.setdefault('alignment_sessions', []):
         if session['base_resource_id'] == base_resource_id and session['target_witness_id'] == target_witness_id:
             return session
