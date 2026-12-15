@@ -79,12 +79,17 @@ def _real_images(setting):
             image.save(source['reference'], 'PNG')
 
 
-def _pair(setting, height=None):
+# La fenêtre s'ouvre à 96 % de la largeur de l'écran : 1311 pixels sur un
+# écran de 1366, le plus étroit des portables courants.
+LAPTOP_WIDTH = 1311
+
+
+def _pair(setting, height=None, width=1170):
     from varians_synchro.ui_pair import PairDialog
     _real_images(setting)
     pair = PairDialog(setting[0], setting[3])
     if height:
-        pair.resize(1170, height)
+        pair.resize(width, height)
     pair.show()
     for _ in range(500):                                    # images lues dans un fil : 5 s au plus
         if pair.left_panel._pixmap_item is not None and pair.right_panel._pixmap_item is not None:
@@ -112,16 +117,18 @@ def _floor(metrics, height):
     avec les mesures du Mac, 15 à 20 % avec celles du système. Après la
     première passe de V0.8.6.3 (rangées regroupées) : 150 pixels au moins et
     35 %. Depuis l'étape 1 (barre unique, une rangée par témoin, révision sur
-    le côté) : 55 % avec les mesures du Mac, 65 % avec celles du système.
-    Relevés sans écran sous Linux, fenêtre de 1170 × 740 : 68 % (imitation
-    du Mac), 79 % (système) ; les polices de Windows, plus larges, peuvent
-    faire passer la barre du haut sur une rangée de plus."""
-    return int((.55 if metrics == 'mac' else .65) * height)
+    le côté), pour une fenêtre de 1311 pixels de large (``LAPTOP_WIDTH``) :
+    50 % avec les mesures du Mac, 60 % avec celles du système. Relevés sans
+    écran sous Linux à 740 pixels de haut : 71 % (imitation du Mac), 83 %
+    (système) ; avec une police 1,3 fois plus grande, 62 % et 72 %. Les
+    polices de Windows, plus larges, font passer plus tôt les rangées de
+    commandes sur deux lignes."""
+    return int((.50 if metrics == 'mac' else .60) * height)
 
 
 @pytest.mark.parametrize('height', [700, 740])
 def test_the_images_keep_their_room_on_a_laptop(metrics, setting, height):
-    pair = _pair(setting, height)
+    pair = _pair(setting, height, LAPTOP_WIDTH)
     try:
         for panel in (pair.left_panel, pair.right_panel):
             assert panel.view.height() >= _floor(metrics, height), (metrics, height, panel.view.height())

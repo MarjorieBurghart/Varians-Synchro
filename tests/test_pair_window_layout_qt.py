@@ -27,7 +27,7 @@ from PySide6.QtWidgets import QApplication
 from varians_synchro.i18n import set_language, tr
 from varians_synchro.physical_alignment import add_pair_link
 from test_stale_links import _uid, setting  # noqa: F401  (fixture)
-from test_pair_layout_qt import _dispose, _pair
+from test_pair_layout_qt import LAPTOP_WIDTH, _dispose, _pair
 
 
 @pytest.fixture(scope='module')
@@ -44,7 +44,7 @@ def _top(pair, widget):
 
 
 def test_one_bar_above_the_images_holds_every_window_command(app, setting):
-    pair = _pair(setting, 740)
+    pair = _pair(setting, 740, LAPTOP_WIDTH)
     try:
         commands = (pair.associate_button, pair.unlink_button, pair.interpolate_button, pair.more_actions,
                     pair.scope_actions, pair.overlay_filter, pair.text_view_button, pair.review_button)
@@ -165,3 +165,40 @@ def test_the_new_commands_are_named_in_every_language(app, setting, language):
             _dispose(pair)
     finally:
         set_language('fr')
+
+
+def test_the_review_panel_opens_at_about_a_quarter_of_the_width(app, setting):
+    """Un quart de la largeur au départ (340 pixels au plus). Le partage se
+    faisait avant que la fenêtre ait sa taille : le panneau restait à sa
+    largeur minimale, ou plus large que voulu sous Windows."""
+    pair = _pair(setting)
+    try:
+        pair.resize(1311, 740)                       # 96 % d'un écran de 1366 pixels
+        pair._review_sized = False
+        pair.hide()
+        pair.show()
+        for _ in range(3):
+            QCoreApplication.processEvents()
+        share = pair._review_area.width() / pair.review_splitter.width()
+        assert .2 <= share <= .27, share
+    finally:
+        _dispose(pair)
+
+
+def test_the_review_panel_stays_narrow_with_large_fonts(app, setting):
+    """Sous Windows (CI), le menu du filtre et son libellé, côte à côte,
+    imposaient 436 pixels au panneau : les images rétrécissaient et leurs
+    commandes passaient sur deux rangées."""
+    from PySide6.QtGui import QFont
+    previous = QFont(app.font())
+    larger = QFont(previous)
+    larger.setPointSizeF(previous.pointSizeF() * 1.3)
+    app.setFont(larger)
+    try:
+        pair = _pair(setting, 740)
+        try:
+            assert pair._review_area.minimumSizeHint().width() <= 300
+        finally:
+            _dispose(pair)
+    finally:
+        app.setFont(previous)

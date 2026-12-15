@@ -302,7 +302,7 @@ class LineImagePanel(QWidget):
         # « Affichage » menu. It wraps to a second row only when the panel is
         # too narrow (FlowLayout), never hiding a command. Until V0.8.6.2 the
         # commands took four rows, then three, and left little to the image.
-        header = FlowLayout(); root.addLayout(header)
+        header = FlowLayout(spacing=4); root.addLayout(header)
         self._command_row = header
         header.addWidget(QLabel(f'<b>{html.escape(witness["id"])}</b>'))      # the siglum is data
         self.page_combo = QComboBox(); self.page_combo.setMinimumWidth(110)
@@ -382,7 +382,7 @@ class LineImagePanel(QWidget):
         root.addWidget(self.content_splitter, 1)
         # Under the image, on one row when there is room (FlowLayout): the
         # image state, the number of selected lines and « Effacer sélection ».
-        status_row = FlowLayout(); root.addLayout(status_row)
+        status_row = FlowLayout(spacing=4); root.addLayout(status_row)
         self.status = OneLineFirstLabel(tr('viewer.select_page')); self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)   # shows a server's answer
         status_row.addWidget(self.status)

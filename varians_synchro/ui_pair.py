@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QKeySequence, QShortcut
-from PySide6.QtWidgets import (QAbstractItemView, QApplication, QHBoxLayout, QLineEdit, QMenu,
+from PySide6.QtWidgets import (QAbstractItemView, QApplication, QHBoxLayout, QLineEdit, QMenu, QSizePolicy,
                                QSplitter, QToolButton, QVBoxLayout, QWidget)
 
 from .correspondence_navigation import build_pair_navigation_index
@@ -29,7 +29,7 @@ from .ui_reading_order import ReadingOrderDialog
 from .group_labels import compact_line_names
 from .shortcuts import is_mac
 from .viewer import LegendSwatch, line_style
-from .ui_widgets import (_run_modal, system_shortcut, FlowLayout, QComboBox, QDialog, QLabel, QListWidget, QMessageBox,
+from .ui_widgets import (_run_modal, call_soon, system_shortcut, FlowLayout, QComboBox, QDialog, QLabel, QListWidget, QMessageBox,
                          QPushButton, QTabWidget)
 
 
@@ -124,11 +124,14 @@ class PairDialog(QDialog):
         side = max(self._review_area.minimumSizeHint().width(), min(340, int(total * .24)))
         self.review_splitter.setSizes([max(1, total - side), side])
 
-    def resizeEvent(self, event):
-        super().resizeEvent(event)
-        if not getattr(self, '_review_sized', False) and self.review_splitter.width() > 0:
+    def showEvent(self, event):
+        """The share of the review panel once the window has its size: set
+        during a resize, before the layout, it left the panel at its minimum
+        width (or wider than meant, under Windows)."""
+        super().showEvent(event)
+        if not getattr(self, '_review_sized', False):
             self._review_sized = True
-            self._give_room_to_images()
+            call_soon(self, self._give_room_to_images)
 
     def _build_actions(self, main):
         """La barre du haut et ses raccourcis : actions, menus, puis (ajoutés
@@ -404,6 +407,12 @@ class PairDialog(QDialog):
         ):
             self.review_filter.addItem(tr(key), value)
         self.review_filter.setCurrentIndex(1)  # pending by default
+        # Sized on a few characters, not on its longest choice: beside its
+        # label, it made the panel 436 pixels wide under Windows. It takes
+        # the width of the panel anyway.
+        self.review_filter.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.review_filter.setMinimumContentsLength(6)
+        self.review_filter.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         review_layout.addWidget(_beside(QLabel(tr('review.queue.label')), self.review_filter))
         review_bar = FlowLayout(); review_layout.addLayout(review_bar)
         self.previous_review_button = QPushButton(tr('review.previous'))
