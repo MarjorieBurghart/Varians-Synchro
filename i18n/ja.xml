@@ -971,4 +971,9 @@ Varians-Synchro がこのようなパスを書くことはありません。受�
   <string key="alignment.view.focus.tip">画像だけを画面全体に表示します（F11）。Esc または F11 で戻ります。</string>
   <string key="alignment.focus.exit">集中モードを終了</string>
   <string key="alignment.focus.exit.tip">通常のウィンドウ表示に戻ります（Esc）。</string>
+  <string key="alignment.view.strip">行の拡大表示</string>
+  <string key="alignment.view.strip.tip">画像の下に、各伝本で選択した行（なければピンクの対応行）を、フル解像度の画像から切り出して大きく表示します。区切り線をドラッグすると大きくなります。</string>
+  <string key="strip.empty">画像上で行を選択すると、ここに大きく表示されます。</string>
+  <string key="strip.elsewhere">選択した行は別のページにあります。</string>
+  <string key="strip.more">（ほか {count} 行）</string>
 </translations>

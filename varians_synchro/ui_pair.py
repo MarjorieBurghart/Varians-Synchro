@@ -26,6 +26,7 @@ from .residual_alignment import apply_residual_extensions, suggest_residual_exte
 from .textual_progress import suggest_textual_progress
 from .ui_proposals import ask, line_names, named, ProposalReviewDialog, replaced_machine_groups
 from .ui_reading_order import ReadingOrderDialog
+from .ui_reading_strip import ReadingStrip
 from .group_labels import compact_line_names
 from .shortcuts import is_mac
 from .viewer import LegendSwatch, OneLineFirstLabel, line_style
@@ -128,10 +129,14 @@ class PairDialog(QDialog):
 
     def _give_room_to_images(self):
         """The review panel on the right at about a quarter of the width
-        (340 pixels at most), all the rest to the images."""
+        (340 pixels at most), all the rest to the images ; under the pages,
+        the reading strip at about a quarter of their height."""
         total = sum(self.review_splitter.sizes()) or self.review_splitter.width()
         side = max(self._review_area.minimumSizeHint().width(), min(340, int(total * .24)))
         self.review_splitter.setSizes([max(1, total - side), side])
+        height = sum(self.strip_splitter.sizes()) or self.strip_splitter.height()
+        strip = max(self.reading_strip.minimumHeight(), int(height * .26))
+        self.strip_splitter.setSizes([max(1, height - strip), strip])
 
     def showEvent(self, event):
         """The share of the review panel once the window has its size: set
@@ -240,12 +245,18 @@ class PairDialog(QDialog):
         self.overlay_filter.currentIndexChanged.connect(self._update_overlay_filter)
 
     def _build_view_buttons(self):
-        """Au bout de la barre : vue textuelle et panneau de vérification,
-        des interrupteurs (V0.8.6.3 ; la vue textuelle était un onglet)."""
+        """Au bout de la barre : vue textuelle, bande de lecture, panneau de
+        vérification, concentration, des interrupteurs (V0.8.6.3 ; la vue
+        textuelle était un onglet)."""
         self.text_view_button = QPushButton(tr('alignment.view.text'))
         self.text_view_button.setCheckable(True)
         self.text_view_button.setToolTip(tr('alignment.view.text.tip'))
         self._toolbar_row.addWidget(self.text_view_button)
+        self.strip_button = QPushButton(tr('alignment.view.strip'))
+        self.strip_button.setCheckable(True)
+        self.strip_button.setChecked(True)
+        self.strip_button.setToolTip(tr('alignment.view.strip.tip'))
+        self._toolbar_row.addWidget(self.strip_button)
         self.review_button = QPushButton(tr('alignment.view.review'))
         self.review_button.setCheckable(True)
         self.review_button.setChecked(True)
@@ -261,6 +272,7 @@ class PairDialog(QDialog):
         # A group or a search found in the list brings the images back.
         self.tabs.currentChanged.connect(self._sync_text_view_button)
         self.review_button.toggled.connect(self._review_area.setVisible)
+        self.strip_button.toggled.connect(self._show_strip)
         self.focus_button.toggled.connect(self.set_focus_mode)
         self.focus_shortcut = system_shortcut('focus_mode', self, self.toggle_focus_mode)
 
@@ -334,6 +346,24 @@ class PairDialog(QDialog):
             return
         super().reject()
 
+    def _show_strip(self, on):
+        self.reading_strip.setVisible(on)
+        if on:
+            self._schedule_strip_refresh()
+
+    def _schedule_strip_refresh(self):
+        """One refresh of the reading strip once control returns to the event
+        loop, however many changes a click made (selection, pink previews)."""
+        if not self._strip_pending:
+            self._strip_pending = True
+            call_soon(self, self._refresh_strip)
+
+    def _refresh_strip(self):
+        self._strip_pending = False
+        if self.reading_strip.isVisibleTo(self):
+            self.reading_strip.refresh(((self.left_witness['id'], self.left_panel),
+                                        (self.right_witness['id'], self.right_panel)))
+
     def _sync_text_view_button(self, index):
         self.text_view_button.blockSignals(True)
         self.text_view_button.setChecked(index == 1)
@@ -369,9 +399,21 @@ class PairDialog(QDialog):
         split.addWidget(self.right_panel)
         split.setChildrenCollapsible(False)
         split.setSizes([760, 760])
-        visual_layout.addWidget(split, 1)
+        # The reading strip under both pages (V0.8.6.3, step 2), its height
+        # set by a splitter: the selected lines of each witness, large.
+        self.reading_strip = ReadingStrip()
+        self.strip_splitter = QSplitter(Qt.Orientation.Vertical)
+        self.strip_splitter.setChildrenCollapsible(False)
+        self.strip_splitter.addWidget(split)
+        self.strip_splitter.addWidget(self.reading_strip)
+        self.strip_splitter.setStretchFactor(0, 1)
+        self.strip_splitter.setStretchFactor(1, 0)
+        visual_layout.addWidget(self.strip_splitter, 1)
         self.tabs.addTab(visual, 'ui.xml.visual_tab')
         self.visual_splitter = split
+        self._strip_pending = False
+        for panel in (self.left_panel, self.right_panel):
+            panel.display_changed.connect(self._schedule_strip_refresh)
 
     def _build_text_tab(self):
         """Second onglet : les lignes des deux témoins en texte."""

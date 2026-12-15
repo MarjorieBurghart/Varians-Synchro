@@ -4,7 +4,7 @@ Génération reproductible : `python tools/generate_module_inventory.py` depuis 
 Inspection statique AST : **aucun module applicatif n’est importé ni exécuté**.
 Les numéros de ligne sont ceux de **cette livraison uniquement**.
 
-**59 fichiers Python** dans `varians_synchro/` (dont `__init__.py`).
+**61 fichiers Python** dans `varians_synchro/` (dont `__init__.py`).
 
 ## `varians_synchro/__init__.py` (3 lignes)
 **Dépendances internes observées** : `core`
@@ -160,6 +160,10 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Classes déclarées au premier niveau** : `ReadingOrderError` (l.19)
 **Fonctions au premier niveau** : `_unique_order` (l.23), `set_page_order` (l.28), `_region` (l.37), `set_region_order` (l.41), `set_line_order` (l.62), `reset_page_line_order` (l.72), `rebind_page` (l.79), `page_regions` (l.102), `reading_stream` (l.108), `anchor_intervals` (l.151)
 
+## `varians_synchro/reading_strip.py` (57 lignes)
+**Objet (docstring source)** : Bande de lecture de la fenêtre de synchronisation (V0.8.6.3, étape 2), partie sans Qt. Sous les deux pages, la bande montre en grand, pour chaque témoin, les lignes à lire : celles qui sont sélectionnées sur la page affichée ; à défaut, ses lignes correspondantes (montrées en rose) ; à défaut, rien. Les pages restent entières au-dessus, pour se repérer et sélectionner ; la bande sert à lire. Chaque ligne est découpée dans l'image de la page, lue en pleine résolution, avec une marge pour les hampes et les hastes.
+**Fonctions au premier niveau** : `lines_to_show` (l.21), `crop_box` (l.42)
+
 ## `varians_synchro/residual_alignment.py` (288 lignes)
 **Objet (docstring source)** : Conservative second-pass suggestions for orphan physical manuscript lines. The *existing* partner link is expanded only after a separate preview/commit. This is not a transcription or a claim that texts match: a neighbouring line may carry an omission or addition. Never auto-extend a human/validated link. PAGE and ALTO share the physical_lines interface; neither source is modified.
 **Dépendances internes observées** : `physical_alignment`
@@ -233,11 +237,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `errors`, `hd_registry`, `i18n`, `imaging`, `page_management`, `page_order`, `physical_alignment`, `reading_stream`, `ui_batch_binding`, `ui_widgets`, `viewer`
 **Classes déclarées au premier niveau** : `DraggablePagesList` (l.27), `HDDownloadThread` (l.40), `HTRExportThread` (l.77), `PagesDialog` (l.102)
 
-## `varians_synchro/ui_pair.py` (1188 lignes)
+## `varians_synchro/ui_pair.py` (1230 lignes)
 **Objet (docstring source)** : Fenêtre « Synchronisation visuelle entre témoins » : groupes de lignes de deux témoins, propositions, révision rapide et revalidation.
-**Dépendances internes observées** : `correspondence_navigation`, `errors`, `exceptions`, `group_labels`, `i18n`, `interpolation`, `line_scope`, `overlay_filters`, `physical_alignment`, `rapid_review`, `reading_stream`, `residual_alignment`, `shortcuts`, `tei_binding`, `textual_progress`, `ui_proposals`, `ui_reading_order`, `ui_widgets`, `viewer`
-**Classes déclarées au premier niveau** : `PairDialog` (l.83)
-**Fonctions au premier niveau** : `pair_window_size` (l.37), `_beside` (l.63), `_flowing` (l.74)
+**Dépendances internes observées** : `correspondence_navigation`, `errors`, `exceptions`, `group_labels`, `i18n`, `interpolation`, `line_scope`, `overlay_filters`, `physical_alignment`, `rapid_review`, `reading_stream`, `residual_alignment`, `shortcuts`, `tei_binding`, `textual_progress`, `ui_proposals`, `ui_reading_order`, `ui_reading_strip`, `ui_widgets`, `viewer`
+**Classes déclarées au premier niveau** : `PairDialog` (l.84)
+**Fonctions au premier niveau** : `pair_window_size` (l.38), `_beside` (l.64), `_flowing` (l.75)
 
 ## `varians_synchro/ui_proposals.py` (88 lignes)
 **Objet (docstring source)** : Fenêtre où l'on choisit, parmi des propositions calculées, celles à enregistrer ; outils communs aux fenêtres de propositions de la synchronisation (HTR–HTR, progression textuelle, interpolation géométrique, lignes résiduelles). La fenêtre ne fait que montrer et sélectionner : chaque appelant garde ses vérifications, ses confirmations et son enregistrement (``add_buttons``).
@@ -249,6 +253,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Objet (docstring source)** : Fenêtre « Ordre de lecture » : pages, régions et lignes d’un témoin.
 **Dépendances internes observées** : `errors`, `i18n`, `imaging`, `page_order`, `reading_stream`, `ui_widgets`
 **Classes déclarées au premier niveau** : `ReadingOrderDialog` (l.15)
+
+## `varians_synchro/ui_reading_strip.py` (132 lignes)
+**Objet (docstring source)** : Bande de lecture de la fenêtre de synchronisation (V0.8.6.3, étape 2). Sous les deux pages, sur toute leur largeur : en haut les lignes à lire du témoin de gauche, en dessous celles du témoin de droite (la sélection, à défaut les correspondantes en rose ; voir ``reading_strip``). Chaque ligne est découpée dans l'image de la page, lue en pleine résolution, et affichée à la largeur de la bande : une ligne qui mesure une quinzaine de pixels de haut sur une page entière en mesure plusieurs dizaines ici.
+**Dépendances internes observées** : `i18n`, `ui_widgets`
+**Classes déclarées au premier niveau** : `LineCropsView` (l.21), `StripRow` (l.63), `ReadingStrip` (l.103)
 
 ## `varians_synchro/ui_resources.py` (473 lignes)
 **Objet (docstring source)** : Fenêtre « Ajouter un témoin… » / « Modifier le témoin et ses ressources » : sigle, images, XML, TEI et Manifests IIIF, appliqués d’un bloc.
@@ -286,11 +295,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `core`, `errors`, `hd_registry`, `tei_binding`, `varians_export`, `witness_ids`
 **Fonctions au premier niveau** : `_varians_safe_id` (l.34), `_source_path` (l.39), `_relative_or_absolute` (l.46), `_cache_varians_manifest` (l.52), `blank_tei_edition` (l.101), `export_varians_project` (l.146)
 
-## `varians_synchro/viewer.py` (851 lignes)
+## `varians_synchro/viewer.py` (891 lignes)
 **Objet (docstring source)** : Reusable manuscript page viewer with clickable ALTO overlay. Images can be IIIF or local. Full physical lines are the interaction unit; HTR is supplementary and never needed for visual selection. A 4200px-wide IIIF request provides useful magnification without downloading all canvases.
-**Dépendances internes observées** : `alto_geometry`, `errors`, `i18n`, `imaging`, `overlay_filters`, `overlay_selection`, `page_order`, `physical_alignment`, `reading_stream`, `selection_policy`, `ui_widgets`
-**Classes déclarées au premier niveau** : `OneLineFirstLabel` (l.58), `LegendSwatch` (l.71), `FetchThread` (l.90), `ZoomableGraphicsView` (l.117), `ClickableLine` (l.163), `WitnessLineList` (l.232), `LineImagePanel` (l.254), `PageViewer` (l.834)
-**Fonctions au premier niveau** : `line_style` (l.48)
+**Dépendances internes observées** : `alto_geometry`, `errors`, `i18n`, `imaging`, `overlay_filters`, `overlay_selection`, `page_order`, `physical_alignment`, `reading_stream`, `reading_strip`, `selection_policy`, `ui_widgets`
+**Classes déclarées au premier niveau** : `OneLineFirstLabel` (l.59), `LegendSwatch` (l.72), `FetchThread` (l.91), `ZoomableGraphicsView` (l.118), `ClickableLine` (l.164), `WitnessLineList` (l.233), `LineImagePanel` (l.255), `PageViewer` (l.874)
+**Fonctions au premier niveau** : `line_style` (l.49)
 
 ## `varians_synchro/witness_ids.py` (69 lignes)
 **Objet (docstring source)** : Sigle d'un témoin et identifiant XML que Varians en tire. Varians-Synchro garde le sigle saisi comme identifiant du témoin (il entre dans l'identifiant de chaque ligne et ne change donc jamais). Varians, lui, a besoin d'un ``xml:id`` (NCName) : quand le sigle n'en est pas un, il en tire un par :func:`witness_id_for_siglum` et garde le sigle pour l'affichage (``siglum`` dans project.xml, ``<idno type="siglum">`` dans la TEI). Cette règle est celle de Varians (module ``witness_ids``, V0.9.2.8.2), reprise à l'identique : les exports nomment les témoins et leurs fichiers comme Varians les nommerait (« BnF lat. 123 » → « BnF_lat._123 »). Module sa

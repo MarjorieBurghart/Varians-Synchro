@@ -971,4 +971,9 @@ Varians-Synchro non scrive mai percorsi simili: provengono da un progetto ricevu
   <string key="alignment.view.focus.tip">Mostra solo le immagini, a tutto schermo (F11). Esc o F11 per tornare.</string>
   <string key="alignment.focus.exit">Esci dalla concentrazione</string>
   <string key="alignment.focus.exit.tip">Tornare alla finestra completa (Esc).</string>
+  <string key="alignment.view.strip">Striscia di lettura</string>
+  <string key="alignment.view.strip.tip">Sotto le immagini, mostra in grande le righe selezionate di ogni testimone (altrimenti le loro corrispondenze in rosa), ritagliate dall’immagine a piena risoluzione. Trascinare il separatore per ingrandirla.</string>
+  <string key="strip.empty">Selezionate una riga sull’immagine per leggerla qui in grande.</string>
+  <string key="strip.elsewhere">Le righe selezionate sono su un’altra pagina.</string>
+  <string key="strip.more">(+{count} altre)</string>
 </translations>

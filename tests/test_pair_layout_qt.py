@@ -110,7 +110,8 @@ def test_the_window_opens_with_most_of_the_screen_height():
 
 
 def _floor(metrics, height):
-    """Hauteur d'image attendue, en pixels, pour une fenêtre de *height*.
+    """Hauteur des images attendue, en pixels, pour une fenêtre de *height* :
+    les pages, et la bande de lecture sous elles depuis l'étape 2.
 
     Les polices diffèrent d'un système à l'autre : les seuils sont des parts
     de la fenêtre, pas des mesures d'une machine. Jusqu'en V0.8.6.2 : 1 à 2 %
@@ -127,12 +128,25 @@ def _floor(metrics, height):
     return int((.45 if metrics == 'mac' else .60) * height)
 
 
+def _page_floor(metrics, height):
+    """Hauteur des pages seules, la bande de lecture affichée (étape 2) :
+    elles servent à se repérer et à sélectionner, la bande à lire. Relevés
+    sans écran sous Linux, 1311 × 740 : 48 % (imitation du Mac), 55 %
+    (système), la bande prenant 23 % de la fenêtre."""
+    return int((.25 if metrics == 'mac' else .40) * height)
+
+
 @pytest.mark.parametrize('height', [700, 740])
 def test_the_images_keep_their_room_on_a_laptop(metrics, setting, height):
+    """Les images : les pages et, dessous, la bande de lecture, qui en
+    montre les lignes en grand (V0.8.6.3, étape 2)."""
     pair = _pair(setting, height, LAPTOP_WIDTH)
     try:
+        strip = pair.reading_strip.height() if pair.reading_strip.isVisible() else 0
         for panel in (pair.left_panel, pair.right_panel):
-            assert panel.view.height() >= _floor(metrics, height), (metrics, height, panel.view.height())
+            images = panel.view.height() + strip
+            assert images >= _floor(metrics, height), (metrics, height, panel.view.height(), strip)
+            assert panel.view.height() >= _page_floor(metrics, height), (metrics, height, panel.view.height())
     finally:
         _dispose(pair)
 

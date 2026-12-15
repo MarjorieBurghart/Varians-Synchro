@@ -978,4 +978,9 @@ Varians-Synchro n’écrit jamais de tels chemins : ils viennent d’un projet r
   <string key="alignment.view.focus.tip">N’afficher que les images, sur tout l’écran (F11). Échap ou F11 pour revenir.</string>
   <string key="alignment.focus.exit">Quitter la concentration</string>
   <string key="alignment.focus.exit.tip">Revenir à la fenêtre complète (Échap).</string>
+  <string key="alignment.view.strip">Bande de lecture</string>
+  <string key="alignment.view.strip.tip">Sous les images, montrer en grand les lignes sélectionnées de chaque témoin (à défaut, leurs correspondantes en rose), découpées dans l’image en pleine résolution. Tirer le séparateur pour l’agrandir.</string>
+  <string key="strip.empty">Sélectionnez une ligne sur l’image pour la lire ici en grand.</string>
+  <string key="strip.elsewhere">Les lignes sélectionnées sont sur une autre page.</string>
+  <string key="strip.more">(+{count} autre(s))</string>
 </translations>

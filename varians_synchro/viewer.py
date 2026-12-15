@@ -17,8 +17,9 @@ from .overlay_selection import choose_line_geometry
 from .alto_geometry import page_line_polygons
 from .reading_stream import reading_stream
 from .selection_policy import update_line_selection
+from .reading_strip import MAX_LINES, crop_box, lines_to_show
 from .ui_widgets import FlowLayout, call_soon, decode_page_image
-from PySide6.QtCore import Qt, QRectF, QPointF, QSize, QThread, Signal, QItemSelectionModel
+from PySide6.QtCore import Qt, QRect, QRectF, QPointF, QSize, QThread, Signal, QItemSelectionModel
 from PySide6.QtGui import QPixmap, QPen, QColor, QBrush, QPainter, QPolygonF, QPainterPath
 from shiboken6 import isValid
 from PySide6.QtWidgets import (
@@ -254,6 +255,9 @@ class WitnessLineList(QListWidget):
 class LineImagePanel(QWidget):
     line_clicked = Signal(str)  # deliberate click on a physical ALTO line UID
     selection_cleared = Signal()  # explicit clear must also clear pink previews
+    # Selection, pink previews, page or image changed: what the reading
+    # strip of the synchronisation window shows (V0.8.6.3).
+    display_changed = Signal()
 
     """A witness viewer with page selector, zoom, overlay and persistent selection.
 
@@ -560,6 +564,7 @@ class LineImagePanel(QWidget):
         self._rectangles = []
         self._pixmap_item = None
         self.scene.clear()
+        self.display_changed.emit()
         # Preserve the stable selection anchor when navigating between folios.
         self._update_line_texts()
         self._request_serial += 1
@@ -777,6 +782,10 @@ class LineImagePanel(QWidget):
             self.select_overlay_line(ordinal, modifiers)
 
     def refresh_overlay(self):
+        self._refresh_overlay()
+        self.display_changed.emit()
+
+    def _refresh_overlay(self):
         if not self._current_page: return
         for index, item in enumerate(self._rectangles):
             if item is None: continue
@@ -801,6 +810,37 @@ class LineImagePanel(QWidget):
             item.setPen(pen)
             item.setBrush(QBrush(fill_color))
             item.update()  # Required when changing from compact marker to box
+
+    def page_line_ids(self):
+        """The lines of the displayed page, in the order of the page."""
+        if not self._current_page:
+            return []
+        return [line_uid(self.witness['id'], self._current_page['id'], i + 1)
+                for i in range(len(self._page_lines))]
+
+    def reading_lines(self, limit=MAX_LINES):
+        """``(kind, [(name, pixmap)], more)``: the lines for the reading strip
+        (``reading_strip.lines_to_show``), cut from the page image read at
+        full resolution. Kind ``loading`` while the image is not there."""
+        page_ids = self.page_line_ids()
+        kind, ids, more = lines_to_show(self.selected_ids(), self._counterpart_ids, page_ids, limit)
+        if not ids:
+            return kind, [], more
+        if self._pixmap_item is None:
+            return 'loading', [], 0
+        pixmap = self._pixmap_item.pixmap()
+        label = self._current_page.get('label') or self._current_page['id']
+        crops = []
+        for uid in ids:
+            index = page_ids.index(uid)
+            item = self._rectangles[index] if index < len(self._rectangles) else None
+            if item is None:
+                continue
+            rect = item.rect()
+            box = crop_box(rect.x(), rect.y(), rect.width(), rect.height(), pixmap.width(), pixmap.height())
+            if box:
+                crops.append((f'{label}:{index + 1}', pixmap.copy(QRect(*box))))
+        return kind, crops, more
 
     def selected_ids(self):
         """Selected lines in documentary order, including previous folios.

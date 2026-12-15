@@ -971,4 +971,9 @@ Varians-Synchro takové cesty nikdy nezapisuje: pocházejí z přijatého nebo r
   <string key="alignment.view.focus.tip">Zobrazit jen obrázky přes celou obrazovku (F11). Návrat klávesou Esc nebo F11.</string>
   <string key="alignment.focus.exit">Ukončit soustředění</string>
   <string key="alignment.focus.exit.tip">Vrátit se k úplnému oknu (Esc).</string>
+  <string key="alignment.view.strip">Čtecí pruh</string>
+  <string key="alignment.view.strip.tip">Pod obrázky zobrazit zvětšené vybrané řádky každého svědka (jinak jejich protějšky v růžové), vyříznuté z obrázku v plném rozlišení. Tažením oddělovače pruh zvětšíte.</string>
+  <string key="strip.empty">Vyberte řádek na obrázku a přečtete si ho zde zvětšený.</string>
+  <string key="strip.elsewhere">Vybrané řádky jsou na jiné stránce.</string>
+  <string key="strip.more">(+{count} další)</string>
 </translations>

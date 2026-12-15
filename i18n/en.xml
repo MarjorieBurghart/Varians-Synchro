@@ -978,4 +978,9 @@ Varians-Synchro never writes such paths: they come from a received or hand-edite
   <string key="alignment.view.focus.tip">Show only the images, using the whole screen (F11). Press Esc or F11 to return.</string>
   <string key="alignment.focus.exit">Leave focus mode</string>
   <string key="alignment.focus.exit.tip">Return to the full window (Esc).</string>
+  <string key="alignment.view.strip">Reading strip</string>
+  <string key="alignment.view.strip.tip">Below the images, show the selected lines of each witness in large (or else their counterparts in pink), cut from the full-resolution image. Drag the splitter to enlarge it.</string>
+  <string key="strip.empty">Select a line on the image to read it here in large.</string>
+  <string key="strip.elsewhere">The selected lines are on another page.</string>
+  <string key="strip.more">(+{count} more)</string>
 </translations>

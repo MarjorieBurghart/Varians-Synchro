@@ -971,4 +971,9 @@ Varians-Synchro никогда не записывает такие пути: о
   <string key="alignment.view.focus.tip">Показать только изображения на весь экран (F11). Esc или F11 — вернуться.</string>
   <string key="alignment.focus.exit">Выйти из фокуса</string>
   <string key="alignment.focus.exit.tip">Вернуться к полному окну (Esc).</string>
+  <string key="alignment.view.strip">Полоса чтения</string>
+  <string key="alignment.view.strip.tip">Под изображениями показывать крупно выделенные строки каждого свидетеля (иначе — их соответствия, выделенные розовым), вырезанные из изображения в полном разрешении. Чтобы увеличить полосу, потяните разделитель.</string>
+  <string key="strip.empty">Выделите строку на изображении, чтобы прочитать её здесь крупно.</string>
+  <string key="strip.elsewhere">Выделенные строки находятся на другой странице.</string>
+  <string key="strip.more">(ещё {count})</string>
 </translations>
