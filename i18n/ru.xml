@@ -112,7 +112,7 @@
   <string key="ui.alignement">Выравнивание</string>
   <string key="ui.alignement.tei">Выравнивание TEI</string>
   <string key="ui.aucun.texte.supplementaire.requis.les.images.et">Опорный текст не нужен: для начала достаточно изображений свидетелей и файлов ALTO.</string>
-  <string key="ui.un.texte.txt.md.peut.servir.de">Текст TXT/MD можно использовать как технический ориентир; он не обязан быть самостоятельным свидетелем издания.</string>
+  <string key="ui.un.texte.txt.md.peut.servir.de">Текст TXT/MD можно использовать как технический опорный текст; он не обязан быть самостоятельным свидетелем издания.</string>
   <string key="ui.les.lb.de.la.tei.indiquent.les">Элементы &lt;lb/&gt; в TEI обозначают строки опорного свидетеля для экспорта в Varians.</string>
   <string key="ui.ajoutez.un.premier.temoin">Добавьте первого свидетеля.</string>
   <string key="ui.aucune.synchronisation.entre.alto.enregistree">Выравнивание ALTO–ALTO ещё не сохранено.</string>
@@ -162,7 +162,7 @@
   <string key="ui.intervalle.s.ignore.s"> пропущенных интервалов.</string>
   <string key="ui.lignes"> строк  · </string>
   <string key="ui.groupes"> групп  · </string>
-  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">Предыдущий текст сохранён как необязательный ориентир.</string>
+  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">Предыдущий текст сохранён как необязательный опорный текст.</string>
   <string key="ui.pages.associees.a.un.alto">страницы, привязанные к ALTO</string>
   <string key="ui.aucune.association.non.ambigue.trouvee.par.les">Однозначные совпадения по именам файлов не найдены.
 Выберите страницы для привязки вручную.</string>
@@ -179,7 +179,7 @@
   <string key="ui.page.s.associee.s">страниц привязано,</string>
   <string key="ui.ignoree.s">пропущено.</string>
   <string key="ui.non.enregistre">· не сохранено</string>
-  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">Предыдущее издание сохранено как необязательный ориентир. Сопоставление опорного текста и HTR планируется в следующей версии; визуальное выравнивание ALTO доступно уже сейчас.</string>
+  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">Предыдущее издание сохранено как необязательный опорный текст. Сопоставление опорного текста и HTR планируется в следующей версии; визуальное выравнивание ALTO доступно уже сейчас.</string>
   <string key="ui.une.tei.avec.lb.peut.servir.de">Файл TEI с &lt;lb/&gt; можно использовать как редакционный ориентир в прежнем редакторе TEI. Строки ALTO также можно выравнивать напрямую.</string>
   <string key="ui.groupes.sauvegardes">Группы сохранены</string>
   <string key="ui.ignores.ils.necessitent.une.verification.sur.les">пропущено. Требуется проверка по изображениям.</string>
@@ -230,7 +230,7 @@
   <string key="alignment.saved_project_reminder">Затем сохраните проект .vsynch командой «Сохранить» в главном окне.</string>
   <string key="alignment.manual.select_proposals">Выберите только те предложения, которые нужно сохранить; Ctrl+A выбирает все.</string>
   <string key="alignment.progress.title">Ход выравнивания</string>
-  <string key="alignment.no_tei">Импортируйте файл TEI и укажите его опорного свидетеля.</string>
+  <string key="alignment.no_tei">Импортируйте файл TEI и укажите свидетеля, которого он передаёт.</string>
   <string key="alignment.no_alto">Привяжите файл ALTO хотя бы к одной странице второго свидетеля.</string>
   <string key="alignment.empty">Нет сохранённого сеанса выравнивания.</string>
   <string key="alignment.auto.title">Автоматическое выравнивание</string>
@@ -364,8 +364,8 @@
   <string key="export.varians.tooltip">Экспортировать физические соответствия в двух наборах: подтверждённые связи и связи, требующие проверки.</string>
   <string key="export.varians.title">Экспорт выравнивания в Varians</string>
   <string key="export.varians.no_witness">Перед экспортом добавьте хотя бы одного свидетеля.</string>
-  <string key="export.varians.choose_base">Физический опорный свидетель (предварительно):</string>
-  <string key="export.varians.warning">При экспорте используются физические строки выбранного свидетеля как опорные. Пока эти строки не сопоставлены с элементами &lt;lb/&gt; издания TEI, синхронизация издания и изображений в Varians не гарантируется. Устаревшие группы исключаются. Создать отдельные наборы validated/ и working/?</string>
+  <string key="export.varians.choose_base">Опорный свидетель (физические строки, предварительно):</string>
+  <string key="export.varians.warning">При экспорте используются физические строки свидетеля, выбранного опорным. Пока эти строки не сопоставлены с элементами &lt;lb/&gt; издания TEI, синхронизация издания и изображений в Varians не гарантируется. Устаревшие группы исключаются. Создать отдельные наборы validated/ и working/?</string>
   <string key="export.varians.choose_empty">Выбрать ПУСТУЮ папку для JSON Varians</string>
   <string key="export.varians.success">Файлы записаны в: {path}
 Строки вторых свидетелей с base_keys (подтверждённые / рабочие): {summary}
@@ -616,7 +616,7 @@
   <string key="ui.final.legacy_sessions">Старых сеансов TEI: {count} (сохранены для совместимости)</string>
   <string key="ui.final.no_problems">Отсутствующие или устаревшие ссылки на строки не обнаружены.</string>
   <string key="ui.final.refresh">Обновить сводку</string>
-  <string key="ui.final.audit.help">Проверка без внесения изменений: анализирует ресурсы и порядок чтения, игнорируемые строки, соответствия (включая конфликтующие опорные точки), устаревшие связи TEI и возможность экспорта опорных ссылок. Автоматического исправления нет.</string>
+  <string key="ui.final.audit.help">Проверка без внесения изменений: анализирует ресурсы и порядок чтения, игнорируемые строки, соответствия (включая конфликтующие опорные точки), устаревшие связи TEI и возможность экспорта ссылок на опорный свидетель. Автоматического исправления нет.</string>
   <string key="ui.final.audit.summary">Проверка проекта: ошибок — {errors}, предупреждений — {warnings}.</string>
   <string key="ui.final.audit.noissues">Ошибок не обнаружено.</string>
   <string key="ui.final.export_json.tip">Создать два набора JSON для Varians: только подтверждённые соответствия и рабочую версию с предложениями, ещё ожидающими проверки.</string>
@@ -756,7 +756,8 @@
   <string key="resources.project.summary">{witness}: страниц {pages}, с XML {mapped}, строк {lines}</string>
   <string key="dialog.filter.project">Проект Varians-Synchro</string>
   <string key="dialog.filter.images">Изображения</string>
-  <string key="viewer.status">{width} × {height} пикселей · колесо: масштаб; перетаскивание: перемещение</string>
+  <string key="viewer.status">{width} × {height} пикселей</string>
+  <string key="viewer.view.tip">Колесо: масштаб; перетаскивание: перемещение; двойной щелчок по строке: увеличить строку.</string>
   <string key="error.tei_alignment.reference_etre_ressource_tei">Опорным должен быть импортированный ресурс TEI</string>
   <string key="error.tei_alignment.lignes_tei_non_uniques">Неуникальные строки TEI (страница + номер)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Неизвестный целевой свидетель</string>

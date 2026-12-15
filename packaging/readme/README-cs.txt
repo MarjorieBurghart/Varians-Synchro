@@ -88,8 +88,8 @@ Připojte tuto zprávu k hlášení problému:
 NÁPOVĚDA
 --------
 Příručka je přímo ve Varians-Synchro: tlačítko
-„Otevřít uživatelskou příručku“ (F1), v jazyce zvoleném nahoře v okně
-(„Jazyk“).
+„Otevřít uživatelskou příručku“ (F1; na Macu: ⌘?), v jazyce zvoleném
+nahoře v okně („Jazyk“).
 
 
 SOUČÁSTI

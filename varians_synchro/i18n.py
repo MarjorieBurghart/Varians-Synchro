@@ -10,6 +10,8 @@ from pathlib import Path
 import string
 import xml.etree.ElementTree as ET
 
+from . import shortcuts
+
 CATALOG_DIR = Path(__file__).resolve().parent.parent / 'i18n'
 _LANGUAGE = 'fr'
 _CATALOGS = {}
@@ -93,11 +95,15 @@ def tr(key_or_legacy_text: str, **values) -> str:
 
     Unknown texts are returned unchanged: a manuscript/folio identifier or
     an error should never be silently translated by approximate matching.
+    The shortcuts named in a catalogue text are written for the system
+    (``shortcuts.display`` : the Mac way under macOS), before the values
+    are put in.
     """
     key = (key_or_legacy_text if key_or_legacy_text in _CATALOGS['fr']
            else _ALIASES.get(key_or_legacy_text))
-    value = (_CATALOGS[_LANGUAGE].get(key, _CATALOGS['fr'].get(key, key_or_legacy_text))
-             if key else key_or_legacy_text)
+    if not key:
+        return key_or_legacy_text.format(**values) if values else key_or_legacy_text
+    value = shortcuts.display(_CATALOGS[_LANGUAGE].get(key, _CATALOGS['fr'].get(key, key_or_legacy_text)))
     return value.format(**values) if values else value
 
 

@@ -11,7 +11,7 @@
   <string key="alignment.counterpart.none">この行の対応は保存されていません。</string>
   <string key="alignment.counterpart.hint">対応行はピンクで表示されますが、作業選択には含まれません。</string>
   <string key="project.mode.alto_only">画像と ALTO のみ</string>
-  <string key="project.mode.pivot">以前の校訂版／参照テキスト</string>
+  <string key="project.mode.pivot">以前の校訂版／ピボットテキスト</string>
   <string key="project.mode.tei">&lt;lb/&gt; を含む TEI 翻刻</string>
   <string key="alignment.window.title">伝本の視覚的整列 — Varians-Synchro</string>
   <string key="alignment.action.link_lines">行を関連付ける</string>
@@ -72,7 +72,7 @@
   <string key="navigation.progress">4 · 完了</string>
   <string key="ui.les.sources.ne.sont.jamais.modifiees.enregistrez">元の資料は変更しません。操作後に .vsynch を保存してください。</string>
   <string key="ui.h3.ressources.du.projet.h3">&lt;h3&gt;プロジェクトの資料&lt;/h3&gt;</string>
-  <string key="ui.choisissez.les.ressources.disponibles.ce.choix.est">利用できる資料を選んでください。TEI ファイルや参照テキストは後から追加できます。</string>
+  <string key="ui.choisissez.les.ressources.disponibles.ce.choix.est">利用できる資料を選んでください。TEI ファイルやピボットテキストは後から追加できます。</string>
   <string key="ui.situation.de.depart">開始時の構成：</string>
   <string key="witness.add">伝本を追加</string>
   <string key="source.images.local">ローカル画像</string>
@@ -104,7 +104,7 @@
   <string key="ui.identifiant.stable.par.ex.t1">固定識別子（例：T1）</string>
   <string key="ui.adresse.du.manifest.iiif">IIIF マニフェストの URL</string>
   <string key="ui.manifest.conserve">マニフェストを保存しました</string>
-  <string key="ui.texte.pivot">参照テキスト</string>
+  <string key="ui.texte.pivot">ピボットテキスト</string>
   <string key="ui.edition.tei">TEI 校訂版</string>
   <string key="ui.operation.impossible">操作できません</string>
   <string key="ui.creez.dabord.un.temoin">先に伝本を作成してください。</string>
@@ -112,8 +112,8 @@
   <string key="ui.alignement">整列</string>
   <string key="ui.alignement.tei">TEI の対応付け</string>
   <string key="ui.aucun.texte.supplementaire.requis.les.images.et">参照テキストは不要です。伝本の画像と ALTO ファイルだけで開始できます。</string>
-  <string key="ui.un.texte.txt.md.peut.servir.de">TXT/MD テキストは技術的な参照資料として使用できます。校訂上の伝本である必要はありません。</string>
-  <string key="ui.les.lb.de.la.tei.indiquent.les">TEI の &lt;lb/&gt; 要素は、Varians へのエクスポートで参照伝本の行を示します。</string>
+  <string key="ui.un.texte.txt.md.peut.servir.de">TXT/MD テキストは技術的なピボットとして使用できます。校訂上の伝本である必要はありません。</string>
+  <string key="ui.les.lb.de.la.tei.indiquent.les">TEI の &lt;lb/&gt; 要素は、Varians へのエクスポートでピボット伝本の行を示します。</string>
   <string key="ui.ajoutez.un.premier.temoin">最初の伝本を追加してください。</string>
   <string key="ui.aucune.synchronisation.entre.alto.enregistree">ALTO 間の対応付けはまだ保存されていません。</string>
   <string key="ui.aucun.lien.physique.perime.detecte">古くなった物理行の関連付けは見つかりませんでした。</string>
@@ -162,7 +162,7 @@
   <string key="ui.intervalle.s.ignore.s">無視した区間</string>
   <string key="ui.lignes">行  · </string>
   <string key="ui.groupes">グループ  · </string>
-  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">以前のテキストを任意の参照資料として保存しました。</string>
+  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">以前のテキストを任意のピボットとして保存しました。</string>
   <string key="ui.pages.associees.a.un.alto">ALTO に対応付けられたページ</string>
   <string key="ui.aucune.association.non.ambigue.trouvee.par.les">ファイル名から一意の対応は見つかりませんでした。
 ページを手動で選んで関連付けてください。</string>
@@ -170,7 +170,7 @@
 まだ検証されていません。画像上の ALTO の行枠を確認してください。
 適用しますか？</string>
   <string key="ui.selectionnez.des.pages.iiif.dans.la.liste">一覧から IIIF ページを選択してください。</string>
-  <string key="ui.vous.pouvez.aligner.directement.les.lignes.alto">HTR、TEI、以前の校訂版がなくても、ALTO の行枠を使って二つの伝本を直接対応付けできます。技術的な参照元は後から変更できます。</string>
+  <string key="ui.vous.pouvez.aligner.directement.les.lignes.alto">HTR、TEI、以前の校訂版がなくても、ALTO の行枠を使って二つの伝本を直接対応付けできます。技術的なピボットは後から変更できます。</string>
   <string key="ui.sessions.tei.heritees">以前の TEI セッション：</string>
   <string key="ui.aucune.tei.de.reference.na.ete.importee">参照用 TEI がインポートされていません。ALTO の直接対応付けに TEI は必要ありません。</string>
   <string key="ui.lhtr.nest.quun.indice.facultatif.les.propositions">HTR は任意の補助情報です。目視確認までは候補は未確定です。保存するグループを選択してください（初期状態では全選択）。</string>
@@ -179,7 +179,7 @@
   <string key="ui.page.s.associee.s">ページを関連付け、</string>
   <string key="ui.ignoree.s">除外しました。</string>
   <string key="ui.non.enregistre">· 未保存</string>
-  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">以前の校訂版を任意の参照資料として保存しました。参照テキストと HTR の照合は今後のバージョンで予定されています。ALTO の視覚的対応付けは現在利用できます。</string>
+  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">以前の校訂版を任意のピボットとして保存しました。ピボットテキストと HTR の照合は今後のバージョンで予定されています。ALTO の視覚的対応付けは現在利用できます。</string>
   <string key="ui.une.tei.avec.lb.peut.servir.de">&lt;lb/&gt; を含む TEI ファイルは、旧 TEI エディターで校訂上の参照資料として使用できます。ALTO 行を直接対応付けることもできます。</string>
   <string key="ui.groupes.sauvegardes">グループを保存しました</string>
   <string key="ui.ignores.ils.necessitent.une.verification.sur.les">無視しました。画像上での確認が必要です。</string>
@@ -219,7 +219,7 @@
   <string key="common.error_export">書き出しエラー</string>
   <string key="alignment.sync_title">同期</string>
   <string key="alignment.reference.select_title">TEI の参照元</string>
-  <string key="alignment.reference.select_prompt">参照伝本を選択</string>
+  <string key="alignment.reference.select_prompt">参照元を選択</string>
   <string key="alignment.target.select_prompt">第2の伝本を選択</string>
   <string key="alignment.manual.multiselect_hint">複数選択：Ctrl / Shift。1 行を複数の対応グループに含めることはできません。</string>
   <string key="alignment.mode.label">モード：</string>
@@ -230,7 +230,7 @@
   <string key="alignment.saved_project_reminder">その後、メイン画面の「保存」で .vsynch プロジェクトを保存してください。</string>
   <string key="alignment.manual.select_proposals">保存する提案だけを選択してください。Ctrl+A ですべて選択できます。</string>
   <string key="alignment.progress.title">対応付けの進捗</string>
-  <string key="alignment.no_tei">TEI ファイルをインポートし、参照伝本を指定してください。</string>
+  <string key="alignment.no_tei">TEI ファイルをインポートし、その TEI が翻刻する伝本を指定してください。</string>
   <string key="alignment.no_alto">第2の伝本の少なくとも 1 ページに ALTO ファイルを関連付けてください。</string>
   <string key="alignment.empty">保存済みの対応付けセッションはありません。</string>
   <string key="alignment.auto.title">自動対応付け</string>
@@ -352,9 +352,9 @@
   <string key="alignment.residual.save">選択した拡張を保存</string>
   <string key="alignment.residual.saved">{groups} グループを拡張し、{lines} 行を追加しました。確定する前に青い破線の対応を確認してください。</string>
   <string key="export.varians.only_base">対応関係をエクスポートする前に、第2の伝本を追加して対応付けてください。</string>
-  <string key="export.varians.audit_warning">警告：参照伝本「 {base} 」に base_keys がないのは正常です。以下の第2の伝本には確認済みまたはエクスポート可能な対応がありません。数値は base_keys を持つ行（確認済み／作業用）を示します。</string>
+  <string key="export.varians.audit_warning">警告：ピボット伝本「 {base} 」に base_keys がないのは正常です。以下の第2の伝本には確認済みまたはエクスポート可能な対応がありません。数値は base_keys を持つ行（確認済み／作業用）を示します。</string>
   <string key="export.varians.audit_confirmation">この警告があっても続行しますか？ 未確認の提案を利用するには、validated/ ではなく working/ の JSON を読み込んでください。</string>
-  <string key="export.varians.reason.no_direct_session">参照伝本との直接対応付けセッションがない</string>
+  <string key="export.varians.reason.no_direct_session">ピボット伝本との直接対応付けセッションがない</string>
   <string key="export.varians.reason.no_saved_links">保存された対応関係がない</string>
   <string key="export.varians.reason.stale_or_ignored">古い関連付け、または対象範囲外の行</string>
   <string key="export.varians.reason.absence_only">確定した欠落のみ</string>
@@ -364,8 +364,8 @@
   <string key="export.varians.tooltip">物理行の対応を 2 組でエクスポート：確認済みの関連付けと、要確認の関連付け。</string>
   <string key="export.varians.title">Varians 用整列データを書き出す</string>
   <string key="export.varians.no_witness">書き出し前に伝本を 1 つ以上追加してください。</string>
-  <string key="export.varians.choose_base">物理的なピボット伝本（暫定）：</string>
-  <string key="export.varians.warning">このエクスポートでは、選択した伝本の物理行を参照元として使用します。これらの行が TEI 校訂版の &lt;lb/&gt; 要素に対応付けられるまでは、Varians で校訂テキストと画像が同期する保証はありません。古いグループは除外します。validated/ と working/ を分けて出力しますか？</string>
+  <string key="export.varians.choose_base">ピボット伝本（物理行、暫定）：</string>
+  <string key="export.varians.warning">このエクスポートでは、ピボットとして選択した伝本の物理行を使用します。これらの行が TEI 校訂版の &lt;lb/&gt; 要素に対応付けられるまでは、Varians で校訂テキストと画像が同期する保証はありません。古いグループは除外します。validated/ と working/ を分けて出力しますか？</string>
   <string key="export.varians.choose_empty">Varians JSON 用の空フォルダーを選択</string>
   <string key="export.varians.success">ファイルの出力先：{path}
 base_keys を持つ第2の伝本の行（確認済み／作業用）：{summary}
@@ -392,7 +392,7 @@ rapport_export.json とガイドを参照してください。TEI 校訂版の�
   <string key="progress.action.tip">承認済みアンカー間の累積テキスト進行を複数ページにわたり計算します。</string>
   <string key="progress.legacy.geometry">旧幾何学的補間（互換性）</string>
   <string key="progress.title">テキスト量による整列 — プレビュー</string>
-  <string key="progress.summary">提案グループ {count} 件、計算した区間 {intervals}/{total} 件。提案対象行：参照元 {ref}、相手側 {target}。</string>
+  <string key="progress.summary">提案グループ {count} 件、計算した区間 {intervals}/{total} 件。提案対象行：ピボット {ref}、相手側 {target}。</string>
   <string key="progress.preview.tip">提案は未確定です。htr＝認識文字数、geometry＝表示上の行の長さ、uniform＝均等な重み。保存前に確認してください。手動・確認済みの関連付けは保護されます。</string>
   <string key="progress.warnings">確認が必要な区間：</string>
   <string key="progress.warning.crossing_or_overlapping_anchors">確認済みの 2 つのアンカーが読み順に矛盾します。アンカーを修正してください。</string>
@@ -490,7 +490,7 @@ rapport_export.json とガイドを参照してください。TEI 校訂版の�
   <string key="resources.witness.sigil">シグラム：</string>
   <string key="resources.witness.label">説明：</string>
   <string key="resources.witness.pivot">この伝本を整列のピボット伝本にする</string>
-  <string key="resources.witness.pivot_label">基準</string>
+  <string key="resources.witness.pivot_label">ピボット</string>
   <string key="resources.witness.images">ローカル画像</string>
   <string key="resources.witness.manifests">IIIF Manifest</string>
   <string key="resources.witness.manifest_url">IIIF Manifest の URL：</string>
@@ -616,7 +616,7 @@ rapport_export.json とガイドを参照してください。TEI 校訂版の�
   <string key="ui.final.legacy_sessions">旧 TEI セッション：{count}（互換性のため保持）</string>
   <string key="ui.final.no_problems">欠落または古くなった行参照はありません。</string>
   <string key="ui.final.refresh">概要を更新</string>
-  <string key="ui.final.audit.help">読み取り専用の検査：資料と読み順、除外行、対応関係（矛盾するアンカーを含む）、古い TEI の関連付け、参照元のエクスポート可否を調べます。自動修復は行いません。</string>
+  <string key="ui.final.audit.help">読み取り専用の検査：資料と読み順、除外行、対応関係（矛盾するアンカーを含む）、古い TEI の関連付け、ピボットへの参照のエクスポート可否を調べます。自動修復は行いません。</string>
   <string key="ui.final.audit.summary">プロジェクト検査：エラー {errors}、警告 {warnings}</string>
   <string key="ui.final.audit.noissues">問題は見つかりませんでした。</string>
   <string key="ui.final.export_json.tip">Varians 用 JSON を 2 組作成します。確認済みの対応のみの版と、未確認の提案を含む作業用の版です。</string>
@@ -629,7 +629,7 @@ rapport_export.json とガイドを参照してください。TEI 校訂版の�
   <string key="ui.alignment.pair_status">{reference} ↔ {target}：{groups} グループ、{reference_covered}/{reference_total} 行と {target_covered}/{target_total} 行</string>
   <string key="ui.alignment.list.tip">ペアをダブルクリックするか Enter キーを押すと、その整列を開きます。クリックすると、2 つのメニューでそのペアが選択されます。</string>
   <string key="ui.final.export_project.action">入力済み Varians プロジェクトを作成…</string>
-  <string key="ui.final.export_project.tip">project.xml、参照元 TEI のコピー、伝本情報、対応付け JSON を含むプロジェクトフォルダーを作成します。インストール済みの Varians との互換性を確認してください。</string>
+  <string key="ui.final.export_project.tip">project.xml、ピボットの TEI のコピー、伝本情報、対応付け JSON を含むプロジェクトフォルダーを作成します。インストール済みの Varians との互換性を確認してください。</string>
   <string key="ui.final.export_project.no_tei">ピボット伝本に TEI 版が登録されていません。Varians の「新しい翻刻を開始」と同じく、Varians プロジェクトには空の TEI 版が入ります。</string>
   <string key="ui.final.export_project.prepare_pivot">そこにピボット伝本の &lt;pb/&gt; と &lt;lb/&gt; を用意するには、Varians の「ファイル」メニュー →「プロジェクト設定…」で「空のTEIにピボット伝本の&lt;pb/&gt;（改ページ）を生成する」にチェックを入れてください。</string>
   <string key="ui.final.export_project.confirm">このエクスポートは Varians の既知の project.xml 形式を使用し、画像と ALTO/PAGE 資料を参照します。別のコンピューターでは外部パスの修正が必要になることがあります。続行しますか？</string>
@@ -671,8 +671,8 @@ rapport_export.json とガイドを参照してください。TEI 校訂版の�
   <string key="ui.audit.issue.stale_or_ignored_line">存在しない行、または除外した行が関連付けに含まれる</string>
   <string key="ui.audit.issue.line_in_multiple_groups">同じ行が複数の関連付けに使われている</string>
   <string key="ui.audit.issue.cannot_analyze_anchors">対応関係のアンカーを解析できない</string>
-  <string key="ui.audit.issue.unknown_export_base">エクスポート用の参照元が不明</string>
-  <string key="ui.audit.issue.secondary_no_base_keys">第2の伝本に参照元へのエクスポート可能な対応がない</string>
+  <string key="ui.audit.issue.unknown_export_base">エクスポート用のピボットが不明</string>
+  <string key="ui.audit.issue.secondary_no_base_keys">第2の伝本にピボットへのエクスポート可能な対応がない</string>
   <string key="ui.audit.issue.secondary_only_uncertain">第2の伝本には未確認の提案しかない</string>
   <string key="ui.audit.issue.export_preflight_failed">物理行への参照をエクスポートできない</string>
   <string key="ui.audit.issue.anchor_anchors_out_of_order">アンカーの順序が矛盾している</string>
@@ -756,12 +756,13 @@ rapport_export.json とガイドを参照してください。TEI 校訂版の�
   <string key="resources.project.summary">{witness}：{pages} ページ、XML あり {mapped}、{lines} 行</string>
   <string key="dialog.filter.project">Varians-Synchro プロジェクト</string>
   <string key="dialog.filter.images">画像</string>
-  <string key="viewer.status">{width} × {height} ピクセル · ホイール：ズーム、ドラッグ：移動</string>
+  <string key="viewer.status">{width} × {height} ピクセル</string>
+  <string key="viewer.view.tip">ホイール：ズーム、ドラッグ：移動、行をダブルクリック：その行を拡大。</string>
   <string key="error.tei_alignment.reference_etre_ressource_tei">参照元はインポート済みの TEI 資料である必要があります</string>
   <string key="error.tei_alignment.lignes_tei_non_uniques">TEI の行が一意ではありません（ページ＋番号）</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">比較対象の伝本が不明です</string>
   <string key="error.tei_alignment.associez_moins_alto_pages">この伝本のページに ALTO を 1 つ以上関連付けてください</string>
-  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">第2の伝本には参照伝本と異なる伝本を指定してください</string>
+  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">第2の伝本にはピボット伝本と異なる伝本を指定してください</string>
   <string key="error.tei_alignment.correspondance_exige_lignes_deux">対応には両側の行が必要です</string>
   <string key="error.tei_alignment.absence_exactement_cote_vide">欠落には、行のない側がちょうど 1 つ必要です</string>
   <string key="error.tei_alignment.type_statut_invalide">種類または状態が無効です</string>
@@ -868,7 +869,7 @@ rapport_export.json とガイドを参照してください。TEI 校訂版の�
   <string key="error.tei_visual.image_decodee_vide">デコードした画像が空です。</string>
   <string key="error.tei_visual.recadrage_demande_hors_limage">指定された切り抜き範囲が画像の外にあります。</string>
   <string key="error.tei_visual.coordonnees_ligne_physique_indisponibles">物理行の座標を取得できません。</string>
-  <string key="error.export.temoin_base_possede_aucune">参照伝本には、画像に関連付けられた領域分割の行がありません。</string>
+  <string key="error.export.temoin_base_possede_aucune">ピボット伝本には、画像に関連付けられた領域分割の行がありません。</string>
   <string key="error.export.temoin_pivot_absent_fichiers">JSON ファイルにピボット伝本がありません</string>
   <string key="error.export.temoin_pivot_porte_role">ピボット伝本に想定された役割が設定されていません</string>
   <string key="error.export.cles_physiques_temoin_pivot">ピボット伝本の物理キーが一意ではありません</string>
@@ -905,7 +906,7 @@ rapport_export.json とガイドを参照してください。TEI 校訂版の�
   <string key="error.resources.empty_xml">XML が空です：{path}</string>
   <string key="error.resources.not_tei">TEI 校訂版ではありません：{name}</string>
   <string key="error.export.ambiguous_sessions">{reference} ↔ {target} について曖昧なセッションが複数あります</string>
-  <string key="error.export.unknown_reference">不明な参照伝本です：{witness}</string>
+  <string key="error.export.unknown_reference">不明なピボット伝本です：{witness}</string>
   <string key="error.export.inconsistent_pivot">{witness}：JSON 内のピボット伝本の指定が矛盾しています</string>
   <string key="error.export.repeated_line">{witness}：同じページで行番号が重複しています</string>
   <string key="error.export.invalid_base_keys">{witness}：base_keys が無効か、重複しています</string>

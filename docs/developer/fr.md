@@ -53,7 +53,7 @@ Classes: —. Top-level functions: parse_alto_points, _local_name, textline_poly
 
 ### `automatic.py`
 
-Classes: —. Top-level functions: normalize, _concatenate, _free_spans, propose_alignment, apply_proposals.
+Classes: —. Top-level functions: _kept, normalize, _concatenate, _free_spans, propose_alignment, apply_proposals.
 
 ### `bulk_binding.py`
 

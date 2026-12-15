@@ -90,8 +90,8 @@ Allegate questo resoconto alla vostra segnalazione:
 
 AIUTO
 -----
-La guida è in Varians-Synchro: pulsante "Apri il manuale utente" (F1),
-nella lingua scelta in alto nella finestra ("Lingua").
+La guida è in Varians-Synchro: pulsante "Apri il manuale utente" (F1; su
+Mac: ⌘?), nella lingua scelta in alto nella finestra ("Lingua").
 
 
 COMPONENTI

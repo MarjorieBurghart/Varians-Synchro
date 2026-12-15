@@ -93,7 +93,8 @@ Joignez ce rapport à votre signalement :
 AIDE
 ----
 Le guide est dans Varians-Synchro : bouton « Ouvrir le guide utilisateur »
-(F1), dans la langue choisie en haut de la fenêtre (« Langue »).
+(F1 ; sur Mac : ⌘?), dans la langue choisie en haut de la fenêtre
+(« Langue »).
 
 
 COMPOSANTS

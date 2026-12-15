@@ -105,7 +105,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <li>V kroku <b class="ui" data-tr="navigation.pages">2 · Přiřazení zdrojů</b> přiřaďte jeho stránky k jejich souborům ALTO/PAGE a určete jeho řádky k ignorování.</li>
 <li>V kroku <b class="ui" data-tr="navigation.alignment">3 · Zarovnání svědků</b> ponechte pivot v poli <b class="ui" data-tr="alignment.reference.label">Technický pivot</b>, zvolte nového svědka v poli <b class="ui" data-tr="alignment.target.label">Zarovnávaný svědek</b>, zarovnejte a potvrďte.</li>
 <li><b class="ui" data-tr="common.save">Uložit</b>.</li>
-<li>V kroku <b class="ui" data-tr="navigation.progress">4 · Dokončení</b> použijte <b class="ui" data-tr="export.varians.action">Exportovat JSON pro Varians…</b>: jako referenčního svědka zvolte pivot a vyberte prázdnou složku. Soubor nového svědka je <code>validated/&lt;sigla&gt;.json</code> (potvrzené korespondence); <code>working/&lt;sigla&gt;.json</code> obsahuje i nepotvrzené návrhy. Viz <a href="#export-json">Exportovat JSON pro Varians</a>.</li>
+<li>V kroku <b class="ui" data-tr="navigation.progress">4 · Dokončení</b> použijte <b class="ui" data-tr="export.varians.action">Exportovat JSON pro Varians…</b>: zvolte pivot a vyberte prázdnou složku. Soubor nového svědka je <code>validated/&lt;sigla&gt;.json</code> (potvrzené korespondence); <code>working/&lt;sigla&gt;.json</code> obsahuje i nepotvrzené návrhy. Viz <a href="#export-json">Exportovat JSON pro Varians</a>.</li>
 </ol>
 <div class="warn"><strong>Neměňte pivot</strong> (jeho stránky, jejich soubory ALTO/PAGE, jeho ignorované řádky, jeho pořadí čtení): jeho řádky by změnily pořadová čísla nebo počet a už by neodpovídaly <code>&lt;lb/&gt;</code> edice. Pokud to udělat musíte, nahraďte ve Varians také zarovnání pivotu souborem <code>validated/&lt;pivot&gt;.json</code> a ověřte, že počet jeho řádků stále odpovídá počtu jeho <code>&lt;lb/&gt;</code>.</div>
 <h3>Ve Varians</h3>
@@ -122,7 +122,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <table>
 <tr><th>Pojem</th><th>Co označuje</th></tr>
 <tr><td>Svědek, sigla</td><td>Rukopis (nebo starší edice). Sigla je jeho identifikátor: po uložení svědka ji už nelze změnit. Stejně jako ve Varians smí obsahovat mezery a tečky („BnF lat. 123“): exporty z ní odvodí identifikátor XML („BnF_lat._123“), který pojmenuje i jejich soubory, a siglu ponechají pro zobrazení. Dvě sigly, z nichž by vznikl stejný identifikátor („a“ a „A“, „T 2“ a „T_2“), se odmítnou už při vytvoření svědka, stejně jako názvy vyhrazené systémem Windows (CON, NUL…). Ponechte siglu z projektu Varians.</td></tr>
-<tr><td>Pivotní svědek</td><td>Referenční svědek projektu: ostatní se zarovnávají s ním a Varians jej sleduje podle jeho <code>&lt;lb/&gt;</code>. Tato volba je technická: nepředjímá ani stema, ani základní rukopis edice. Ve výchozím stavu je pivotem první přidaný svědek; chcete-li pivot změnit, zaškrtněte políčko pivotu ve formuláři jiného svědka. Nabídka <b class="ui" data-tr="alignment.reference.label">Technický pivot</b> v kroku 3 volí jen levého svědka k zarovnání a pivot projektu nemění.</td></tr>
+<tr><td>Pivotní svědek</td><td>Svědek projektu, se kterým se zarovnávají ostatní a který Varians sleduje podle jeho <code>&lt;lb/&gt;</code>. Tato volba je technická: nepředjímá ani stema, ani základní rukopis edice. Ve výchozím stavu je pivotem první přidaný svědek; chcete-li pivot změnit, zaškrtněte políčko pivotu ve formuláři jiného svědka. Nabídka <b class="ui" data-tr="alignment.reference.label">Technický pivot</b> v kroku 3 volí jen levého svědka k zarovnání a pivot projektu nemění.</td></tr>
 <tr><td>Fyzický řádek</td><td>Řádek popsaný souborem ALTO/PAGE stránky. Je určen svou stránkou a svým pořadovým číslem v tomto souboru. Obsah souboru se při importu zkopíruje do projektu.</td></tr>
 <tr><td>Ignorovaný řádek (rozsah)</td><td>Řádek mimo zkoumaný text. Ignorování platí pro svědka v celém projektu: je vyloučen z výpočtů, z propojení TEI i z exportů. Ignorování již propojeného řádku po potvrzení odstraní jeho vazby, ve všech dvojicích. Dostane-li stránka jiný soubor ALTO/PAGE, označení přejde na řádek, který se v tomto souboru najde beze změny (stejný identifikátor, stejný text); ostatní označení stránky se zruší a potvrzení uvede jejich počet. Odebrání souboru ALTO/PAGE zruší označení jeho stránek.</td></tr>
 <tr><td>Skupina (korespondence)</td><td>Řádky levého svědka propojené s řádky pravého svědka: 1↔1, 1↔n nebo n↔m. Řádek patří v každé dvojici nejvýše do jedné skupiny.</td></tr>
@@ -179,7 +179,8 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <p>Pro export do Varians musí být každý svědek zarovnán <strong>přímo</strong> s pivotem: zarovnání B↔C se pro export nepoužije, je-li pivotem A.</p>
 
 <h2 id="synchronisation">9. Okno zarovnání</h2>
-<p>Oba svědkové jsou vedle sebe, referenční svědek vlevo. Obrysy řádků jsou obarveny podle svého stavu. Veškerá práce probíhá v paměti: po zavření okna uložte projekt v hlavním okně. <kbd>F1</kbd> zde otevře tento oddíl nápovědy.</p>
+<p>Oba svědkové jsou vedle sebe, technický pivot vlevo. Obrysy řádků jsou obarveny podle svého stavu. Veškerá práce probíhá v paměti: po zavření okna uložte projekt v hlavním okně. <kbd>F1</kbd> zde otevře tento oddíl nápovědy.</p>
+<p id="synchronisation-place">Na malé obrazovce okno zvětšete: místo připadne obrázkům. <b class="ui" data-tr="viewer.fit_page">Přizpůsobit</b> zobrazí celou stránku a ponechá ji celou i při změně velikosti okna, až do dalšího přiblížení. Seznam skupin dole se zvětší, když táhnete oddělovač nad ním nahoru.</p>
 <h3>Doporučená metoda</h3>
 <ol>
 <li><strong>Umístěte kotvy.</strong> Propojte několik jistých řádků na začátku, na konci a v místech, kde se rukopisy rozcházejí (změna sloupce, lakuna, přídavek): vyberte řádek nebo řádky vlevo i vpravo a pak použijte <b class="ui" data-tr="alignment.action.link_lines">Propojit řádky</b> (<kbd>Ctrl+Enter</kbd>). Takto vytvořená skupina je ruční a potvrzená (plná zelená).</li>
@@ -240,13 +241,13 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 </ul>
 <p>Obrázky zůstávají na svém místě: projekt na ně odkazuje (řádky jsou v souborech zarovnání). Export se odmítne, pokud složka není prázdná, pokud má pivot více edic TEI, pokud je jeho <a href="#tei">propojení TEI</a> ve stavu <b class="ui" data-tr="tei.binding.status.stale">nutno znovu ověřit (změněné zdroje)</b> (proveďte je znovu: jinak by jeho <code>&lt;lb/&gt;</code> stály proti jiným řádkům), pokud svědek kombinuje obrázky IIIF a místní obrázky, nebo pokud nějaký soubor nelze najít.</p>
 <h3 id="export-json">Exportovat JSON pro Varians</h3>
-<p><b class="ui" data-tr="export.varians.action">Exportovat JSON pro Varians…</b> slouží k přidání nebo aktualizaci svědků v existujícím projektu Varians (<a href="#ajout-temoin">Postup B</a>). Zvolte referenčního svědka (pivot projektu Varians), potvrďte a pak vyberte prázdnou složku. Program do ní zapíše:</p>
+<p><b class="ui" data-tr="export.varians.action">Exportovat JSON pro Varians…</b> slouží k přidání nebo aktualizaci svědků v existujícím projektu Varians (<a href="#ajout-temoin">Postup B</a>). Zvolte pivotního svědka (pivot projektu Varians), potvrďte a pak vyberte prázdnou složku. Program do ní zapíše:</p>
 <ul>
 <li><code>validated/&lt;sigla&gt;.json</code>: jeden soubor pro každého svědka, pouze potvrzené korespondence;</li>
 <li><code>working/&lt;sigla&gt;.json</code>: tytéž korespondence a navíc nepotvrzené návrhy;</li>
 <li><code>rapport_export.json</code>: počty a kontroly exportu.</li>
 </ul>
-<p>Varians nezná stavy z Varians-Synchro: importujte <code>validated/</code>, pokud nejde o vědomý pokus. Exportují se jen přímá zarovnání s referenčním svědkem, bez odvozování přes třetího svědka. Nemá-li svědek žádnou exportovatelnou korespondenci, program to před exportem oznámí i s příčinou.</p>
+<p>Varians nezná stavy z Varians-Synchro: importujte <code>validated/</code>, pokud nejde o vědomý pokus. Exportují se jen přímá zarovnání s pivotním svědkem, bez odvozování přes třetího svědka. Nemá-li svědek žádnou exportovatelnou korespondenci, program to před exportem oznámí i s příčinou.</p>
 
 <h2 id="format-json">11. Formát souborů zarovnání (JSON)</h2>
 <p>Jeden soubor pro každého svědka, v UTF-8, ve formátu <code>tei-manuscript-alignment</code>, verze 1, který čte Varians. Soubor pivotu popisuje jeho řádky; soubor každého dalšího svědka popisuje řádky tohoto svědka a propojuje je s řádky pivotu.</p>
@@ -256,7 +257,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <tr><td><code class="field">meta.format</code></td><td><code>"tei-manuscript-alignment"</code>.</td></tr>
 <tr><td><code class="field">meta.format_version</code></td><td><code>1</code>.</td></tr>
 <tr><td><code class="field">meta.witness</code></td><td>Sigla popisovaného svědka.</td></tr>
-<tr><td><code class="field">meta.base_witness</code></td><td>Sigla pivotu (referenčního svědka).</td></tr>
+<tr><td><code class="field">meta.base_witness</code></td><td>Sigla pivotního svědka.</td></tr>
 <tr><td><code class="field">meta.role</code></td><td><code>"base"</code> pro pivot, <code>"secondary"</code> pro ostatní.</td></tr>
 <tr><td><code class="field">meta.source</code></td><td><code>"Varians-Synchro"</code>.</td></tr>
 <tr><td><code class="field">meta.reference_basis</code></td><td><code>"physical-lines-in-study-scope"</code>: klíče označují fyzické řádky, bez ignorovaných řádků.</td></tr>
@@ -356,4 +357,5 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <tr><td>dvojklik, kolečko myši</td><td>Přiblížení na řádek; přiblížení.</td></tr>
 <tr><td><kbd>Ctrl+F</kbd>, <kbd>F3</kbd> / <kbd>Shift+F3</kbd></td><td>V nápovědě: hledat, další / předchozí výskyt.</td></tr>
 </table>
+<p id="raccourcis-mac"><strong>Na Macu.</strong> V macOS píše tato nápověda i rozhraní zkratky po způsobu Macu: ⌘ (Command) zastupuje Ctrl, ⌥ (Option) zastupuje Alt, ⇧ zastupuje Shift; kliknutí s Ctrl je tedy kliknutí s ⌘. Funkční klávesy vyžadují na většině Maců klávesu fn, proto má každá svůj ekvivalent (⌘? pro nápovědu, ⌘G a ⇧⌘G při hledání v nápovědě, ⌘↓ a ⌘↑ pro procházení skupin ke kontrole) a funkční klávesa funguje i nadále. Protože ⌥ s písmenem v macOS napíše znak, <b class="ui" data-tr="review.validate.next">Potvrdit a pokračovat</b> se provádí pomocí ⌥⌘V. Ve Windows a Linuxu se nic nemění.</p>
 </body></html>

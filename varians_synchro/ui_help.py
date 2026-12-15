@@ -23,7 +23,8 @@ from PySide6.QtWidgets import (QDialogButtonBox, QHBoxLayout, QLabel, QLineEdit,
 from .help_search import Section, Utf16Positions, search
 from .errors import localized_text
 from .i18n import get_language, tr
-from .ui_widgets import fit_to_screen, QDialog, call_soon
+from .shortcuts import display_html
+from .ui_widgets import fit_to_screen, QDialog, call_soon, system_shortcut
 
 HELP_DIR = Path(__file__).resolve().parent.parent / 'help'
 
@@ -78,7 +79,7 @@ class HelpDialog(QDialog):
             self.browser.setPlainText(tr('help.missing'))
         else:
             try:
-                self.browser.setHtml(path.read_text(encoding='utf-8'))
+                self.browser.setHtml(display_html(path.read_text(encoding='utf-8')))
             except (OSError, UnicodeDecodeError) as exc:
                 self.browser.setPlainText(tr('help.missing') + '\n\n' + localized_text(exc))
         splitter = QSplitter(Qt.Orientation.Horizontal, self)
@@ -118,8 +119,8 @@ class HelpDialog(QDialog):
         self.search_prev.clicked.connect(self.previous_occurrence)
         self.results.currentRowChanged.connect(self._show_section)
         QShortcut(QKeySequence('Ctrl+F'), self, self._focus_search)
-        QShortcut(QKeySequence('F3'), self, self.next_occurrence)
-        QShortcut(QKeySequence('Shift+F3'), self, self.previous_occurrence)
+        system_shortcut('find_next', self, self.next_occurrence)
+        system_shortcut('find_previous', self, self.previous_occurrence)
 
     def _open_error_log(self):
         from .error_log_ui import open_log_folder

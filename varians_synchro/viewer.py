@@ -24,7 +24,7 @@ from shiboken6 import isValid
 from PySide6.QtWidgets import (
     QWidget, QDialog, QVBoxLayout, QLabel, QGraphicsView, QGraphicsScene,
     QGraphicsRectItem, QListWidget, QHBoxLayout, QComboBox, QPushButton,
-    QAbstractItemView, QCheckBox, QSplitter, QSizePolicy)
+    QAbstractItemView, QCheckBox, QSplitter, QSizePolicy, QToolButton)
 
 _ACTIVE_FETCH_THREADS = set()
 
@@ -57,13 +57,38 @@ class FetchThread(QThread):
 
 
 class ZoomableGraphicsView(QGraphicsView):
+    """Vue zoomable d'une page. ``fit_whole`` montre la page entière, et la
+    vue la garde entière quand elle change de taille (fenêtre agrandie, texte
+    HTR montré ou caché) tant que l'utilisateur n'a pas zoomé : la molette,
+    ``scale`` (− et +) ou un ``fitInView`` sur une partie (ligne, groupe)
+    rendent la main au zoom choisi, que les changements de taille gardent."""
+
     def __init__(self, scene, parent=None):
         super().__init__(scene, parent)
+        self._whole = None      # rectangle montré entier, tant qu'on n'a pas zoomé
         self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
         self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
         self.setResizeAnchor(QGraphicsView.ViewportAnchor.AnchorViewCenter)
         self.setBackgroundBrush(QColor(38, 41, 45))
+
+    def fit_whole(self, rect):
+        self.resetTransform()
+        super().fitInView(rect, Qt.AspectRatioMode.KeepAspectRatio)
+        self._whole = QRectF(rect)
+
+    def fitInView(self, *args, **kwargs):
+        self._whole = None
+        super().fitInView(*args, **kwargs)
+
+    def scale(self, sx, sy):
+        self._whole = None
+        super().scale(sx, sy)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self._whole is not None:
+            super().fitInView(self._whole, Qt.AspectRatioMode.KeepAspectRatio)
 
     def wheelEvent(self, event):
         if event.angleDelta().y():
@@ -229,20 +254,25 @@ class LineImagePanel(QWidget):
         self.next.clicked.connect(lambda: self.switch_offset(1))
         self.page_combo.currentIndexChanged.connect(self._on_page_changed)
 
-        # Three short rows (zoom; selection and HTR text; display options):
-        # on one row a panel needed 775 px, on two rows still too much with
-        # Windows fonts, and the synchronisation window (two panels side by
-        # side) did not fit a laptop screen.
+        # Two short rows below the page row, which also takes « clear
+        # selection »: zoom and HTR text; the two outline options. On one row
+        # a panel needed 775 px and the synchronisation window (two panels
+        # side by side) did not fit a laptop screen; on three rows (until
+        # V0.8.6.2) they took the height of the images under macOS, whose
+        # controls are taller. Each row stays under 620 px with Windows fonts.
         controls = QHBoxLayout(); root.addLayout(controls)
-        selection_row = QHBoxLayout(); root.addLayout(selection_row)
         options = QHBoxLayout(); root.addLayout(options)
+        selection_row = header
         for label, tip, handler in (
             ('−', 'Dézoomer', lambda: self.view.scale(0.8, 0.8)),
             ('+', 'Agrandir', lambda: self.view.scale(1.25, 1.25)),
             ('Adapter', 'Afficher la page entière', self.fit_page),
             ('Ligne', 'Agrandir la ligne sélectionnée', self.focus_selected),
         ):
-            button = QPushButton(tr(label)); button.setToolTip(tr(tip))
+            # − and + as tool buttons, as wide as their sign: a push button is
+            # 80 px wide at least, which widened the row too much.
+            button = QToolButton() if label in ('−', '+') else QPushButton()
+            button.setText(tr(label)); button.setToolTip(tr(tip))
             button.clicked.connect(handler); controls.addWidget(button)
         self.overlay_toggle = QCheckBox(tr('viewer.alto.toggle')); self.overlay_toggle.setChecked(True)
         self.overlay_toggle.toggled.connect(self.refresh_overlay)
@@ -256,8 +286,7 @@ class LineImagePanel(QWidget):
         # Do not merely remove HTR words from the list: the complete HTR pane
         # must disappear so the manuscript can use the reclaimed height.
         self.show_htr.toggled.connect(self._toggle_htr_panel)
-        selection_row.addWidget(self.show_htr)
-        selection_row.addStretch(1)
+        controls.addWidget(self.show_htr)
         options.addStretch(1)
         controls.addStretch(1)
 
@@ -272,6 +301,10 @@ class LineImagePanel(QWidget):
         self.scene = QGraphicsScene(self)
         self.view = ZoomableGraphicsView(self.scene)
         self.view.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        # The image never collapses to a strip under the controls (macOS).
+        self.view.setMinimumHeight(150)
+        # Mouse hints here, not in the status below (one line less, V0.8.6.3).
+        self.view.setToolTip(tr('viewer.view.tip'))
 
         # Splitter allows resizing HTR *when enabled*, while hiding that entire
         # widget gives 100% of the available splitter area back to the image.
@@ -293,10 +326,13 @@ class LineImagePanel(QWidget):
         self._htr_height = 105  # restored on first activation, adjustable later
         self.htr_panel.hide()   # HTR is optional and OFF by default
         root.addWidget(self.content_splitter, 1)
+        # Page status and number of selected lines share one row.
+        status_row = QHBoxLayout(); root.addLayout(status_row)
         self.status = QLabel(tr('viewer.select_page')); self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)   # shows a server's answer
-        root.addWidget(self.status)
-        self.selection_status = QLabel(tr('ui.0.ligne.selectionnee')); root.addWidget(self.selection_status)
+        status_row.addWidget(self.status, 1)
+        self.selection_status = QLabel(tr('ui.0.ligne.selectionnee'))
+        status_row.addWidget(self.selection_status, 0, Qt.AlignmentFlag.AlignTop)
         if self.pages:
             if initial_page_id:
                 ix = next((i for i, p in enumerate(self.pages) if p['id'] == initial_page_id), 0)
@@ -564,9 +600,10 @@ class LineImagePanel(QWidget):
         self._focus_counterparts()
 
     def fit_page(self):
+        """« Adapter » : la page entière, qui suit ensuite la taille de la vue
+        jusqu'au prochain zoom (``ZoomableGraphicsView.fit_whole``)."""
         if self._pixmap_item:
-            self.view.resetTransform()
-            self.view.fitInView(self.scene.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio)
+            self.view.fit_whole(self.scene.sceneRect())
 
     def zoom_to_line(self, index):
         if not 0 <= index < len(self._rectangles): return

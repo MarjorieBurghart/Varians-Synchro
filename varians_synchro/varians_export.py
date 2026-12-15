@@ -247,7 +247,7 @@ def make_varians_alignments(project, base_witness_id, *, include_uncertain=False
         lookups[witness['id']] = lut
         lines_by_uid[witness['id']] = {row['id']: row for row in physical_lines(witness)}
     if not lookups[base_witness_id]:
-        raise ValueError('Le témoin de base ne possède aucune ligne de segmentation liée à une image.')
+        raise ValueError('Le témoin pivot ne possède aucune ligne de segmentation liée à une image.')
     diagnostics = {'base': base_witness_id, 'include_uncertain': bool(include_uncertain),
                    'status': 'physical-reference-not-TEI', 'per_witness': {},
                    'warnings': ['Le référentiel des clés exportées est physique (page::ordinal), non une transcription TEI.'],

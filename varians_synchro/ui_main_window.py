@@ -22,7 +22,7 @@ from .ui_pair import PairDialog
 from .ui_resources import WitnessResourceDialog
 from .ui_scope import SingleWitnessScopeDialog
 from .ui_tei_binding import TEIPhysicalBindingDialog
-from .ui_widgets import (_run_modal, plain_tip, set_alert_texts, QComboBox, QDialog, QFileDialog, QInputDialog,
+from .ui_widgets import (_run_modal, plain_tip, set_alert_texts, system_shortcut, QComboBox, QDialog, QFileDialog, QInputDialog,
                          QLabel, QListWidget, QMainWindow, QMessageBox, QPushButton, QTreeWidget)
 
 
@@ -69,7 +69,7 @@ class GuidedWindow(QMainWindow):
         help_button.setToolTip(tr('help.title'))
         help_button.clicked.connect(self.open_user_manual)
         from PySide6.QtGui import QKeySequence, QShortcut
-        QShortcut(QKeySequence('F1'), self, self.open_user_manual)
+        system_shortcut('help', self, self.open_user_manual)
         QShortcut(QKeySequence(QKeySequence.StandardKey.Save), self, self.save)
         QShortcut(QKeySequence(QKeySequence.StandardKey.Open), self, self.open)
         QShortcut(QKeySequence(QKeySequence.StandardKey.New), self, self.new)

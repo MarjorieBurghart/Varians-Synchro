@@ -105,7 +105,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <li>In <b class="ui" data-tr="navigation.pages">2 · Associare le risorse</b>, associate le sue pagine ai loro file ALTO/PAGE e indicate le sue righe da ignorare.</li>
 <li>In <b class="ui" data-tr="navigation.alignment">3 · Allineare i testimoni</b>, lasciate il pivot in <b class="ui" data-tr="alignment.reference.label">Pivot tecnico</b>, scegliete il nuovo testimone in <b class="ui" data-tr="alignment.target.label">Testimone da allineare</b>, allineate e convalidate.</li>
 <li><b class="ui" data-tr="common.save">Salva</b>.</li>
-<li>In <b class="ui" data-tr="navigation.progress">4 · Finalizzare</b>, <b class="ui" data-tr="export.varians.action">Esporta JSON per Varians…</b>: scegliete il pivot come testimone di riferimento e una cartella vuota. Il file del nuovo testimone è <code>validated/&lt;sigla&gt;.json</code> (corrispondenze convalidate); <code>working/&lt;sigla&gt;.json</code> contiene anche le proposte non convalidate. Vedere <a href="#export-json">Esportare JSON per Varians</a>.</li>
+<li>In <b class="ui" data-tr="navigation.progress">4 · Finalizzare</b>, <b class="ui" data-tr="export.varians.action">Esporta JSON per Varians…</b>: scegliete il pivot e una cartella vuota. Il file del nuovo testimone è <code>validated/&lt;sigla&gt;.json</code> (corrispondenze convalidate); <code>working/&lt;sigla&gt;.json</code> contiene anche le proposte non convalidate. Vedere <a href="#export-json">Esportare JSON per Varians</a>.</li>
 </ol>
 <div class="warn"><strong>Non modificate il pivot</strong> (le sue pagine, i loro file ALTO/PAGE, le sue righe ignorate, il suo ordine di lettura): le sue righe cambierebbero di posizione o di numero, e non corrisponderebbero più ai <code>&lt;lb/&gt;</code> dell’edizione. Se dovete farlo, sostituite anche la sincronizzazione del pivot in Varians con <code>validated/&lt;pivot&gt;.json</code>, e verificate che il numero delle sue righe sia sempre uguale a quello dei suoi <code>&lt;lb/&gt;</code>.</div>
 <h3>In Varians</h3>
@@ -122,7 +122,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <table>
 <tr><th>Nozione</th><th>Che cosa designa</th></tr>
 <tr><td>Testimone, sigla</td><td>Un manoscritto (o un’edizione antica). La sigla è il suo identificativo: non può più essere cambiata dopo il salvataggio del testimone. Come in Varians, può contenere spazi e punti («BnF lat. 123»): le esportazioni ne ricavano un identificativo XML («BnF_lat._123»), che dà il nome anche ai loro file, e conservano la sigla per la visualizzazione. Due sigle che darebbero lo stesso identificativo («a» e «A», «T 2» e «T_2») sono rifiutate fin dalla creazione del testimone, come i nomi riservati da Windows (CON, NUL…). Usate la stessa sigla del progetto Varians.</td></tr>
-<tr><td>Testimone pivot</td><td>Il testimone di riferimento del progetto: gli altri sono allineati a esso, e Varians lo segue tramite i suoi <code>&lt;lb/&gt;</code>. Questa scelta è tecnica: non presuppone nulla né sullo stemma né sul manoscritto di base dell’edizione. Per impostazione predefinita, il pivot è il primo testimone aggiunto; per cambiarlo, spuntate la casella del pivot nella scheda di un altro testimone. Il menu <b class="ui" data-tr="alignment.reference.label">Pivot tecnico</b> della fase 3 sceglie solo il testimone di sinistra da allineare, senza cambiare il pivot del progetto.</td></tr>
+<tr><td>Testimone pivot</td><td>Il testimone del progetto a cui gli altri sono allineati, e che Varians segue tramite i suoi <code>&lt;lb/&gt;</code>. Questa scelta è tecnica: non presuppone nulla né sullo stemma né sul manoscritto di base dell’edizione. Per impostazione predefinita, il pivot è il primo testimone aggiunto; per cambiarlo, spuntate la casella del pivot nella scheda di un altro testimone. Il menu <b class="ui" data-tr="alignment.reference.label">Pivot tecnico</b> della fase 3 sceglie solo il testimone di sinistra da allineare, senza cambiare il pivot del progetto.</td></tr>
 <tr><td>Riga fisica</td><td>Una riga descritta dal file ALTO/PAGE di una pagina. È identificata dalla sua pagina e dalla sua posizione in quel file. Il contenuto del file viene copiato nel progetto al momento dell’importazione.</td></tr>
 <tr><td>Riga ignorata (ambito)</td><td>Una riga fuori dal testo studiato. Vale per il testimone in tutto il progetto: è esclusa dai calcoli, dal collegamento TEI e dalle esportazioni. Ignorare una riga già collegata ne rimuove i collegamenti, in tutte le coppie, previa conferma. Se la pagina riceve un altro file ALTO/PAGE, il contrassegno segue la riga ritrovata identica in quel file (stesso identificativo, stesso testo); gli altri contrassegni della pagina sono rimossi, e la conferma ne indica il numero. Rimuovere un file ALTO/PAGE rimuove i contrassegni delle sue pagine.</td></tr>
 <tr><td>Gruppo (corrispondenza)</td><td>Righe del testimone di sinistra collegate a righe del testimone di destra: 1↔1, 1↔n o n↔m. Una riga appartiene al massimo a un gruppo per coppia.</td></tr>
@@ -179,7 +179,8 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <p>Per l’esportazione verso Varians, ogni testimone deve essere allineato <strong>direttamente</strong> al pivot: un allineamento B↔C non serve all’esportazione se il pivot è A.</p>
 
 <h2 id="synchronisation">9. La finestra di sincronizzazione</h2>
-<p>I due testimoni sono affiancati, con il testimone di riferimento a sinistra. I contorni delle righe sono colorati secondo il loro stato. Tutto il lavoro avviene in memoria: dopo aver chiuso questa finestra, salvate il progetto nella finestra principale. Qui, <kbd>F1</kbd> apre questa sezione della guida.</p>
+<p>I due testimoni sono affiancati, con il pivot tecnico a sinistra. I contorni delle righe sono colorati secondo il loro stato. Tutto il lavoro avviene in memoria: dopo aver chiuso questa finestra, salvate il progetto nella finestra principale. Qui, <kbd>F1</kbd> apre questa sezione della guida.</p>
+<p id="synchronisation-place">Su uno schermo piccolo, ingrandite la finestra: lo spazio va alle immagini. <b class="ui" data-tr="viewer.fit_page">Adatta</b> mostra la pagina intera e la mantiene intera quando la finestra cambia dimensione, fino al prossimo zoom. L’elenco dei gruppi, in basso, si ingrandisce trascinando verso l’alto il separatore che lo sovrasta.</p>
 <h3>Il metodo consigliato</h3>
 <ol>
 <li><strong>Collocare delle ancore.</strong> Collegate alcune righe sicure, all’inizio, alla fine e nei punti in cui i manoscritti divergono (cambio di colonna, lacuna, aggiunta): selezionate la riga o le righe a sinistra e a destra, poi scegliete <b class="ui" data-tr="alignment.action.link_lines">Collega le righe</b> (<kbd>Ctrl+Invio</kbd>). Un gruppo creato così è manuale e convalidato (verde continuo).</li>
@@ -240,13 +241,13 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 </ul>
 <p>Le immagini restano al loro posto: il progetto rimanda a esse (le righe sono nei file di sincronizzazione). L’esportazione è rifiutata se la cartella non è vuota, se il pivot ha più edizioni TEI, se il suo <a href="#tei">collegamento TEI</a> è <b class="ui" data-tr="tei.binding.status.stale">da riverificare (sorgenti modificate)</b> (rifatelo: altrimenti i suoi <code>&lt;lb/&gt;</code> si troverebbero di fronte ad altre righe), se un testimone mescola immagini IIIF e locali, o se un file è introvabile.</p>
 <h3 id="export-json">Esportare JSON per Varians</h3>
-<p><b class="ui" data-tr="export.varians.action">Esporta JSON per Varians…</b> serve ad aggiungere o aggiornare testimoni in un progetto Varians esistente (<a href="#ajout-temoin">Percorso B</a>). Scegliete il testimone di riferimento (il pivot del progetto Varians), confermate, poi scegliete una cartella vuota. Il programma vi scrive:</p>
+<p><b class="ui" data-tr="export.varians.action">Esporta JSON per Varians…</b> serve ad aggiungere o aggiornare testimoni in un progetto Varians esistente (<a href="#ajout-temoin">Percorso B</a>). Scegliete il testimone pivot (quello del progetto Varians), confermate, poi scegliete una cartella vuota. Il programma vi scrive:</p>
 <ul>
 <li><code>validated/&lt;sigla&gt;.json</code>: un file per testimone, solo corrispondenze convalidate;</li>
 <li><code>working/&lt;sigla&gt;.json</code>: le stesse, più le proposte non convalidate;</li>
 <li><code>rapport_export.json</code>: i conteggi e i controlli dell’esportazione.</li>
 </ul>
-<p>Varians non conosce gli stati di Varians-Synchro: importate <code>validated/</code>, salvo per una prova fatta con cognizione di causa. Sono esportate solo le sincronizzazioni dirette con il testimone di riferimento, senza deduzioni tramite un terzo testimone. Se un testimone non ha alcuna corrispondenza esportabile, il programma lo segnala prima dell’esportazione, indicandone la causa.</p>
+<p>Varians non conosce gli stati di Varians-Synchro: importate <code>validated/</code>, salvo per una prova fatta con cognizione di causa. Sono esportate solo le sincronizzazioni dirette con il testimone pivot, senza deduzioni tramite un terzo testimone. Se un testimone non ha alcuna corrispondenza esportabile, il programma lo segnala prima dell’esportazione, indicandone la causa.</p>
 
 <h2 id="format-json">11. Formato dei file di sincronizzazione (JSON)</h2>
 <p>Un file per testimone, in UTF-8, nel formato <code>tei-manuscript-alignment</code>, versione 1, letto da Varians. Il file del pivot descrive le sue righe; quello di ogni altro testimone descrive le proprie e le collega alle righe del pivot.</p>
@@ -256,7 +257,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <tr><td><code class="field">meta.format</code></td><td><code>"tei-manuscript-alignment"</code>.</td></tr>
 <tr><td><code class="field">meta.format_version</code></td><td><code>1</code>.</td></tr>
 <tr><td><code class="field">meta.witness</code></td><td>La sigla del testimone descritto.</td></tr>
-<tr><td><code class="field">meta.base_witness</code></td><td>La sigla del pivot (testimone di riferimento).</td></tr>
+<tr><td><code class="field">meta.base_witness</code></td><td>La sigla del testimone pivot.</td></tr>
 <tr><td><code class="field">meta.role</code></td><td><code>"base"</code> per il pivot, <code>"secondary"</code> per gli altri.</td></tr>
 <tr><td><code class="field">meta.source</code></td><td><code>"Varians-Synchro"</code>.</td></tr>
 <tr><td><code class="field">meta.reference_basis</code></td><td><code>"physical-lines-in-study-scope"</code>: le chiavi designano righe fisiche, escluse le righe ignorate.</td></tr>
@@ -356,4 +357,5 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <tr><td>doppio clic, rotellina</td><td>Zoom sulla riga; zoom.</td></tr>
 <tr><td><kbd>Ctrl+F</kbd>, <kbd>F3</kbd> / <kbd>Maiusc+F3</kbd></td><td>Nella guida: cercare, occorrenza successiva / precedente.</td></tr>
 </table>
+<p id="raccourcis-mac"><strong>Su Mac.</strong> Su macOS questa guida e l’interfaccia scrivono le scorciatoie alla maniera del Mac: ⌘ (Comando) sostituisce Ctrl, ⌥ (Opzione) sostituisce Alt, ⇧ sostituisce Maiusc; un clic con Ctrl è quindi un clic con ⌘. I tasti funzione richiedono il tasto fn sulla maggior parte dei Mac: ognuno ha quindi un equivalente (⌘? per la guida, ⌘G e ⇧⌘G nella ricerca nella guida, ⌘↓ e ⌘↑ per scorrere i gruppi da verificare), e il tasto funzione continua a funzionare. Poiché ⌥ seguito da una lettera digita un carattere su macOS, <b class="ui" data-tr="review.validate.next">Convalida e continua</b> si fa con ⌥⌘V. Su Windows e Linux non cambia nulla.</p>
 </body></html>

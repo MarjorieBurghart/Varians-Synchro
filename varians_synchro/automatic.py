@@ -9,19 +9,36 @@ from __future__ import annotations
 from collections import defaultdict
 from difflib import SequenceMatcher
 from datetime import datetime, timezone
-import re
 import unicodedata
 import uuid
 from .alignment import base_key, get_base_lines, target_lines, _indices
 from .errors import Localized
 
 
+# Ligatures latines que la décomposition de compatibilité laisse entières.
+_LIGATURES = str.maketrans({'æ': 'ae', 'œ': 'oe'})
+
+
+def _kept(char):
+    """Lettre ou chiffre de toute écriture, ou signe vocalique espacé (indien…) ;
+    pas le tatwil arabe, qui ne fait qu'allonger le trait."""
+    category = unicodedata.category(char)
+    return (category[0] in 'LN' or category == 'Mc') and char != '\u0640'
+
+
 def normalize(text, uv=True, ij=True):
-    s = unicodedata.normalize('NFKD', text or '').casefold()
-    s = ''.join(c for c in s if not unicodedata.combining(c))
+    """Le texte d'une ligne réduit à ce que l'on compare : lettres et chiffres
+    de toutes les écritures, en minuscules, sans signes diacritiques (accents,
+    voyelles arabes et hébraïques, dakuten), sans tatwil, formes de
+    compatibilité ramenées à la forme simple (pleine et demi-chasse) ; æ et œ
+    valent ae et oe ; v vaut u et j vaut i (``uv``, ``ij``)."""
+    # Signes retirés avant les minuscules : casefold ferait de l'iota souscrit
+    # grec (ῃ) un iota plein, que les manuscrits omettent le plus souvent.
+    s = ''.join(c for c in unicodedata.normalize('NFKD', text or '') if unicodedata.category(c) != 'Mn')
+    s = ''.join(c for c in s.casefold().translate(_LIGATURES) if _kept(c))
     if uv: s = s.replace('v','u')
     if ij: s = s.replace('j','i')
-    return re.sub(r'[^a-z0-9]+', '', s)
+    return s
 
 
 def _concatenate(lines, text_fn):

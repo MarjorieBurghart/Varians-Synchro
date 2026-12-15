@@ -13,7 +13,7 @@
 | Algorithmes | `automatic`, `textual_progress`, `interpolation`, `residual_alignment`, `rapid_review`, `review`, `exceptions` | Propositions HTR, progression, corrections, validation, absences |
 | Édition TEI | `tei_binding`, `tei_visual`, `alignment` | Extraction et rattachement TEI, preview, alignement historique |
 | Export et vérification | `varians_export`, `varians_project_export`, `validation` | Deux niveaux de JSON, projet Varians, audit |
-| Traduction | `i18n` | Chargement de sept catalogues XML, placeholders, changement de langue |
+| Traduction | `i18n`, `shortcuts` | Chargement de sept catalogues XML, placeholders, changement de langue ; raccourcis selon le système (équivalents du Mac, raccourcis des textes et de l'aide écrits à la manière du Mac), sans Qt |
 | Erreurs | `errors`, `error_log` | Messages des moteurs traduisibles (`Localized`, `localized_text`) ; journal des erreurs sans Qt (`varians-synchro.log`) : exceptions non rattrapées, erreurs montrées, Manifest IIIF sans réponse |
 
 ## Points d'entrée depuis la racine

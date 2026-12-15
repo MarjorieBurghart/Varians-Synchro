@@ -105,7 +105,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <li><b class="ui" data-tr="navigation.pages">2 · 資料の関連付け</b>で、そのページを ALTO/PAGE ファイルに関連付け、無視する行を指定します。</li>
 <li><b class="ui" data-tr="navigation.alignment">3 · 伝本の整列</b>で、<b class="ui" data-tr="alignment.reference.label">技術的なピボット伝本</b>のメニューはピボット伝本のままにし、<b class="ui" data-tr="alignment.target.label">比較する伝本</b>のメニューで新しい伝本を選んで、整列し、承認します。</li>
 <li><b class="ui" data-tr="common.save">保存</b>します。</li>
-<li><b class="ui" data-tr="navigation.progress">4 · 完了</b>で<b class="ui" data-tr="export.varians.action">Varians 用 JSON を書き出す…</b>を選び、参照伝本としてピボット伝本を、また空のフォルダーを選びます。新しい伝本のファイルは <code>validated/&lt;シグラム&gt;.json</code>（承認済みの対応）です。<code>working/&lt;シグラム&gt;.json</code> には未承認の提案も含まれます。<a href="#export-json">Varians 用 JSON の書き出し</a>を参照してください。</li>
+<li><b class="ui" data-tr="navigation.progress">4 · 完了</b>で<b class="ui" data-tr="export.varians.action">Varians 用 JSON を書き出す…</b>を選び、ピボット伝本と空のフォルダーを選びます。新しい伝本のファイルは <code>validated/&lt;シグラム&gt;.json</code>（承認済みの対応）です。<code>working/&lt;シグラム&gt;.json</code> には未承認の提案も含まれます。<a href="#export-json">Varians 用 JSON の書き出し</a>を参照してください。</li>
 </ol>
 <div class="warn"><strong>ピボット伝本は変更しないでください</strong>（ページ、その ALTO/PAGE ファイル、無視した行、読み順）。変更すると行の番号や数が変わり、校訂版の <code>&lt;lb/&gt;</code> と対応しなくなります。どうしても変更する場合は、Varians のピボット伝本の同期も <code>validated/&lt;pivot&gt;.json</code> で置き換え、その行数が引き続き <code>&lt;lb/&gt;</code> の数と一致していることを確認してください。</div>
 <h3>Varians での作業</h3>
@@ -179,7 +179,8 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <p>Varians へ書き出すには、各伝本がピボット伝本に対して<strong>直接</strong>整列されていなければなりません。ピボット伝本が A の場合、B↔C の整列は書き出しには使われません。</p>
 
 <h2 id="synchronisation">9. 同期ウィンドウ</h2>
-<p>二つの伝本が並べて表示され、参照伝本は左側です。行の輪郭は状態に応じて色分けされます。作業はすべてメモリ上で行われます。ウィンドウを閉じた後、メインウィンドウでプロジェクトを保存してください。ここで <kbd>F1</kbd> を押すと、ヘルプのこの節が開きます。</p>
+<p>二つの伝本が並べて表示され、技術的なピボットは左側です。行の輪郭は状態に応じて色分けされます。作業はすべてメモリ上で行われます。ウィンドウを閉じた後、メインウィンドウでプロジェクトを保存してください。ここで <kbd>F1</kbd> を押すと、ヘルプのこの節が開きます。</p>
+<p id="synchronisation-place">画面が小さい場合はウィンドウを大きくしてください。広がった分は画像に使われます。<b class="ui" data-tr="viewer.fit_page">全体表示</b> はページ全体を表示し、次にズームするまで、ウィンドウの大きさが変わってもページ全体を表示し続けます。下のグループの一覧は、その上の区切り線を上へドラッグすると大きくなります。</p>
 <h3>推奨する手順</h3>
 <ol>
 <li><strong>アンカーを置く。</strong> 確実な行をいくつか、冒頭、末尾、そして写本どうしが食い違う箇所（段の変わり目、欠損、加筆）で結び付けます。左右それぞれで 1 行または複数行を選び、<b class="ui" data-tr="alignment.action.link_lines">行を関連付ける</b>（<kbd>Ctrl+Enter</kbd>）を実行します。こうして作成したグループは手動かつ承認済みです（緑の実線）。</li>
@@ -240,13 +241,13 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 </ul>
 <p>画像は元の場所に置かれたままで、プロジェクトはそれを参照します（行は同期ファイルに含まれています）。フォルダーが空でない場合、ピボット伝本に複数の TEI 校訂本文がある場合、その <a href="#tei">TEI の対応付け</a>が<b class="ui" data-tr="tei.binding.status.stale">要再確認（資料が変更されています）</b>の状態にある場合（対応付けをやり直してください。そのままでは <code>&lt;lb/&gt;</code> が別の行と対応してしまいます）、一つの伝本に IIIF 画像とローカル画像が混在している場合、またはファイルが見つからない場合は、書き出しは行われません。</p>
 <h3 id="export-json">Varians 用 JSON の書き出し</h3>
-<p><b class="ui" data-tr="export.varians.action">Varians 用 JSON を書き出す…</b>は、既存の Varians プロジェクトに伝本を追加したり、伝本を更新したりするためのものです（<a href="#ajout-temoin">ワークフロー B</a>）。参照伝本（Varians プロジェクトのピボット伝本）を選んで確定し、空のフォルダーを選びます。そこに次のものが書き出されます：</p>
+<p><b class="ui" data-tr="export.varians.action">Varians 用 JSON を書き出す…</b>は、既存の Varians プロジェクトに伝本を追加したり、伝本を更新したりするためのものです（<a href="#ajout-temoin">ワークフロー B</a>）。ピボット伝本（Varians プロジェクトと同じ伝本）を選んで確定し、空のフォルダーを選びます。そこに次のものが書き出されます：</p>
 <ul>
 <li><code>validated/&lt;シグラム&gt;.json</code>：伝本ごとに一つのファイル。承認済みの対応のみ。</li>
 <li><code>working/&lt;シグラム&gt;.json</code>：同じ内容に加えて、未承認の提案。</li>
 <li><code>rapport_export.json</code>：書き出しの集計と検査結果。</li>
 </ul>
-<p>Varians は Varians-Synchro の状態を区別しません。そのことを承知のうえで試す場合を除き、<code>validated/</code> を読み込んでください。書き出されるのは参照伝本との直接の同期だけで、第三の伝本を介した推定は行いません。書き出せる対応が一つもない伝本がある場合は、書き出しの前にその旨と原因が表示されます。</p>
+<p>Varians は Varians-Synchro の状態を区別しません。そのことを承知のうえで試す場合を除き、<code>validated/</code> を読み込んでください。書き出されるのはピボット伝本との直接の同期だけで、第三の伝本を介した推定は行いません。書き出せる対応が一つもない伝本がある場合は、書き出しの前にその旨と原因が表示されます。</p>
 
 <h2 id="format-json">11. 同期ファイルの形式（JSON）</h2>
 <p>伝本ごとに一つのファイルで、文字コードは UTF-8、形式は Varians が読み込む <code>tei-manuscript-alignment</code> のバージョン 1 です。ピボット伝本のファイルはその行を記述し、ほかの各伝本のファイルは自分の行を記述して、ピボット伝本の行に結び付けます。</p>
@@ -256,7 +257,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <tr><td><code class="field">meta.format</code></td><td><code>"tei-manuscript-alignment"</code>。</td></tr>
 <tr><td><code class="field">meta.format_version</code></td><td><code>1</code>。</td></tr>
 <tr><td><code class="field">meta.witness</code></td><td>記述対象の伝本のシグラム。</td></tr>
-<tr><td><code class="field">meta.base_witness</code></td><td>ピボット伝本（参照伝本）のシグラム。</td></tr>
+<tr><td><code class="field">meta.base_witness</code></td><td>ピボット伝本のシグラム。</td></tr>
 <tr><td><code class="field">meta.role</code></td><td>ピボット伝本では <code>"base"</code>、ほかの伝本では <code>"secondary"</code>。</td></tr>
 <tr><td><code class="field">meta.source</code></td><td><code>"Varians-Synchro"</code>。</td></tr>
 <tr><td><code class="field">meta.reference_basis</code></td><td><code>"physical-lines-in-study-scope"</code>：キーは物理行を指します（無視した行を除く）。</td></tr>
@@ -356,4 +357,5 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <tr><td>ダブルクリック、ホイール</td><td>行を拡大。拡大縮小。</td></tr>
 <tr><td><kbd>Ctrl+F</kbd>, <kbd>F3</kbd> / <kbd>Shift+F3</kbd></td><td>ヘルプ内：検索、次 / 前の一致。</td></tr>
 </table>
+<p id="raccourcis-mac"><strong>Mac の場合</strong> macOS では、このヘルプとインターフェースはショートカットを Mac の書き方で表示します。⌘（Command）が Ctrl、⌥（Option）が Alt、⇧ が Shift の代わりとなり、Ctrl を押しながらのクリックは ⌘ を押しながらのクリックになります。ほとんどの Mac ではファンクションキーに fn キーが必要なため、それぞれに代わりのショートカットがあります（ヘルプは ⌘?、ヘルプ内の検索は ⌘G と ⇧⌘G、要確認のグループの移動は ⌘↓ と ⌘↑）。ファンクションキーもそのまま使えます。macOS では ⌥ と文字キーで記号が入力されるため、<b class="ui" data-tr="review.validate.next">承認して次へ</b> は ⌥⌘V です。Windows と Linux では何も変わりません。</p>
 </body></html>

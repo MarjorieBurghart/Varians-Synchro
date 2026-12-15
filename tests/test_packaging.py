@@ -216,7 +216,7 @@ def test_the_readmes_name_the_buttons_as_varians_synchro_shows_them():
     for language, name in README_FILES.items():
         strings = {node.get('key'): node.text for node in ET.parse(ROOT / 'i18n' / f'{language}.xml').getroot()}
         text = (ROOT / 'packaging' / 'readme' / name).read_text(encoding='utf-8')
-        assert strings['help.open'] in text and '(F1)' in text, language
+        assert strings['help.open'] in text and '(F1' in text and '⌘?' in text, language   # F1, ⌘? sur Mac
         assert strings['common.language'].rstrip(' :：') in text, language
 
 

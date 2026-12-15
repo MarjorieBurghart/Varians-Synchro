@@ -105,7 +105,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <li>Dans <b class="ui" data-tr="navigation.pages">2 · Associer les ressources</b>, associez ses pages à leurs fichiers ALTO/PAGE et indiquez ses lignes à ignorer.</li>
 <li>Dans <b class="ui" data-tr="navigation.alignment">3 · Aligner les témoins</b>, gardez le pivot dans <b class="ui" data-tr="alignment.reference.label">Pivot technique</b>, choisissez le nouveau témoin dans <b class="ui" data-tr="alignment.target.label">Témoin à aligner</b>, alignez et validez.</li>
 <li><b class="ui" data-tr="common.save">Enregistrer</b>.</li>
-<li>Dans <b class="ui" data-tr="navigation.progress">4 · Finaliser</b>, <b class="ui" data-tr="export.varians.action">Exporter JSON pour Varians…</b> : choisissez le pivot comme témoin de référence et un dossier vide. Le fichier du nouveau témoin est <code>validated/&lt;sigle&gt;.json</code> (correspondances validées) ; <code>working/&lt;sigle&gt;.json</code> contient aussi les propositions non validées. Voir <a href="#export-json">Exporter JSON pour Varians</a>.</li>
+<li>Dans <b class="ui" data-tr="navigation.progress">4 · Finaliser</b>, <b class="ui" data-tr="export.varians.action">Exporter JSON pour Varians…</b> : choisissez le pivot et un dossier vide. Le fichier du nouveau témoin est <code>validated/&lt;sigle&gt;.json</code> (correspondances validées) ; <code>working/&lt;sigle&gt;.json</code> contient aussi les propositions non validées. Voir <a href="#export-json">Exporter JSON pour Varians</a>.</li>
 </ol>
 <div class="warn"><strong>Ne modifiez pas le pivot</strong> (ses pages, leurs fichiers ALTO/PAGE, ses lignes ignorées, son ordre de lecture) : ses lignes changeraient de rang ou de nombre, et ne correspondraient plus aux <code>&lt;lb/&gt;</code> de l’édition. Si vous devez le faire, remplacez aussi la synchronisation du pivot dans Varians par <code>validated/&lt;pivot&gt;.json</code>, et vérifiez que le nombre de ses lignes est toujours celui de ses <code>&lt;lb/&gt;</code>.</div>
 <h3>Dans Varians</h3>
@@ -122,7 +122,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <table>
 <tr><th>Notion</th><th>Ce qu’elle désigne</th></tr>
 <tr><td>Témoin, sigle</td><td>Un manuscrit (ou une édition ancienne). Le sigle est son identifiant : il ne peut plus être changé après l’enregistrement du témoin. Comme dans Varians, il peut contenir des espaces et des points (« BnF lat. 123 ») : les exports en tirent un identifiant XML (« BnF_lat._123 »), qui nomme aussi leurs fichiers, et gardent le sigle pour l’affichage. Deux sigles qui donneraient le même identifiant (« a » et « A », « T 2 » et « T_2 ») sont refusés dès la création du témoin, comme les noms réservés par Windows (CON, NUL…). Gardez celui du projet Varians.</td></tr>
-<tr><td>Témoin pivot</td><td>Le témoin de référence du projet : les autres sont alignés sur lui, et Varians le suit par ses <code>&lt;lb/&gt;</code>. Ce choix est technique : il ne préjuge ni du stemma ni du manuscrit de base de l’édition. Le premier témoin ajouté est pivot par défaut ; pour en changer, cochez la case du pivot dans la fiche d’un autre témoin. Le menu <b class="ui" data-tr="alignment.reference.label">Pivot technique</b> de l’étape 3 choisit seulement le témoin de gauche à aligner, sans changer le pivot du projet.</td></tr>
+<tr><td>Témoin pivot</td><td>Le témoin du projet sur lequel les autres sont alignés, et que Varians suit par ses <code>&lt;lb/&gt;</code>. Ce choix est technique : il ne préjuge ni du stemma ni du manuscrit de base de l’édition. Le premier témoin ajouté est pivot par défaut ; pour en changer, cochez la case du pivot dans la fiche d’un autre témoin. Le menu <b class="ui" data-tr="alignment.reference.label">Pivot technique</b> de l’étape 3 choisit seulement le témoin de gauche à aligner, sans changer le pivot du projet.</td></tr>
 <tr><td>Ligne physique</td><td>Une ligne décrite par le fichier ALTO/PAGE d’une page. Elle est identifiée par sa page et son rang dans ce fichier. Le contenu du fichier est copié dans le projet à l’import.</td></tr>
 <tr><td>Ligne ignorée (périmètre)</td><td>Une ligne hors du texte étudié. Elle vaut pour le témoin dans tout le projet : elle est exclue des calculs, de la liaison TEI et des exports. Ignorer une ligne déjà liée retire ses liens, dans toutes les paires, après confirmation. Si la page reçoit un autre fichier ALTO/PAGE, la marque suit la ligne retrouvée à l’identique dans ce fichier (même identifiant, même texte) ; les autres marques de la page sont retirées, et la confirmation dit combien. Retirer un fichier ALTO/PAGE retire les marques de ses pages.</td></tr>
 <tr><td>Groupe (correspondance)</td><td>Des lignes du témoin de gauche reliées à des lignes du témoin de droite : 1↔1, 1↔n ou n↔m. Une ligne appartient au plus à un groupe par paire.</td></tr>
@@ -179,7 +179,8 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <p>Pour l’export vers Varians, chaque témoin doit être aligné <strong>directement</strong> sur le pivot : un alignement B↔C ne sert pas à l’export si le pivot est A.</p>
 
 <h2 id="synchronisation">9. La fenêtre de synchronisation</h2>
-<p>Les deux témoins sont côte à côte, le témoin de référence à gauche. Les contours des lignes sont colorés selon leur état. Tout le travail se fait en mémoire : enregistrez le projet dans la fenêtre principale après l’avoir fermée. <kbd>F1</kbd> ouvre ici cette section de l’aide.</p>
+<p>Les deux témoins sont côte à côte, le pivot technique à gauche. Les contours des lignes sont colorés selon leur état. Tout le travail se fait en mémoire : enregistrez le projet dans la fenêtre principale après l’avoir fermée. <kbd>F1</kbd> ouvre ici cette section de l’aide.</p>
+<p id="synchronisation-place">Sur un petit écran, agrandissez la fenêtre : les images en profitent. <b class="ui" data-tr="viewer.fit_page">Adapter</b> montre la page entière et la garde entière quand la fenêtre change de taille, jusqu’au prochain zoom. La liste des groupes, en bas, s’agrandit en tirant vers le haut le séparateur placé au-dessus d’elle.</p>
 <h3>La méthode conseillée</h3>
 <ol>
 <li><strong>Placer des repères.</strong> Reliez quelques lignes sûres, au début, à la fin, et aux endroits où les manuscrits divergent (changement de colonne, lacune, ajout) : sélectionnez la ou les lignes à gauche et à droite, puis <b class="ui" data-tr="alignment.action.link_lines">Associer les lignes</b> (<kbd>Ctrl+Entrée</kbd>). Un groupe créé ainsi est manuel et validé (vert plein).</li>
@@ -240,13 +241,13 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 </ul>
 <p>Les images restent à leur place : le projet pointe vers elles (les lignes sont dans les fichiers de synchronisation). L’export est refusé si le dossier n’est pas vide, si le pivot a plusieurs éditions TEI, si sa <a href="#tei">liaison TEI</a> est <b class="ui" data-tr="tei.binding.status.stale">à revérifier (sources modifiées)</b> (refaites-la : sinon ses <code>&lt;lb/&gt;</code> seraient mis en face d’autres lignes), si un témoin mélange images IIIF et locales, ou si un fichier est introuvable.</p>
 <h3 id="export-json">Exporter JSON pour Varians</h3>
-<p><b class="ui" data-tr="export.varians.action">Exporter JSON pour Varians…</b> sert à ajouter ou mettre à jour des témoins dans un projet Varians existant (<a href="#ajout-temoin">Parcours B</a>). Choisissez le témoin de référence (le pivot du projet Varians), confirmez, puis choisissez un dossier vide. Le logiciel y écrit :</p>
+<p><b class="ui" data-tr="export.varians.action">Exporter JSON pour Varians…</b> sert à ajouter ou mettre à jour des témoins dans un projet Varians existant (<a href="#ajout-temoin">Parcours B</a>). Choisissez le témoin pivot (celui du projet Varians), confirmez, puis choisissez un dossier vide. Le logiciel y écrit :</p>
 <ul>
 <li><code>validated/&lt;sigle&gt;.json</code> : un fichier par témoin, correspondances validées seulement ;</li>
 <li><code>working/&lt;sigle&gt;.json</code> : les mêmes, plus les propositions non validées ;</li>
 <li><code>rapport_export.json</code> : les comptes et les contrôles de l’export.</li>
 </ul>
-<p>Varians ne connaît pas les états de Varians-Synchro : importez <code>validated/</code>, sauf pour un essai en connaissance de cause. Seules les synchronisations directes avec le témoin de référence sont exportées, sans déduction par un troisième témoin. Si un témoin n’a aucune correspondance exportable, le logiciel le dit avant l’export, avec la cause.</p>
+<p>Varians ne connaît pas les états de Varians-Synchro : importez <code>validated/</code>, sauf pour un essai en connaissance de cause. Seules les synchronisations directes avec le témoin pivot sont exportées, sans déduction par un troisième témoin. Si un témoin n’a aucune correspondance exportable, le logiciel le dit avant l’export, avec la cause.</p>
 
 <h2 id="format-json">11. Format des fichiers de synchronisation (JSON)</h2>
 <p>Un fichier par témoin, en UTF-8, au format <code>tei-manuscript-alignment</code>, version 1, que lit Varians. Le fichier du pivot décrit ses lignes ; celui de chaque autre témoin décrit les siennes et les relie aux lignes du pivot.</p>
@@ -256,7 +257,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <tr><td><code class="field">meta.format</code></td><td><code>"tei-manuscript-alignment"</code>.</td></tr>
 <tr><td><code class="field">meta.format_version</code></td><td><code>1</code>.</td></tr>
 <tr><td><code class="field">meta.witness</code></td><td>Le sigle du témoin décrit.</td></tr>
-<tr><td><code class="field">meta.base_witness</code></td><td>Le sigle du pivot (témoin de référence).</td></tr>
+<tr><td><code class="field">meta.base_witness</code></td><td>Le sigle du témoin pivot.</td></tr>
 <tr><td><code class="field">meta.role</code></td><td><code>"base"</code> pour le pivot, <code>"secondary"</code> pour les autres.</td></tr>
 <tr><td><code class="field">meta.source</code></td><td><code>"Varians-Synchro"</code>.</td></tr>
 <tr><td><code class="field">meta.reference_basis</code></td><td><code>"physical-lines-in-study-scope"</code> : les clés désignent des lignes physiques, hors lignes ignorées.</td></tr>
@@ -356,4 +357,5 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <tr><td>double-clic, molette</td><td>Zoom sur la ligne ; zoom.</td></tr>
 <tr><td><kbd>Ctrl+F</kbd>, <kbd>F3</kbd> / <kbd>Maj+F3</kbd></td><td>Dans l’aide : rechercher, occurrence suivante / précédente.</td></tr>
 </table>
+<p id="raccourcis-mac"><strong>Sur Mac.</strong> Sous macOS, cette aide et l’interface écrivent les raccourcis à la manière du Mac : ⌘ (Commande) y tient la place de Ctrl, ⌥ (Option) celle d’Alt, ⇧ celle de Maj ; un clic avec Ctrl y est donc un clic avec ⌘. Les touches de fonction demandent la touche fn sur la plupart des Mac : chacune a donc un équivalent (⌘? pour l’aide, ⌘G et ⇧⌘G dans la recherche de l’aide, ⌘↓ et ⌘↑ pour parcourir les groupes à vérifier), et la touche de fonction marche toujours. Comme ⌥ suivi d’une lettre tape un caractère sous macOS, <b class="ui" data-tr="review.validate.next">Valider et suivant</b> se fait par ⌥⌘V. Sous Windows et Linux, rien ne change.</p>
 </body></html>

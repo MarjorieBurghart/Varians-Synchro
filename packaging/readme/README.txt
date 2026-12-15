@@ -86,8 +86,8 @@ Attach this report to your issue:
 
 HELP
 ----
-The guide is inside Varians-Synchro: "Open user guide" button (F1), in the
-language chosen at the top of the window ("Language").
+The guide is inside Varians-Synchro: "Open user guide" button (F1; on a
+Mac: ⌘?), in the language chosen at the top of the window ("Language").
 
 
 COMPONENTS

@@ -11,7 +11,7 @@
   <string key="alignment.counterpart.none">Für diese Zeile ist keine Entsprechung gespeichert.</string>
   <string key="alignment.counterpart.hint">Entsprechung rosa angezeigt, ohne Arbeitsauswahl.</string>
   <string key="project.mode.alto_only">Nur Bilder und ALTO</string>
-  <string key="project.mode.pivot">Frühere Edition / Referenztext</string>
+  <string key="project.mode.pivot">Frühere Edition / Pivot-Text</string>
   <string key="project.mode.tei">TEI-Transkription mit &lt;lb/&gt;</string>
   <string key="alignment.window.title">Visueller Abgleich der Textzeugen — Varians-Synchro</string>
   <string key="alignment.action.link_lines">Zeilen verknüpfen</string>
@@ -72,7 +72,7 @@
   <string key="navigation.progress">4 · Abschließen</string>
   <string key="ui.les.sources.ne.sont.jamais.modifiees.enregistrez">Quelldateien werden nie verändert. Speichern Sie Ihr .vsynch-Projekt nach den Änderungen.</string>
   <string key="ui.h3.ressources.du.projet.h3">&lt;h3&gt;Projektressourcen&lt;/h3&gt;</string>
-  <string key="ui.choisissez.les.ressources.disponibles.ce.choix.est">Wählen Sie die verfügbaren Ressourcen aus. Eine TEI-Datei oder ein Referenztext kann später ergänzt werden.</string>
+  <string key="ui.choisissez.les.ressources.disponibles.ce.choix.est">Wählen Sie die verfügbaren Ressourcen aus. Eine TEI-Datei oder ein Pivot-Text kann später ergänzt werden.</string>
   <string key="ui.situation.de.depart">Ausgangssituation:</string>
   <string key="witness.add">Textzeugen hinzufügen</string>
   <string key="source.images.local">Lokale Bilder</string>
@@ -104,7 +104,7 @@
   <string key="ui.identifiant.stable.par.ex.t1">Stabile Kennung (z. B. T1)</string>
   <string key="ui.adresse.du.manifest.iiif">URL des IIIF-Manifests</string>
   <string key="ui.manifest.conserve">Manifest gespeichert</string>
-  <string key="ui.texte.pivot">Referenztext</string>
+  <string key="ui.texte.pivot">Pivot-Text</string>
   <string key="ui.edition.tei">TEI-Edition</string>
   <string key="ui.operation.impossible">Aktion nicht möglich</string>
   <string key="ui.creez.dabord.un.temoin">Erstellen Sie zuerst einen Textzeugen.</string>
@@ -112,8 +112,8 @@
   <string key="ui.alignement">Abgleich</string>
   <string key="ui.alignement.tei">TEI-Synchronisierung</string>
   <string key="ui.aucun.texte.supplementaire.requis.les.images.et">Ein Referenztext ist nicht nötig: Bilder und ALTO-Dateien der Textzeugen reichen für den Einstieg.</string>
-  <string key="ui.un.texte.txt.md.peut.servir.de">Ein TXT-/MD-Text kann als technische Referenz dienen; er muss kein editorischer Textzeuge sein.</string>
-  <string key="ui.les.lb.de.la.tei.indiquent.les">TEI-Elemente &lt;lb/&gt; kennzeichnen die Zeilen des Referenztextzeugen für den Export nach Varians.</string>
+  <string key="ui.un.texte.txt.md.peut.servir.de">Ein TXT-/MD-Text kann als technischer Pivot dienen; er muss kein editorischer Textzeuge sein.</string>
+  <string key="ui.les.lb.de.la.tei.indiquent.les">TEI-Elemente &lt;lb/&gt; kennzeichnen die Zeilen des Pivot-Textzeugen für den Export nach Varians.</string>
   <string key="ui.ajoutez.un.premier.temoin">Fügen Sie den ersten Textzeugen hinzu.</string>
   <string key="ui.aucune.synchronisation.entre.alto.enregistree">Noch keine ALTO-zu-ALTO-Synchronisierung gespeichert.</string>
   <string key="ui.aucun.lien.physique.perime.detecte">Keine veralteten Verbindungen zwischen physischen Zeilen gefunden.</string>
@@ -162,7 +162,7 @@ löschen</string>
   <string key="ui.intervalle.s.ignore.s"> ignorierte Intervalle.</string>
   <string key="ui.lignes"> Zeilen  · </string>
   <string key="ui.groupes"> Gruppen  · </string>
-  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">Ein früherer Text wurde als optionale Referenz gespeichert.</string>
+  <string key="ui.un.texte.ancien.est.conserve.comme.pivot">Ein früherer Text wurde als optionaler Pivot gespeichert.</string>
   <string key="ui.pages.associees.a.un.alto">mit ALTO verknüpfte Seiten</string>
   <string key="ui.aucune.association.non.ambigue.trouvee.par.les">Keine eindeutigen Übereinstimmungen anhand der Dateinamen gefunden.
 Wählen Sie die Seiten zur manuellen Zuordnung aus.</string>
@@ -170,7 +170,7 @@ Wählen Sie die Seiten zur manuellen Zuordnung aus.</string>
 Sie wurden nicht überprüft: Kontrollieren Sie die ALTO-Rahmen auf den Bildern.
 Übernehmen?</string>
   <string key="ui.selectionnez.des.pages.iiif.dans.la.liste">Wählen Sie IIIF-Seiten in der Liste.</string>
-  <string key="ui.vous.pouvez.aligner.directement.les.lignes.alto">Sie können zwei Textzeugen direkt anhand ihrer ALTO-Zeilenrahmen synchronisieren, ohne HTR, TEI oder frühere Edition. Die technische Referenz kann später geändert werden.</string>
+  <string key="ui.vous.pouvez.aligner.directement.les.lignes.alto">Sie können zwei Textzeugen direkt anhand ihrer ALTO-Zeilenrahmen synchronisieren, ohne HTR, TEI oder frühere Edition. Der technische Pivot kann später geändert werden.</string>
   <string key="ui.sessions.tei.heritees">Ältere TEI-Sitzungen:</string>
   <string key="ui.aucune.tei.de.reference.na.ete.importee">Keine Referenz-TEI importiert. Für die direkte ALTO-Synchronisierung ist TEI nicht erforderlich.</string>
   <string key="ui.lhtr.nest.quun.indice.facultatif.les.propositions">HTR ist nur eine optionale Hilfe. Die Vorschläge bleiben bis zur visuellen Prüfung UNSICHER. Wählen Sie die zu speichernden Gruppen; alle sind vorausgewählt.</string>
@@ -179,7 +179,7 @@ Sie wurden nicht überprüft: Kontrollieren Sie die ALTO-Rahmen auf den Bildern.
   <string key="ui.page.s.associee.s">Seiten zugeordnet,</string>
   <string key="ui.ignoree.s">ignoriert.</string>
   <string key="ui.non.enregistre">· nicht gespeichert</string>
-  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">Die frühere Edition wurde als optionale Referenz gespeichert. Der Abgleich von Referenztext und HTR ist für eine spätere Version vorgesehen; die visuelle ALTO-Synchronisierung ist bereits verfügbar.</string>
+  <string key="ui.le.texte.ancien.est.conserve.comme.pivot">Die frühere Edition wurde als optionaler Pivot gespeichert. Der Abgleich von Pivot-Text und HTR ist für eine spätere Version vorgesehen; die visuelle ALTO-Synchronisierung ist bereits verfügbar.</string>
   <string key="ui.une.tei.avec.lb.peut.servir.de">Eine TEI-Datei mit &lt;lb/&gt; kann im älteren TEI-Editor als editorische Referenz dienen. Sie können ALTO-Zeilen auch direkt synchronisieren.</string>
   <string key="ui.groupes.sauvegardes">Gruppen gespeichert</string>
   <string key="ui.ignores.ils.necessitent.une.verification.sur.les">ignoriert. Prüfung anhand der Bilder erforderlich.</string>
@@ -219,7 +219,7 @@ Sie wurden nicht überprüft: Kontrollieren Sie die ALTO-Rahmen auf den Bildern.
   <string key="common.error_export">Exportfehler</string>
   <string key="alignment.sync_title">Synchronisierung</string>
   <string key="alignment.reference.select_title">TEI-Referenz</string>
-  <string key="alignment.reference.select_prompt">Referenztextzeugen auswählen</string>
+  <string key="alignment.reference.select_prompt">Referenz auswählen</string>
   <string key="alignment.target.select_prompt">Weiteren Textzeugen auswählen</string>
   <string key="alignment.manual.multiselect_hint">Mehrfachauswahl: Strg / Umschalt. Eine Zeile darf nur einer Synchronisierung angehören.</string>
   <string key="alignment.mode.label">Modus:</string>
@@ -230,7 +230,7 @@ Sie wurden nicht überprüft: Kontrollieren Sie die ALTO-Rahmen auf den Bildern.
   <string key="alignment.saved_project_reminder">Speichern Sie anschließend das .vsynch-Projekt über „Speichern“ im Hauptfenster.</string>
   <string key="alignment.manual.select_proposals">Wählen Sie nur die zu speichernden Vorschläge aus; Strg+A wählt alle aus.</string>
   <string key="alignment.progress.title">Fortschritt der Synchronisierung</string>
-  <string key="alignment.no_tei">Importieren Sie eine TEI-Datei und geben Sie ihren Referenztextzeugen an.</string>
+  <string key="alignment.no_tei">Importieren Sie eine TEI-Datei und geben Sie den Textzeugen an, den sie wiedergibt.</string>
   <string key="alignment.no_alto">Ordnen Sie mindestens einer Seite eines weiteren Textzeugen eine ALTO-Datei zu.</string>
   <string key="alignment.empty">Keine gespeicherte Synchronisierungssitzung.</string>
   <string key="alignment.auto.title">Automatische Synchronisierung</string>
@@ -352,9 +352,9 @@ Nein: nur bestätigte Verbindungen.</string>
   <string key="alignment.residual.save">Ausgewählte Erweiterungen speichern</string>
   <string key="alignment.residual.saved">{groups} Gruppe(n) erweitert, {lines} Zeile(n) hinzugefügt. Prüfen Sie die gestrichelt-blauen Verbindungen vor der Bestätigung.</string>
   <string key="export.varians.only_base">Fügen Sie vor dem Export der Verbindungen einen weiteren Textzeugen hinzu und synchronisieren Sie ihn.</string>
-  <string key="export.varians.audit_warning">Warnung: Der Referenztextzeuge « {base} » besitzt korrekterweise keine base_keys. Für die folgenden weiteren Textzeugen fehlen bestätigte oder exportierbare Verbindungen. Zahlen: Zeilen mit base_keys (bestätigt / Arbeitsfassung).</string>
+  <string key="export.varians.audit_warning">Warnung: Der Pivot-Textzeuge « {base} » besitzt korrekterweise keine base_keys. Für die folgenden weiteren Textzeugen fehlen bestätigte oder exportierbare Verbindungen. Zahlen: Zeilen mit base_keys (bestätigt / Arbeitsfassung).</string>
   <string key="export.varians.audit_confirmation">Trotz dieser Warnungen fortfahren? Um noch nicht bestätigte Vorschläge zu verwenden, laden Sie die JSON-Dateien aus working/ statt aus validated/.</string>
-  <string key="export.varians.reason.no_direct_session">keine direkte Synchronisierungssitzung mit dem Referenztextzeugen</string>
+  <string key="export.varians.reason.no_direct_session">keine direkte Synchronisierungssitzung mit dem Pivot-Textzeugen</string>
   <string key="export.varians.reason.no_saved_links">keine gespeicherten Verbindungen</string>
   <string key="export.varians.reason.stale_or_ignored">veraltete Verbindungen oder Zeilen außerhalb des Untersuchungsbereichs</string>
   <string key="export.varians.reason.absence_only">nur bestätigte Fehlstellen</string>
@@ -364,8 +364,8 @@ Nein: nur bestätigte Verbindungen.</string>
   <string key="export.varians.tooltip">Physische Synchronisierungen in zwei Fassungen exportieren: bestätigte Verbindungen und zu prüfende Verbindungen.</string>
   <string key="export.varians.title">Abgleich für Varians exportieren</string>
   <string key="export.varians.no_witness">Fügen Sie vor dem Export mindestens einen Textzeugen hinzu.</string>
-  <string key="export.varians.choose_base">Physischer Referenztextzeuge (vorläufig):</string>
-  <string key="export.varians.warning">Dieser Export verwendet die physischen Zeilen des gewählten Textzeugen als Referenz. Solange diese Zeilen nicht den &lt;lb/&gt;-Elementen einer TEI-Edition zugeordnet sind, ist die Synchronisierung zwischen Edition und Bildern in Varians noch nicht gewährleistet. Veraltete Gruppen werden ausgeschlossen. Getrennte Fassungen validated/ und working/ erzeugen?</string>
+  <string key="export.varians.choose_base">Pivot-Textzeuge (physische Zeilen, vorläufig):</string>
+  <string key="export.varians.warning">Dieser Export verwendet die physischen Zeilen des als Pivot gewählten Textzeugen. Solange diese Zeilen nicht den &lt;lb/&gt;-Elementen einer TEI-Edition zugeordnet sind, ist die Synchronisierung zwischen Edition und Bildern in Varians noch nicht gewährleistet. Veraltete Gruppen werden ausgeschlossen. Getrennte Fassungen validated/ und working/ erzeugen?</string>
   <string key="export.varians.choose_empty">LEEREN Ordner für Varians-JSON auswählen</string>
   <string key="export.varians.success">Dateien geschrieben nach: {path}
 Zeilen weiterer Textzeugen mit base_keys (bestätigt / Arbeitsfassung): {summary}
@@ -392,7 +392,7 @@ Siehe rapport_export.json und Anleitung: Bis zur Zuordnung einer TEI-Edition bez
   <string key="progress.action.tip">Textuelle Progression zwischen validierten Ankern über mehrere Seiten berechnen.</string>
   <string key="progress.legacy.geometry">Alte geometrische Interpolation (Kompatibilität)</string>
   <string key="progress.title">Textmengenabgleich — Vorschau</string>
-  <string key="progress.summary">{count} vorgeschlagene Gruppen; {intervals} berechnete Intervalle von {total}. Vorgeschlagene Zeilen: Referenz {ref}, Ziel {target}.</string>
+  <string key="progress.summary">{count} vorgeschlagene Gruppen; {intervals} berechnete Intervalle von {total}. Vorgeschlagene Zeilen: Pivot {ref}, Ziel {target}.</string>
   <string key="progress.preview.tip">Vorschläge sind unsicher. htr = Anzahl erkannter Zeichen, geometry = visuelle Zeilenlänge, uniform = gleiche Gewichtung. Vor dem Speichern prüfen; manuelle und bestätigte Verbindungen sind geschützt.</string>
   <string key="progress.warnings">Intervalle, die Ihre Aufmerksamkeit erfordern:</string>
   <string key="progress.warning.crossing_or_overlapping_anchors">Zwei bestätigte Anker widersprechen der Lesereihenfolge: Korrigieren Sie die Anker.</string>
@@ -481,7 +481,7 @@ Das Umordnen ändert keine Quellen.</string>
   <string key="resources.project.no_witness">Fügen Sie einen ersten Textzeugen hinzu.</string>
   <string key="resources.project.no_alignment">Noch keine Abgleichssitzung zwischen Textzeugen gespeichert.</string>
   <string key="resources.project.no_broken_links">Keine veralteten Zeilenreferenzen gefunden.</string>
-  <string key="resources.project.alignment_help">Der Pivot ist der Referenztextzeuge für Abgleich und Export nach Varians. Eine TEI ist nicht erforderlich.</string>
+  <string key="resources.project.alignment_help">Der Pivot ist der Textzeuge, mit dem die anderen abgeglichen werden, für Abgleich und Export nach Varians. Eine TEI ist nicht erforderlich.</string>
   <string key="resources.project.choose_path">Speicherort für die neue Projektdatei wählen</string>
   <string key="resources.project.current_path">Wählen Sie einen anderen Pfad: Diese Datei gehört zum aktuell geöffneten Projekt.</string>
   <string key="resources.witness.new">Textzeugen hinzufügen…</string>
@@ -616,7 +616,7 @@ Seine Synchronisationen ({sessions}) und deren Gruppen ({groups}, davon bestäti
   <string key="ui.final.legacy_sessions">Alte TEI-Sitzungen: {count} (aus Kompatibilitätsgründen erhalten)</string>
   <string key="ui.final.no_problems">Keine fehlenden oder veralteten Zeilenreferenzen gefunden.</string>
   <string key="ui.final.refresh">Zusammenfassung aktualisieren</string>
-  <string key="ui.final.audit.help">Schreibgeschützte Prüfung: untersucht Ressourcen und Lesereihenfolge, ignorierte Zeilen, Entsprechungen (einschließlich widersprüchlicher Anker), veraltete TEI-Verbindungen und die Exportierbarkeit der Referenzbezüge. Es erfolgen keine automatischen Reparaturen.</string>
+  <string key="ui.final.audit.help">Schreibgeschützte Prüfung: untersucht Ressourcen und Lesereihenfolge, ignorierte Zeilen, Entsprechungen (einschließlich widersprüchlicher Anker), veraltete TEI-Verbindungen und die Exportierbarkeit der Bezüge zum Pivot. Es erfolgen keine automatischen Reparaturen.</string>
   <string key="ui.final.audit.summary">Projektprüfung: {errors} Fehler, {warnings} Warnungen.</string>
   <string key="ui.final.audit.noissues">Keine Probleme gefunden.</string>
   <string key="ui.final.export_json.tip">Zwei Sätze Varians-JSON-Dateien erzeugen: nur bestätigte Entsprechungen und eine Arbeitsfassung mit noch zu prüfenden Vorschlägen.</string>
@@ -629,7 +629,7 @@ Seine Synchronisationen ({sessions}) und deren Gruppen ({groups}, davon bestäti
   <string key="ui.alignment.pair_status">{reference} ↔ {target}: {groups} Gruppe(n), {reference_covered}/{reference_total} und {target_covered}/{target_total} Zeilen</string>
   <string key="ui.alignment.list.tip">Doppelklicken Sie auf ein Paar oder drücken Sie die Eingabetaste, um seinen Abgleich zu öffnen. Ein einfacher Klick wählt es in den beiden Menüs aus.</string>
   <string key="ui.final.export_project.action">Vorausgefülltes Varians-Projekt erstellen…</string>
-  <string key="ui.final.export_project.tip">Projektordner mit project.xml, Kopie der Referenz-TEI, Textzeugen und Synchronisierungs-JSON-Dateien vorbereiten. Prüfen Sie die Kompatibilität mit Ihrer installierten Varians-Version.</string>
+  <string key="ui.final.export_project.tip">Projektordner mit project.xml, Kopie der Pivot-TEI, Textzeugen und Synchronisierungs-JSON-Dateien vorbereiten. Prüfen Sie die Kompatibilität mit Ihrer installierten Varians-Version.</string>
   <string key="ui.final.export_project.no_tei">Dem Pivot ist keine TEI-Edition zugeordnet: Das Varians-Projekt erhält eine leere TEI-Edition, wie mit „Neue Transkription beginnen“ in Varians.</string>
   <string key="ui.final.export_project.prepare_pivot">Um darin die &lt;pb/&gt; und &lt;lb/&gt; des Pivots vorzubereiten: in Varians Menü Datei → „Projekteinstellungen…“, „&lt;pb/&gt;-Markierungen für den Pivot-Textzeugen in einer leeren TEI vorbereiten“ ankreuzen.</string>
   <string key="ui.final.export_project.confirm">Der Export verwendet das bekannte Varians-Format project.xml und verweist auf Ihre Bilder und ALTO-/PAGE-Quellen. Externe Pfade müssen auf einem anderen Rechner möglicherweise angepasst werden. Fortfahren?</string>
@@ -671,8 +671,8 @@ Die Kopien wurden im Projekt erfasst. Denken Sie daran, die .vsynch-Datei zu spe
   <string key="ui.audit.issue.stale_or_ignored_line">Fehlende oder ignorierte Zeile in einer Zuordnung</string>
   <string key="ui.audit.issue.line_in_multiple_groups">Zeile in mehreren Zuordnungen verwendet</string>
   <string key="ui.audit.issue.cannot_analyze_anchors">Entsprechungsanker können nicht analysiert werden</string>
-  <string key="ui.audit.issue.unknown_export_base">Unbekannte Exportreferenz</string>
-  <string key="ui.audit.issue.secondary_no_base_keys">Weiterer Textzeuge ohne exportierbare Entsprechung zur Referenz</string>
+  <string key="ui.audit.issue.unknown_export_base">Unbekannter Export-Pivot</string>
+  <string key="ui.audit.issue.secondary_no_base_keys">Weiterer Textzeuge ohne exportierbare Entsprechung zum Pivot</string>
   <string key="ui.audit.issue.secondary_only_uncertain">Weiterer Textzeuge hat nur unbestätigte Vorschläge</string>
   <string key="ui.audit.issue.export_preflight_failed">Export physischer Referenzen nicht möglich</string>
   <string key="ui.audit.issue.anchor_anchors_out_of_order">Anker in widersprüchlicher Reihenfolge</string>
@@ -756,12 +756,13 @@ Warnung: Die Serie konnte nicht im Projekt erfasst werden ({error}). Verwenden S
   <string key="resources.project.summary">{witness}: {pages} Seiten, {mapped} mit XML, {lines} Zeilen</string>
   <string key="dialog.filter.project">Varians-Synchro-Projekt</string>
   <string key="dialog.filter.images">Bilder</string>
-  <string key="viewer.status">{width} × {height} Pixel · Mausrad: Zoom; Ziehen: Verschieben</string>
+  <string key="viewer.status">{width} × {height} Pixel</string>
+  <string key="viewer.view.tip">Mausrad: Zoom; Ziehen: Verschieben; Doppelklick auf eine Zeile: Zoom auf die Zeile.</string>
   <string key="error.tei_alignment.reference_etre_ressource_tei">Die Referenz muss eine importierte TEI-Ressource sein</string>
   <string key="error.tei_alignment.lignes_tei_non_uniques">TEI-Zeilen nicht eindeutig (Seite + Nummer)</string>
   <string key="error.tei_alignment.temoin_cible_inconnu">Unbekannter Vergleichstextzeuge</string>
   <string key="error.tei_alignment.associez_moins_alto_pages">Ordnen Sie den Seiten dieses Textzeugen mindestens eine ALTO-Datei zu</string>
-  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">Der weitere Textzeuge muss sich vom Referenztextzeugen unterscheiden</string>
+  <string key="error.tei_alignment.temoin_secondaire_etre_distinct">Der weitere Textzeuge muss sich vom Pivot-Textzeugen unterscheiden</string>
   <string key="error.tei_alignment.correspondance_exige_lignes_deux">Eine Entsprechung erfordert Zeilen auf beiden Seiten</string>
   <string key="error.tei_alignment.absence_exactement_cote_vide">Eine Auslassung hat genau eine leere Seite</string>
   <string key="error.tei_alignment.type_statut_invalide">Ungültige Art oder ungültiger Status</string>
@@ -868,7 +869,7 @@ Warnung: Die Serie konnte nicht im Projekt erfasst werden ({error}). Verwenden S
   <string key="error.tei_visual.image_decodee_vide">Dekodiertes Bild ist leer.</string>
   <string key="error.tei_visual.recadrage_demande_hors_limage">Der angeforderte Ausschnitt liegt außerhalb des Bildes.</string>
   <string key="error.tei_visual.coordonnees_ligne_physique_indisponibles">Koordinaten der physischen Zeile nicht verfügbar.</string>
-  <string key="error.export.temoin_base_possede_aucune">Der Referenztextzeuge besitzt keine mit einem Bild verknüpfte Segmentierungszeile.</string>
+  <string key="error.export.temoin_base_possede_aucune">Der Pivot-Textzeuge besitzt keine mit einem Bild verknüpfte Segmentierungszeile.</string>
   <string key="error.export.temoin_pivot_absent_fichiers">Pivot-Textzeuge fehlt in den JSON-Dateien</string>
   <string key="error.export.temoin_pivot_porte_role">Der Pivot-Textzeuge hat nicht die erwartete Rolle</string>
   <string key="error.export.cles_physiques_temoin_pivot">Physische Schlüssel des Pivot-Textzeugen nicht eindeutig</string>
@@ -905,7 +906,7 @@ Warnung: Die Serie konnte nicht im Projekt erfasst werden ({error}). Verwenden S
   <string key="error.resources.empty_xml">Leere XML-Datei: {path}</string>
   <string key="error.resources.not_tei">Keine TEI-Edition: {name}</string>
   <string key="error.export.ambiguous_sessions">Mehrere mehrdeutige Sitzungen für {reference} ↔ {target}</string>
-  <string key="error.export.unknown_reference">Unbekannter Referenztextzeuge: {witness}</string>
+  <string key="error.export.unknown_reference">Unbekannter Pivot-Textzeuge: {witness}</string>
   <string key="error.export.inconsistent_pivot">{witness}: inkonsistenter Pivot im JSON</string>
   <string key="error.export.repeated_line">{witness}: Zeilennummer auf einer Seite wiederholt</string>
   <string key="error.export.invalid_base_keys">{witness}: ungültige oder doppelte base_keys</string>

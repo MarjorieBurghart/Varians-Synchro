@@ -93,8 +93,8 @@ Fügen Sie diesen Bericht Ihrer Fehlermeldung bei:
 HILFE
 -----
 Die Anleitung ist in Varians-Synchro: Schaltfläche
-„Benutzerhandbuch öffnen“ (F1), in der oben im Fenster gewählten Sprache
-(„Sprache“).
+„Benutzerhandbuch öffnen“ (F1; auf dem Mac: ⌘?), in der oben im Fenster
+gewählten Sprache („Sprache“).
 
 
 KOMPONENTEN
