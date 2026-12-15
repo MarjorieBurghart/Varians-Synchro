@@ -953,22 +953,4 @@ Varians-Synchro がこのようなパスを書くことはありません。受�
   <string key="error.binding.by_order">順序から提案された対応。画像で確認してください</string>
   <string key="error.binding.no_unique_match">一意な対応がありません。手動で選んでください</string>
   <string key="resources.witness.pivot_kept.tip">この伝本はプロジェクトのピボット伝本です。ピボットを変えるには、別の伝本のカードを開いてこのチェックボックスをオンにしてください。</string>
-  <string key="viewer.display_menu">表示</string>
-  <string key="viewer.display_menu.tip">この伝本の表示オプション：HTR テキスト、行の輪郭、簡略マーカー。</string>
-  <string key="alignment.view.text">テキスト表示</string>
-  <string key="alignment.view.text.tip">両方の伝本の行をテキストで表示します（任意）。もう一度クリックすると画像に戻ります。</string>
-  <string key="alignment.view.review">確認</string>
-  <string key="alignment.view.review.tip">確認パネル（グループ一覧、色の凡例、整列の状況）を表示・非表示にします。左端をドラッグすると幅を広げられます。</string>
-  <string key="legend.unsynchronised">未対応</string>
-  <string key="legend.manual">手動</string>
-  <string key="legend.automatic">自動</string>
-  <string key="legend.ignored">無視</string>
-  <string key="legend.selected">選択</string>
-  <string key="legend.counterpart">対応</string>
-  <string key="legend.absence">欠落</string>
-  <string key="legend.to_check">要確認（点線）</string>
-  <string key="alignment.view.focus">集中モード</string>
-  <string key="alignment.view.focus.tip">画像だけを画面全体に表示します（F11）。Esc または F11 で戻ります。</string>
-  <string key="alignment.focus.exit">集中モードを終了</string>
-  <string key="alignment.focus.exit.tip">通常のウィンドウ表示に戻ります（Esc）。</string>
 </translations>

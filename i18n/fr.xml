@@ -960,22 +960,4 @@ Varians-Synchro n’écrit jamais de tels chemins : ils viennent d’un projet r
   <string key="error.binding.by_order">Correspondance proposée par ordre, à contrôler sur les images</string>
   <string key="error.binding.no_unique_match">Aucune correspondance unique ; choix manuel nécessaire</string>
   <string key="resources.witness.pivot_kept.tip">Ce témoin est le pivot du projet. Pour changer de pivot, ouvrez la fiche d’un autre témoin et cochez cette case.</string>
-  <string key="viewer.display_menu">Affichage</string>
-  <string key="viewer.display_menu.tip">Options d’affichage de ce témoin : texte HTR, cadres des lignes, repères discrets.</string>
-  <string key="alignment.view.text">Vue textuelle</string>
-  <string key="alignment.view.text.tip">Afficher les lignes des deux témoins en texte (facultatif). Cliquer de nouveau pour revenir aux images.</string>
-  <string key="alignment.view.review">Vérification</string>
-  <string key="alignment.view.review.tip">Afficher ou masquer le panneau de vérification : liste des groupes, légende des couleurs et état de la synchronisation. Tirer son bord gauche pour l’élargir.</string>
-  <string key="legend.unsynchronised">non synchronisée</string>
-  <string key="legend.manual">manuelle</string>
-  <string key="legend.automatic">automatique</string>
-  <string key="legend.ignored">ignorée</string>
-  <string key="legend.selected">sélection</string>
-  <string key="legend.counterpart">correspondance consultée</string>
-  <string key="legend.absence">absence</string>
-  <string key="legend.to_check">à vérifier (pointillé)</string>
-  <string key="alignment.view.focus">Concentration</string>
-  <string key="alignment.view.focus.tip">N’afficher que les images, sur tout l’écran (F11). Échap ou F11 pour revenir.</string>
-  <string key="alignment.focus.exit">Quitter la concentration</string>
-  <string key="alignment.focus.exit.tip">Revenir à la fenêtre complète (Échap).</string>
 </translations>

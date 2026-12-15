@@ -960,22 +960,4 @@ Varians-Synchro never writes such paths: they come from a received or hand-edite
   <string key="error.binding.by_order">Match proposed by order, to be checked on the images</string>
   <string key="error.binding.no_unique_match">No single match; manual choice needed</string>
   <string key="resources.witness.pivot_kept.tip">This witness is the project’s pivot. To change the pivot, open another witness’s card and tick this box.</string>
-  <string key="viewer.display_menu">Display</string>
-  <string key="viewer.display_menu.tip">Display options for this witness: HTR text, line outlines, compact markers.</string>
-  <string key="alignment.view.text">Text view</string>
-  <string key="alignment.view.text.tip">Show the lines of both witnesses as text (optional). Click again to return to the images.</string>
-  <string key="alignment.view.review">Review</string>
-  <string key="alignment.view.review.tip">Show or hide the review panel: list of groups, colour legend and alignment status. Drag its left edge to widen it.</string>
-  <string key="legend.unsynchronised">unaligned</string>
-  <string key="legend.manual">manual</string>
-  <string key="legend.automatic">automatic</string>
-  <string key="legend.ignored">ignored</string>
-  <string key="legend.selected">selected</string>
-  <string key="legend.counterpart">inspected counterpart</string>
-  <string key="legend.absence">confirmed absence</string>
-  <string key="legend.to_check">needs review (dashed)</string>
-  <string key="alignment.view.focus">Focus mode</string>
-  <string key="alignment.view.focus.tip">Show only the images, using the whole screen (F11). Press Esc or F11 to return.</string>
-  <string key="alignment.focus.exit">Leave focus mode</string>
-  <string key="alignment.focus.exit.tip">Return to the full window (Esc).</string>
 </translations>

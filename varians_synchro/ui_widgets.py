@@ -14,10 +14,9 @@ from __future__ import annotations
 
 import sys
 
-from PySide6.QtCore import QRect, QSize, Qt, QTimer
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import Qt as QtGuiNamespace, QKeySequence, QShortcut
-from PySide6.QtWidgets import (QApplication, QComboBox as QtComboBox, QDialog as QtDialog,
-                               QLayout, QStyle,
+from PySide6.QtWidgets import (QComboBox as QtComboBox, QDialog as QtDialog,
                                QFileDialog as QtFileDialog, QInputDialog as QtInputDialog,
                                QLabel as QtLabel, QListWidget as QtListWidget,
                                QMainWindow as QtMainWindow, QMessageBox as QtMessageBox,
@@ -189,114 +188,6 @@ def system_shortcut(action, parent, slot):
     shortcut.setKeys([QKeySequence(sequence) for sequence in sequences(action)])
     shortcut.activated.connect(slot)
     return shortcut
-
-
-class FlowLayout(QLayout):
-    """Commandes en rangée, qui passent à la ligne quand la place manque
-    (V0.8.6.3), comme les mots d'un paragraphe.
-
-    La fenêtre de synchronisation range ainsi sa barre du haut, les
-    commandes de chaque témoin et le panneau de révision : une seule ligne
-    sur un grand écran, deux sur un portable ou dans une langue aux mots
-    longs, plutôt que des boutons coupés ou cachés derrière « » ». La hauteur
-    demandée (``heightForWidth``) est celle des lignes occupées ; un élément
-    caché ne laisse pas de trou. Dans une ligne, les éléments sont centrés
-    verticalement."""
-
-    def __init__(self, parent=None, spacing=-1):
-        super().__init__(parent)
-        self._items = []
-        self.setContentsMargins(0, 0, 0, 0)
-        if spacing >= 0:
-            self.setSpacing(spacing)
-
-    def addItem(self, item):
-        self._items.append(item)
-        self.invalidate()
-
-    def count(self):
-        return len(self._items)
-
-    def itemAt(self, index):
-        return self._items[index] if 0 <= index < len(self._items) else None
-
-    def takeAt(self, index):
-        if 0 <= index < len(self._items):
-            item = self._items.pop(index)
-            self.invalidate()
-            return item
-        return None
-
-    def expandingDirections(self):
-        return Qt.Orientation(0)
-
-    def hasHeightForWidth(self):
-        return True
-
-    def heightForWidth(self, width):
-        return self._arrange(QRect(0, 0, width, 0), apply=False)
-
-    def setGeometry(self, rect):
-        super().setGeometry(rect)
-        self._arrange(rect, apply=True)
-
-    def _visible(self):
-        return [item for item in self._items if not item.isEmpty()]
-
-    def _margins(self):
-        m = self.contentsMargins()
-        return m.left() + m.right(), m.top() + m.bottom()
-
-    def sizeHint(self):
-        """Tout sur une ligne."""
-        items = self._visible()
-        width = sum(item.sizeHint().width() for item in items) + self._gap()[0] * max(0, len(items) - 1)
-        height = max((item.sizeHint().height() for item in items), default=0)
-        dx, dy = self._margins()
-        return QSize(width + dx, height + dy)
-
-    def minimumSize(self):
-        """La plus large des commandes : en dessous, plus rien ne passe à la ligne."""
-        size = QSize()
-        for item in self._visible():
-            size = size.expandedTo(item.minimumSize())
-        dx, dy = self._margins()
-        return QSize(size.width() + dx, size.height() + dy)
-
-    def _gap(self):
-        if self.spacing() >= 0:
-            return self.spacing(), self.spacing()
-        parent = self.parentWidget()
-        style = parent.style() if parent is not None else QApplication.style()
-        horizontal = style.pixelMetric(QStyle.PixelMetric.PM_LayoutHorizontalSpacing)
-        vertical = style.pixelMetric(QStyle.PixelMetric.PM_LayoutVerticalSpacing)
-        return (horizontal if horizontal >= 0 else 6), (vertical if vertical >= 0 else 4)
-
-    def _arrange(self, rect, apply):
-        m = self.contentsMargins()
-        area = rect.adjusted(m.left(), m.top(), -m.right(), -m.bottom())
-        across, down = self._gap()
-        rows, row, x = [], [], 0
-        for item in self._visible():
-            hint = item.sizeHint().expandedTo(item.minimumSize())
-            width = min(hint.width(), max(area.width(), 1))
-            height = item.heightForWidth(width) if item.hasHeightForWidth() else hint.height()
-            if row and x + width > area.width():
-                rows.append(row)
-                row, x = [], 0
-            row.append((item, x, width, height))
-            x += width + across
-        if row:
-            rows.append(row)
-        y = area.y()
-        for row in rows:
-            tallest = max(height for _, _, _, height in row)
-            if apply:
-                for item, left, width, height in row:
-                    item.setGeometry(QRect(area.x() + left, y + (tallest - height) // 2, width, height))
-            y += tallest + down
-        used = y - area.y() - (down if rows else 0)
-        return used + m.top() + m.bottom()
 
 
 class QLabel(QtLabel):

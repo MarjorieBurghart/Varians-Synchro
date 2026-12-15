@@ -9,7 +9,7 @@
 | Application | `gui`, `guided_ui`, `ui_*`, `viewer`, `qt_lifecycle`, `app_icon`, `ui_help`, `help_search`, `error_report`, `error_log_ui`, `spyder_launch` | Shell PySide6, fenêtres, sélection, images, icône, erreurs imprévues, journal des erreurs dans l'interface, processus Spyder |
 | Projet, ressources | `core`, `project_state`, `resource_workflow`, `bulk_binding` | Format `.vsynch`, sauvegarde/backup, témoins, ressources, liaisons page↔XML |
 | Pages et géométries | `imaging`, `page_xml`, `alto_geometry`, `hd_registry`, `page_order`, `page_management` | IIIF, ALTO/PAGE, polygones, copies HD, folios |
-| Lignes et correspondances | `physical_alignment`, `reading_stream`, `line_scope`, `correspondence_navigation`, `group_labels`, `selection_policy`, `overlay_selection`, `overlay_filters` | UID, flux physique, groupes, exclusion, navigation et surlignages |
+| Lignes et correspondances | `physical_alignment`, `reading_stream`, `line_scope`, `correspondence_navigation`, `selection_policy`, `overlay_selection`, `overlay_filters` | UID, flux physique, groupes, exclusion, navigation et surlignages |
 | Algorithmes | `automatic`, `textual_progress`, `interpolation`, `residual_alignment`, `rapid_review`, `review`, `exceptions` | Propositions HTR, progression, corrections, validation, absences |
 | Édition TEI | `tei_binding`, `tei_visual`, `alignment` | Extraction et rattachement TEI, preview, alignement historique |
 | Export et vérification | `varians_export`, `varians_project_export`, `validation` | Deux niveaux de JSON, projet Varians, audit |
@@ -47,7 +47,7 @@
 | `ui_resources` | `WitnessResourceDialog` : ajout et modification d'un témoin |
 | `ui_tei_binding` | `TEIPhysicalBindingDialog` : liaison TEI ↔ lignes physiques |
 | `ui_reading_order`, `ui_scope` | ordre de lecture ; périmètre physique d'un témoin |
-| `ui_widgets` | widgets Qt qui traduisent leurs textes (`QLabel`, `QMessageBox`…), `_run_modal`, et `FlowLayout` (commandes en rangée qui passent à la ligne, V0.8.6.3) |
+| `ui_widgets` | widgets Qt qui traduisent leurs textes (`QLabel`, `QMessageBox`…) et `_run_modal` |
 
 Les fenêtres utilisent les widgets de `ui_widgets` à la place de ceux de PySide6 : un texte qui leur est passé est traduit. Un test qui remplace une boîte de dialogue (`QMessageBox.question`…) remplace la méthode de la classe de `ui_widgets`. Le module `viewer.py` définit plusieurs classes Qt. `alignment.py` est une couche historique TEI conservée ; ne pas la supprimer tant que des projets antérieurs la nécessitent. L'exportateur `varians_project_export.py` n'est **pas** un simple wrapper de `varians_export.py` : il prépare également XML projet, TEI copiée, cache IIIF et ressources sous contraintes propres.
 
