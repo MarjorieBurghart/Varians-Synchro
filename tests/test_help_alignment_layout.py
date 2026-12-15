@@ -63,3 +63,13 @@ def test_the_shortcut_table_and_the_mac_note_name_focus_mode(language):
     assert '⇧⌘F' in _paragraph(text, 'raccourcis-mac')
     # Sous macOS, l'aide écrit F11 « ⇧⌘F » : la note du Mac ne cite pas F11.
     assert 'F11' not in _paragraph(text, 'raccourcis-mac')
+
+
+@pytest.mark.parametrize('language', LANGUAGES)
+def test_the_reading_strip_is_described_after_the_window_layout(language):
+    """Étape 2 : un paragraphe sur la bande de lecture, juste après celui
+    de la disposition de la fenêtre."""
+    text = (HELP / f'{language}.html').read_text(encoding='utf-8')
+    strip = _paragraph(text, 'bande-lecture')
+    assert 'data-tr="alignment.view.strip"' in strip
+    assert text.index('id="synchronisation-place"') < text.index('id="bande-lecture"') < text.index('<h3>', text.index('id="synchronisation-place"'))
