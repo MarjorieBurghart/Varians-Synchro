@@ -72,7 +72,7 @@ def test_the_text_view_is_a_button_not_a_tab(app, setting):
 
 
 def test_the_review_panel_is_beside_the_images(app, setting):
-    pair = _pair(setting, 740)
+    pair = _pair(setting, 740, LAPTOP_WIDTH)
     try:
         splitter = pair.review_splitter
         assert splitter.orientation() == Qt.Orientation.Horizontal
@@ -82,7 +82,10 @@ def test_the_review_panel_is_beside_the_images(app, setting):
                        pair.validate_review_button, pair.batch_review_button, pair.local_review_button,
                        pair.revalidate_button, pair.links, pair.legend, pair.status):
             assert pair._review_area.isAncestorOf(widget) and widget.isVisible()
-        assert pair.links.height() >= .35 * pair.height()          # bien plus que deux groupes
+        # La liste faisait 50 pixels de haut (deux à quatre groupes). Relevés à
+        # 740 pixels : 61 % sous Linux ; 27 % sous Windows dans une fenêtre de
+        # 1170 pixels, où boutons, légende et état passent plus tôt à la ligne.
+        assert pair.links.height() >= .25 * pair.height()
         assert pair._review_area.width() <= .3 * pair.width()
     finally:
         _dispose(pair)
