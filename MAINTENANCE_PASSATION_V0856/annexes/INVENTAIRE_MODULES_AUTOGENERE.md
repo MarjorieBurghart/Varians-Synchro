@@ -189,9 +189,9 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `app_icon`, `core`, `i18n`, `physical_alignment`, `project_state`, `ui_main_window`, `varians_export`, `varians_project_export`
 **Fonctions au premier niveau** : `frozen` (l.42), `_data_folder` (l.47), `_translations` (l.54), `_help` (l.80), `_resources` (l.88), `_project` (l.98), `_alignment` (l.115), `_window` (l.134), `run` (l.165)
 
-## `varians_synchro/shortcuts.py` (131 lignes)
-**Objet (docstring source)** : Raccourcis clavier selon le système (V0.8.6.3), sans Qt, comme dans Varians. Sur macOS, Qt fait de « Ctrl » la touche ⌘ (Commande) : « Ctrl+S » y est ⌘S. Restent deux difficultés, que ce module règle : - les touches F1 à F12 demandent la touche fn sur la plupart des Mac, et certains portables n'en ont pas : l'aide (F1), la recherche dans l'aide (F3, Maj+F3) et le parcours des groupes à vérifier (F8, Maj+F8) reçoivent un équivalent (⌘?, ⌘G et ⇧⌘G, ⌘↓ et ⌘↑) ; - ⌥ + lettre y tape un caractère (⌥V : « √ ») : « Valider et suivant » (Alt+V) reçoit ⌥⌘V. ``sequences(action)`` donne les séquences d'une action, au format portable de ``QKeySequence`` (
-**Fonctions au premier niveau** : `is_mac` (l.41), `sequences` (l.45), `_canonical` (l.73), `_mac_text` (l.87), `_replace` (l.97), `display` (l.105), `display_html` (l.117)
+## `varians_synchro/shortcuts.py` (135 lignes)
+**Objet (docstring source)** : Raccourcis clavier selon le système (V0.8.6.3), sans Qt, comme dans Varians. Sur macOS, Qt fait de « Ctrl » la touche ⌘ (Commande) : « Ctrl+S » y est ⌘S. Restent deux difficultés, que ce module règle : - les touches F1 à F12 demandent la touche fn sur la plupart des Mac, et certains portables n'en ont pas : l'aide (F1), la recherche dans l'aide (F3, Maj+F3), le parcours des groupes à vérifier (F8, Maj+F8) et le mode concentration (F11) reçoivent un équivalent (⌘?, ⌘G et ⇧⌘G, ⌘↓ et ⌘↑, ⇧⌘F) ; - ⌥ + lettre y tape un caractère (⌥V : « √ ») : « Valider et suivant » (Alt+V) reçoit ⌥⌘V. ``sequences(action)`` donne les séquences d'une action, au for
+**Fonctions au premier niveau** : `is_mac` (l.45), `sequences` (l.49), `_canonical` (l.77), `_mac_text` (l.91), `_replace` (l.101), `display` (l.109), `display_html` (l.121)
 
 ## `varians_synchro/spyder_launch.py` (82 lignes)
 **Objet (docstring source)** : Safe Spyder entrypoint: start the Qt GUI in a separate Python process. No Qt imports are permitted here. A single Spyder kernel may load a different Qt binding or platform plugin; creating Qt widgets in that same native process can terminate the kernel without raising a Python exception.
@@ -233,11 +233,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `errors`, `hd_registry`, `i18n`, `imaging`, `page_management`, `page_order`, `physical_alignment`, `reading_stream`, `ui_batch_binding`, `ui_widgets`, `viewer`
 **Classes déclarées au premier niveau** : `DraggablePagesList` (l.27), `HDDownloadThread` (l.40), `HTRExportThread` (l.77), `PagesDialog` (l.102)
 
-## `varians_synchro/ui_pair.py` (1086 lignes)
+## `varians_synchro/ui_pair.py` (1165 lignes)
 **Objet (docstring source)** : Fenêtre « Synchronisation visuelle entre témoins » : groupes de lignes de deux témoins, propositions, révision rapide et revalidation.
-**Dépendances internes observées** : `correspondence_navigation`, `errors`, `exceptions`, `group_labels`, `i18n`, `interpolation`, `line_scope`, `overlay_filters`, `physical_alignment`, `rapid_review`, `reading_stream`, `residual_alignment`, `tei_binding`, `textual_progress`, `ui_proposals`, `ui_reading_order`, `ui_widgets`, `viewer`
-**Classes déclarées au premier niveau** : `PairDialog` (l.73)
-**Fonctions au premier niveau** : `pair_window_size` (l.36), `_beside` (l.62)
+**Dépendances internes observées** : `correspondence_navigation`, `errors`, `exceptions`, `group_labels`, `i18n`, `interpolation`, `line_scope`, `overlay_filters`, `physical_alignment`, `rapid_review`, `reading_stream`, `residual_alignment`, `shortcuts`, `tei_binding`, `textual_progress`, `ui_proposals`, `ui_reading_order`, `ui_widgets`, `viewer`
+**Classes déclarées au premier niveau** : `PairDialog` (l.74)
+**Fonctions au premier niveau** : `pair_window_size` (l.37), `_beside` (l.63)
 
 ## `varians_synchro/ui_proposals.py` (88 lignes)
 **Objet (docstring source)** : Fenêtre où l'on choisit, parmi des propositions calculées, celles à enregistrer ; outils communs aux fenêtres de propositions de la synchronisation (HTR–HTR, progression textuelle, interpolation géométrique, lignes résiduelles). La fenêtre ne fait que montrer et sélectionner : chaque appelant garde ses vérifications, ses confirmations et son enregistrement (``add_buttons``).

@@ -967,4 +967,8 @@ Varians-Synchro takové cesty nikdy nezapisuje: pocházejí z přijatého nebo r
   <string key="legend.counterpart">protějšek</string>
   <string key="legend.absence">absence</string>
   <string key="legend.to_check">ke kontrole (čárkovaná)</string>
+  <string key="alignment.view.focus">Soustředění</string>
+  <string key="alignment.view.focus.tip">Zobrazit jen obrázky přes celou obrazovku (F11). Návrat klávesou Esc nebo F11.</string>
+  <string key="alignment.focus.exit">Ukončit soustředění</string>
+  <string key="alignment.focus.exit.tip">Vrátit se k úplnému oknu (Esc).</string>
 </translations>

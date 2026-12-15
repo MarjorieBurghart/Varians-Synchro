@@ -967,4 +967,8 @@ Varians-Synchro がこのようなパスを書くことはありません。受�
   <string key="legend.counterpart">対応</string>
   <string key="legend.absence">欠落</string>
   <string key="legend.to_check">要確認（点線）</string>
+  <string key="alignment.view.focus">集中モード</string>
+  <string key="alignment.view.focus.tip">画像だけを画面全体に表示します（F11）。Esc または F11 で戻ります。</string>
+  <string key="alignment.focus.exit">集中モードを終了</string>
+  <string key="alignment.focus.exit.tip">通常のウィンドウ表示に戻ります（Esc）。</string>
 </translations>

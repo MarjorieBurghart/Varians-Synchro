@@ -974,4 +974,8 @@ Varians-Synchro n’écrit jamais de tels chemins : ils viennent d’un projet r
   <string key="legend.counterpart">correspondance consultée</string>
   <string key="legend.absence">absence</string>
   <string key="legend.to_check">à vérifier (pointillé)</string>
+  <string key="alignment.view.focus">Concentration</string>
+  <string key="alignment.view.focus.tip">N’afficher que les images, sur tout l’écran (F11). Échap ou F11 pour revenir.</string>
+  <string key="alignment.focus.exit">Quitter la concentration</string>
+  <string key="alignment.focus.exit.tip">Revenir à la fenêtre complète (Échap).</string>
 </translations>

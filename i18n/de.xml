@@ -967,4 +967,8 @@ Varians-Synchro schreibt solche Pfade nie: Sie stammen aus einem erhaltenen oder
   <string key="legend.counterpart">Gegenstück</string>
   <string key="legend.absence">Auslassung</string>
   <string key="legend.to_check">prüfen (gestrichelt)</string>
+  <string key="alignment.view.focus">Fokusmodus</string>
+  <string key="alignment.view.focus.tip">Nur die Bilder anzeigen, auf dem ganzen Bildschirm (F11). Esc oder F11 zum Zurückkehren.</string>
+  <string key="alignment.focus.exit">Fokusmodus beenden</string>
+  <string key="alignment.focus.exit.tip">Zur vollständigen Ansicht zurückkehren (Esc).</string>
 </translations>

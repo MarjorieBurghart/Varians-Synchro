@@ -967,4 +967,8 @@ Varians-Synchro non scrive mai percorsi simili: provengono da un progetto ricevu
   <string key="legend.counterpart">corrispondenza</string>
   <string key="legend.absence">assenza</string>
   <string key="legend.to_check">da verificare (tratteggio)</string>
+  <string key="alignment.view.focus">Concentrazione</string>
+  <string key="alignment.view.focus.tip">Mostra solo le immagini, a tutto schermo (F11). Esc o F11 per tornare.</string>
+  <string key="alignment.focus.exit">Esci dalla concentrazione</string>
+  <string key="alignment.focus.exit.tip">Tornare alla finestra completa (Esc).</string>
 </translations>

@@ -974,4 +974,8 @@ Varians-Synchro never writes such paths: they come from a received or hand-edite
   <string key="legend.counterpart">inspected counterpart</string>
   <string key="legend.absence">confirmed absence</string>
   <string key="legend.to_check">needs review (dashed)</string>
+  <string key="alignment.view.focus">Focus mode</string>
+  <string key="alignment.view.focus.tip">Show only the images, using the whole screen (F11). Press Esc or F11 to return.</string>
+  <string key="alignment.focus.exit">Leave focus mode</string>
+  <string key="alignment.focus.exit.tip">Return to the full window (Esc).</string>
 </translations>

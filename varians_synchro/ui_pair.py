@@ -27,6 +27,7 @@ from .textual_progress import suggest_textual_progress
 from .ui_proposals import ask, line_names, named, ProposalReviewDialog, replaced_machine_groups
 from .ui_reading_order import ReadingOrderDialog
 from .group_labels import compact_line_names
+from .shortcuts import is_mac
 from .viewer import LegendSwatch, line_style
 from .ui_widgets import (_run_modal, system_shortcut, FlowLayout, QComboBox, QDialog, QLabel, QListWidget, QMessageBox,
                          QPushButton, QTabWidget)
@@ -98,6 +99,7 @@ class PairDialog(QDialog):
         self._tei_right = linked_tei_texts(project, target['id'])
         self._tei_search_hits = []
         self._tei_search_index = -1
+        self._focus_state = None          # (geometry, window state) in focus mode
         self.left_lines = physical_lines(base)
         self.right_lines = physical_lines(target)
         main = QVBoxLayout(self)
@@ -109,6 +111,7 @@ class PairDialog(QDialog):
         self._build_visual_tab(main)
         self._build_text_tab()
         self._build_review_list(main)
+        self._build_focus_bar(main)
         self._connect_view_buttons()
         self.tabs.setMinimumHeight(150)
         self.populate()
@@ -236,12 +239,88 @@ class PairDialog(QDialog):
         self.review_button.setChecked(True)
         self.review_button.setToolTip(tr('alignment.view.review.tip'))
         self._toolbar_row.addWidget(self.review_button)
+        self.focus_button = QPushButton(tr('alignment.view.focus'))
+        self.focus_button.setCheckable(True)
+        self.focus_button.setToolTip(tr('alignment.view.focus.tip'))
+        self._toolbar_row.addWidget(self.focus_button)
 
     def _connect_view_buttons(self):
         self.text_view_button.toggled.connect(lambda on: self.tabs.setCurrentIndex(1 if on else 0))
         # A group or a search found in the list brings the images back.
         self.tabs.currentChanged.connect(self._sync_text_view_button)
         self.review_button.toggled.connect(self._review_area.setVisible)
+        self.focus_button.toggled.connect(self.set_focus_mode)
+        self.focus_shortcut = system_shortcut('focus_mode', self, self.toggle_focus_mode)
+
+    def _build_focus_bar(self, main):
+        """La barre étroite du mode concentration, sous la barre du haut
+        (cachée hors de ce mode) : l'essentiel pour associer et vérifier."""
+        self.focus_bar = QWidget()
+        self.focus_bar.setObjectName('alignmentFocusBar')
+        row = FlowLayout(self.focus_bar)
+        for name, key, tip, handler in (
+            ('focus_associate_button', 'alignment.action.link_lines', 'alignment.action.link_lines.tip.extended',
+             lambda: self.attach('correspondence')),
+            ('focus_unlink_button', 'alignment.action.unlink_lines', 'alignment.action.unlink_lines.tip',
+             lambda: self.detach_lines()),
+            ('focus_previous_button', 'review.previous', '', lambda: self.move_review(-1)),
+            ('focus_next_button', 'review.next', '', lambda: self.move_review(1)),
+            ('focus_validate_button', 'review.validate.next', '', lambda: self.validate_and_next()),
+            ('focus_exit_button', 'alignment.focus.exit', 'alignment.focus.exit.tip',
+             lambda: self.focus_button.setChecked(False)),
+        ):
+            button = QPushButton(tr(key))
+            if tip:
+                button.setToolTip(tr(tip))
+            button.clicked.connect(lambda checked=False, run=handler: run())
+            row.addWidget(button)
+            setattr(self, name, button)
+        self.focus_bar.hide()
+        main.insertWidget(1, self.focus_bar)
+
+    def in_focus_mode(self):
+        return self._focus_state is not None
+
+    def toggle_focus_mode(self):
+        self.focus_button.setChecked(not self.focus_button.isChecked())
+
+    def set_focus_mode(self, on):
+        """Mode concentration (V0.8.6.3) : les images seules, sur tout
+        l'écran ; la barre du haut et le panneau de vérification cachés, une
+        barre étroite à leur place. En plein écran, sauf sous macOS, où le
+        plein écran d'une fenêtre modale ouvre un autre bureau : la fenêtre y
+        est agrandie. En sortant, la fenêtre reprend sa taille et le panneau
+        de vérification son état (bouton Vérification)."""
+        if bool(on) == self.in_focus_mode():
+            return
+        if on:
+            self._focus_state = (self.saveGeometry(), self.windowState())
+            self.toolbar.hide()
+            self._review_area.hide()
+            self.focus_bar.show()
+            if is_mac():
+                self.showMaximized()
+            else:
+                self.showFullScreen()
+        else:
+            geometry, state = self._focus_state
+            self._focus_state = None
+            self.focus_bar.hide()
+            self.toolbar.show()
+            self._review_area.setVisible(self.review_button.isChecked())
+            if state & Qt.WindowState.WindowMaximized:
+                self.showMaximized()
+            else:
+                self.showNormal()
+                self.restoreGeometry(geometry)
+
+    def reject(self):
+        """Échap quitte d'abord le mode concentration ; hors de ce mode, il
+        ferme la fenêtre, comme avant."""
+        if self.in_focus_mode():
+            self.focus_button.setChecked(False)
+            return
+        super().reject()
 
     def _sync_text_view_button(self, index):
         self.text_view_button.blockSignals(True)

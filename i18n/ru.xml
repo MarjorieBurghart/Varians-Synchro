@@ -967,4 +967,8 @@ Varians-Synchro никогда не записывает такие пути: о
   <string key="legend.counterpart">соответствие</string>
   <string key="legend.absence">отсутствие</string>
   <string key="legend.to_check">проверить (пунктир)</string>
+  <string key="alignment.view.focus">Фокус</string>
+  <string key="alignment.view.focus.tip">Показать только изображения на весь экран (F11). Esc или F11 — вернуться.</string>
+  <string key="alignment.focus.exit">Выйти из фокуса</string>
+  <string key="alignment.focus.exit.tip">Вернуться к полному окну (Esc).</string>
 </translations>
