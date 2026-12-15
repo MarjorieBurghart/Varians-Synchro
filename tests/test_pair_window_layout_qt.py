@@ -19,6 +19,8 @@ Désormais :
   le texte complet en bulle d'aide."""
 from __future__ import annotations
 
+import sys
+
 import pytest
 pytest.importorskip('PySide6')
 from PySide6.QtCore import QCoreApplication, QPoint, Qt
@@ -209,13 +211,15 @@ def test_the_bar_keeps_two_rows_with_windows_widths(app, setting):
     """CI Windows, étape 2 : le bouton « Bande de lecture » faisait passer
     la barre sur trois rangées, à 1311 pixels de large. Le menu des cadres
     visibles prenait la largeur de son choix le plus long ; il se règle sur
-    quelques caractères. Style « Windows » de Qt et police deux fois plus
-    grande : trois rangées sans la correction, comme sur la CI Windows."""
+    quelques caractères. Sous Linux, style « Windows » de Qt et police deux
+    fois plus grande : trois rangées sans la correction, comme sur la CI
+    Windows. Ailleurs, les vraies largeurs du système (sous Windows, la
+    police doublée faisait quatre rangées), comme test_small_screen_qt."""
     from PySide6.QtGui import QFont
     style, previous = app.style().name(), QFont(app.font())
     app.setStyle('Windows')
     larger = QFont(previous)
-    larger.setPointSizeF(previous.pointSizeF() * 2)
+    larger.setPointSizeF(previous.pointSizeF() * (2 if sys.platform.startswith('linux') else 1))
     app.setFont(larger)
     try:
         pair = _pair(setting, 740, LAPTOP_WIDTH)
