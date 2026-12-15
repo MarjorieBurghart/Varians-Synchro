@@ -203,3 +203,27 @@ def test_the_review_panel_fits_its_share_of_a_laptop_screen(app, setting):
         assert label.minimumSizeHint().width() < label.sizeHint().width()
     finally:
         _dispose(pair)
+
+
+def test_the_bar_keeps_two_rows_with_windows_widths(app, setting):
+    """CI Windows, étape 2 : le bouton « Bande de lecture » faisait passer
+    la barre sur trois rangées, à 1311 pixels de large. Le menu des cadres
+    visibles prenait la largeur de son choix le plus long ; il se règle sur
+    quelques caractères. Style « Windows » de Qt et police deux fois plus
+    grande : trois rangées sans la correction, comme sur la CI Windows."""
+    from PySide6.QtGui import QFont
+    style, previous = app.style().name(), QFont(app.font())
+    app.setStyle('Windows')
+    larger = QFont(previous)
+    larger.setPointSizeF(previous.pointSizeF() * 2)
+    app.setFont(larger)
+    try:
+        pair = _pair(setting, 740, LAPTOP_WIDTH)
+        try:
+            tallest = max(pair._toolbar_row.itemAt(i).sizeHint().height() for i in range(pair._toolbar_row.count()))
+            assert pair.toolbar.height() <= 2 * tallest + 16, (pair.toolbar.height(), tallest)
+        finally:
+            _dispose(pair)
+    finally:
+        app.setFont(previous)
+        app.setStyle(style)

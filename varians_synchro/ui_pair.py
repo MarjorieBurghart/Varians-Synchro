@@ -224,6 +224,10 @@ class PairDialog(QDialog):
         self.overlay_filter.addItem(tr('alignment.filter.unlinked'), FILTER_UNLINKED)
         self.overlay_filter.addItem(tr('alignment.filter.automatic_review'), FILTER_AUTOMATIC_REVIEW)
         self.overlay_filter.setToolTip(tr('alignment.filter.tip'))
+        # Sized on a few characters, not on its longest choice: with the
+        # reading strip button, it put the bar on three rows under Windows.
+        self.overlay_filter.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.overlay_filter.setMinimumContentsLength(16)
         top.addWidget(_beside(QLabel('Cadres visibles :'), self.overlay_filter))
         # The V0.6 residual tool remains in the compatibility menu only;
         # do not confuse users with two competing default algorithms.
