@@ -953,4 +953,6 @@ Varians-Synchro がこのようなパスを書くことはありません。受�
   <string key="error.binding.by_order">順序から提案された対応。画像で確認してください</string>
   <string key="error.binding.no_unique_match">一意な対応がありません。手動で選んでください</string>
   <string key="resources.witness.pivot_kept.tip">この伝本はプロジェクトのピボット伝本です。ピボットを変えるには、別の伝本のカードを開いてこのチェックボックスをオンにしてください。</string>
+  <string key="viewer.display_menu">表示</string>
+  <string key="viewer.display_menu.tip">この伝本の表示オプション：HTR テキスト、行の輪郭、簡略マーカー。</string>
 </translations>

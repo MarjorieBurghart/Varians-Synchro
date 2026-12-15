@@ -17,14 +17,14 @@ from .overlay_selection import choose_line_geometry
 from .alto_geometry import page_line_polygons
 from .reading_stream import reading_stream
 from .selection_policy import update_line_selection
-from .ui_widgets import call_soon, decode_page_image
+from .ui_widgets import FlowLayout, call_soon, decode_page_image
 from PySide6.QtCore import Qt, QRectF, QPointF, QThread, Signal, QItemSelectionModel
 from PySide6.QtGui import QPixmap, QPen, QColor, QBrush, QPainter, QPolygonF, QPainterPath
 from shiboken6 import isValid
 from PySide6.QtWidgets import (
     QWidget, QDialog, QVBoxLayout, QLabel, QGraphicsView, QGraphicsScene,
-    QGraphicsRectItem, QListWidget, QHBoxLayout, QComboBox, QPushButton,
-    QAbstractItemView, QCheckBox, QSplitter, QSizePolicy, QToolButton)
+    QGraphicsRectItem, QListWidget, QComboBox,
+    QAbstractItemView, QMenu, QSplitter, QSizePolicy, QToolButton)
 
 _ACTIVE_FETCH_THREADS = set()
 
@@ -240,63 +240,59 @@ class LineImagePanel(QWidget):
         root = QVBoxLayout(self)
         root.setContentsMargins(3, 3, 3, 3)
         root.setSpacing(5)
-        header = QHBoxLayout(); root.addLayout(header)
+        # One row of commands above the image (V0.8.6.3) : page, zoom and the
+        # « Affichage » menu. It wraps to a second row only when the panel is
+        # too narrow (FlowLayout), never hiding a command. Until V0.8.6.2 the
+        # commands took four rows, then three, and left little to the image.
+        header = FlowLayout(); root.addLayout(header)
+        self._command_row = header
         header.addWidget(QLabel(f'<b>{html.escape(witness["id"])}</b>'))      # the siglum is data
         self.page_combo = QComboBox(); self.page_combo.setMinimumWidth(110)
         for page in self.pages:
             available = '●' if mapped_alto_page(witness, page) else '○'
             self.page_combo.addItem(f'{available} {page.get("label") or page["id"]}', page['id'])
-        header.addWidget(self.page_combo, 1)
-        self.prev = QPushButton('◀'); self.prev.setToolTip(tr('viewer.previous_page'))
-        self.next = QPushButton('▶'); self.next.setToolTip(tr('viewer.next_page'))
+        header.addWidget(self.page_combo)
+        # Tool buttons, as wide as their text: a push button is 80 px wide
+        # at least, which made the row too wide for a laptop.
+        self.prev = QToolButton(); self.prev.setText('◀'); self.prev.setToolTip(tr('viewer.previous_page'))
+        self.next = QToolButton(); self.next.setText('▶'); self.next.setToolTip(tr('viewer.next_page'))
         for b in (self.prev, self.next): header.addWidget(b)
         self.prev.clicked.connect(lambda: self.switch_offset(-1))
         self.next.clicked.connect(lambda: self.switch_offset(1))
         self.page_combo.currentIndexChanged.connect(self._on_page_changed)
-
-        # Two short rows below the page row, which also takes « clear
-        # selection »: zoom and HTR text; the two outline options. On one row
-        # a panel needed 775 px and the synchronisation window (two panels
-        # side by side) did not fit a laptop screen; on three rows (until
-        # V0.8.6.2) they took the height of the images under macOS, whose
-        # controls are taller. Each row stays under 620 px with Windows fonts.
-        controls = QHBoxLayout(); root.addLayout(controls)
-        options = QHBoxLayout(); root.addLayout(options)
-        selection_row = header
+        buttons = []
         for label, tip, handler in (
             ('−', 'Dézoomer', lambda: self.view.scale(0.8, 0.8)),
             ('+', 'Agrandir', lambda: self.view.scale(1.25, 1.25)),
             ('Adapter', 'Afficher la page entière', self.fit_page),
             ('Ligne', 'Agrandir la ligne sélectionnée', self.focus_selected),
         ):
-            # − and + as tool buttons, as wide as their sign: a push button is
-            # 80 px wide at least, which widened the row too much.
-            button = QToolButton() if label in ('−', '+') else QPushButton()
+            button = QToolButton()
             button.setText(tr(label)); button.setToolTip(tr(tip))
-            button.clicked.connect(handler); controls.addWidget(button)
-        self.overlay_toggle = QCheckBox(tr('viewer.alto.toggle')); self.overlay_toggle.setChecked(True)
-        self.overlay_toggle.toggled.connect(self.refresh_overlay)
-        options.addWidget(self.overlay_toggle)
-        self.compact_overlay = QCheckBox(tr('viewer.compact_overlay'))
-        self.compact_overlay.setChecked(False)
-        self.compact_overlay.setToolTip(tr('viewer.compact_overlay.tip'))
-        self.compact_overlay.toggled.connect(self._compact_toggled)
-        options.addWidget(self.compact_overlay)
-        self.show_htr = QCheckBox(tr('viewer.htr.toggle')); self.show_htr.setChecked(False)
+            button.clicked.connect(handler); header.addWidget(button)
+            buttons.append(button)
+        self.zoom_out_button, self.zoom_in_button, self.fit_button, self.line_button = buttons
+        # The display options in a menu: they are set once, not at each line.
+        self.display_button = QToolButton()
+        self.display_button.setText(tr('viewer.display_menu'))
+        self.display_button.setToolTip(tr('viewer.display_menu.tip'))
+        self.display_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        display_menu = QMenu(self.display_button)
+        display_menu.setToolTipsVisible(True)
+        self.show_htr = display_menu.addAction(tr('viewer.htr.toggle'))
+        self.show_htr.setCheckable(True); self.show_htr.setChecked(False)
         # Do not merely remove HTR words from the list: the complete HTR pane
         # must disappear so the manuscript can use the reclaimed height.
         self.show_htr.toggled.connect(self._toggle_htr_panel)
-        controls.addWidget(self.show_htr)
-        options.addStretch(1)
-        controls.addStretch(1)
-
-        # The line list is still the internal selection model when hidden:
-        # overlay clicks update it programmatically, preserving Ctrl/Shift,
-        # selected IDs across folios and the manually validated links.
-        clear = QPushButton(tr('viewer.clear_selection'))
-        clear.setToolTip(tr('viewer.clear_selection.tip'))
-        clear.clicked.connect(self.clear_selection)
-        selection_row.addWidget(clear)
+        self.overlay_toggle = display_menu.addAction(tr('viewer.alto.toggle'))
+        self.overlay_toggle.setCheckable(True); self.overlay_toggle.setChecked(True)
+        self.overlay_toggle.toggled.connect(self.refresh_overlay)
+        self.compact_overlay = display_menu.addAction(tr('viewer.compact_overlay'))
+        self.compact_overlay.setCheckable(True); self.compact_overlay.setChecked(False)
+        self.compact_overlay.setToolTip(tr('viewer.compact_overlay.tip'))
+        self.compact_overlay.toggled.connect(self._compact_toggled)
+        self.display_button.setMenu(display_menu)
+        header.addWidget(self.display_button)
 
         self.scene = QGraphicsScene(self)
         self.view = ZoomableGraphicsView(self.scene)
@@ -326,13 +322,24 @@ class LineImagePanel(QWidget):
         self._htr_height = 105  # restored on first activation, adjustable later
         self.htr_panel.hide()   # HTR is optional and OFF by default
         root.addWidget(self.content_splitter, 1)
-        # Page status and number of selected lines share one row.
-        status_row = QHBoxLayout(); root.addLayout(status_row)
+        # Under the image, on one row when there is room (FlowLayout): the
+        # image state, the number of selected lines and « Effacer sélection ».
+        status_row = FlowLayout(); root.addLayout(status_row)
         self.status = QLabel(tr('viewer.select_page')); self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)   # shows a server's answer
-        status_row.addWidget(self.status, 1)
+        status_row.addWidget(self.status)
         self.selection_status = QLabel(tr('ui.0.ligne.selectionnee'))
-        status_row.addWidget(self.selection_status, 0, Qt.AlignmentFlag.AlignTop)
+        status_row.addWidget(self.selection_status)
+        # The line list is still the internal selection model when hidden:
+        # overlay clicks update it programmatically, preserving Ctrl/Shift,
+        # selected IDs across folios and the manually validated links.
+        # « Effacer sélection » beside the number of selected lines, which
+        # it resets (V0.8.6.3 ; until then in the page row).
+        self.clear_button = QToolButton()
+        self.clear_button.setText(tr('viewer.clear_selection'))
+        self.clear_button.setToolTip(tr('viewer.clear_selection.tip'))
+        self.clear_button.clicked.connect(self.clear_selection)
+        status_row.addWidget(self.clear_button)
         if self.pages:
             if initial_page_id:
                 ix = next((i for i, p in enumerate(self.pages) if p['id'] == initial_page_id), 0)

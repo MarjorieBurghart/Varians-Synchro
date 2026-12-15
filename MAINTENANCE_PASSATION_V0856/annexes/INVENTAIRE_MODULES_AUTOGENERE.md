@@ -261,11 +261,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `errors`, `i18n`, `tei_binding`, `tei_visual`, `ui_widgets`, `viewer`
 **Classes déclarées au premier niveau** : `TEILineFetchThread` (l.23), `TEIReviewCard` (l.39), `TEIPhysicalBindingDialog` (l.164)
 
-## `varians_synchro/ui_widgets.py` (417 lignes)
+## `varians_synchro/ui_widgets.py` (526 lignes)
 **Objet (docstring source)** : Widgets Qt qui traduisent leurs textes, ouverture modale d'une fenêtre et appels différés liés à une fenêtre. Les fenêtres de l'interface utilisent ces classes à la place de celles de PySide6 : un texte passé à ``QLabel``, ``setWindowTitle`` ou ``QMessageBox.warning`` est une clé de traduction (ou un texte français connu des catalogues) et s'affiche dans la langue choisie. Sous macOS, deux comportements de Qt sont compensés ici : le titre d'une boîte de message, que Qt n'y affiche pas, en devient le message principal (``set_alert_texts``) ; Entrée ouvre l'élément choisi d'une liste, ce que Qt n'y fait pas (``_ReturnOpens``).
 **Dépendances internes observées** : `i18n`, `shortcuts`
-**Classes déclarées au premier niveau** : `QLabel` (l.193), `QPushButton` (l.209), `_ReturnOpens` (l.223), `QListWidget` (l.240), `QComboBox` (l.248), `QTabWidget` (l.255), `QTreeWidget` (l.260), `QDialog` (l.268), `QMainWindow` (l.326), `QMessageBox` (l.378), `QInputDialog` (l.399), `QFileDialog` (l.408)
-**Fonctions au premier niveau** : `_run_modal` (l.30), `call_soon` (l.42), `start_detached` (l.61), `install_qt_translation` (l.102), `fit_to_screen` (l.124), `_stop_detached_threads` (l.137), `_text_format` (l.143), `plain_tip` (l.154), `page_image_reader_ok` (l.166), `decode_page_image` (l.171), `system_shortcut` (l.183), `on_macos` (l.218), `title_of` (l.334), `set_alert_texts` (l.340), `message_box` (l.356), `_answer` (l.369)
+**Classes déclarées au premier niveau** : `FlowLayout` (l.194), `QLabel` (l.302), `QPushButton` (l.318), `_ReturnOpens` (l.332), `QListWidget` (l.349), `QComboBox` (l.357), `QTabWidget` (l.364), `QTreeWidget` (l.369), `QDialog` (l.377), `QMainWindow` (l.435), `QMessageBox` (l.487), `QInputDialog` (l.508), `QFileDialog` (l.517)
+**Fonctions au premier niveau** : `_run_modal` (l.31), `call_soon` (l.43), `start_detached` (l.62), `install_qt_translation` (l.103), `fit_to_screen` (l.125), `_stop_detached_threads` (l.138), `_text_format` (l.144), `plain_tip` (l.155), `page_image_reader_ok` (l.167), `decode_page_image` (l.172), `system_shortcut` (l.184), `on_macos` (l.327), `title_of` (l.443), `set_alert_texts` (l.449), `message_box` (l.465), `_answer` (l.478)
 
 ## `varians_synchro/validation.py` (193 lignes)
 **Objet (docstring source)** : Read-only V0.7.4 preflight for documentary streams and physical pairs. The audit NEVER repairs historical links, guesses an omission, or modifies data. Warnings may reflect unavailable external resources on a different workstation. Hard errors mark contradictions that must not be silently treated as reliable.
@@ -282,10 +282,10 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `core`, `errors`, `hd_registry`, `tei_binding`, `varians_export`, `witness_ids`
 **Fonctions au premier niveau** : `_varians_safe_id` (l.34), `_source_path` (l.39), `_relative_or_absolute` (l.46), `_cache_varians_manifest` (l.52), `blank_tei_edition` (l.101), `export_varians_project` (l.146)
 
-## `varians_synchro/viewer.py` (800 lignes)
+## `varians_synchro/viewer.py` (807 lignes)
 **Objet (docstring source)** : Reusable manuscript page viewer with clickable ALTO overlay. Images can be IIIF or local. Full physical lines are the interaction unit; HTR is supplementary and never needed for visual selection. A 4200px-wide IIIF request provides useful magnification without downloading all canvases.
 **Dépendances internes observées** : `alto_geometry`, `errors`, `i18n`, `imaging`, `overlay_filters`, `overlay_selection`, `page_order`, `physical_alignment`, `reading_stream`, `selection_policy`, `ui_widgets`
-**Classes déclarées au premier niveau** : `FetchThread` (l.32), `ZoomableGraphicsView` (l.59), `ClickableLine` (l.105), `WitnessLineList` (l.174), `LineImagePanel` (l.196), `PageViewer` (l.783)
+**Classes déclarées au premier niveau** : `FetchThread` (l.32), `ZoomableGraphicsView` (l.59), `ClickableLine` (l.105), `WitnessLineList` (l.174), `LineImagePanel` (l.196), `PageViewer` (l.790)
 
 ## `varians_synchro/witness_ids.py` (69 lignes)
 **Objet (docstring source)** : Sigle d'un témoin et identifiant XML que Varians en tire. Varians-Synchro garde le sigle saisi comme identifiant du témoin (il entre dans l'identifiant de chaque ligne et ne change donc jamais). Varians, lui, a besoin d'un ``xml:id`` (NCName) : quand le sigle n'en est pas un, il en tire un par :func:`witness_id_for_siglum` et garde le sigle pour l'affichage (``siglum`` dans project.xml, ``<idno type="siglum">`` dans la TEI). Cette règle est celle de Varians (module ``witness_ids``, V0.9.2.8.2), reprise à l'identique : les exports nomment les témoins et leurs fichiers comme Varians les nommerait (« BnF lat. 123 » → « BnF_lat._123 »). Module sa
