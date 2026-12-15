@@ -955,4 +955,16 @@ Varians-Synchro никогда не записывает такие пути: о
   <string key="resources.witness.pivot_kept.tip">Этот свидетель — опорный в проекте. Чтобы сменить опорного свидетеля, откройте карточку другого свидетеля и отметьте этот флажок.</string>
   <string key="viewer.display_menu">Вид</string>
   <string key="viewer.display_menu.tip">Параметры отображения этого свидетеля: текст HTR, контуры строк, компактные отметки.</string>
+  <string key="alignment.view.text">Текстовый вид</string>
+  <string key="alignment.view.text.tip">Показать строки обоих свидетелей в виде текста (необязательно). Нажмите ещё раз, чтобы вернуться к изображениям.</string>
+  <string key="alignment.view.review">Проверка</string>
+  <string key="alignment.view.review.tip">Показать или скрыть панель проверки: список групп, легенда цветов и состояние выравнивания. Чтобы расширить панель, потяните её левый край.</string>
+  <string key="legend.unsynchronised">без связи</string>
+  <string key="legend.manual">вручную</string>
+  <string key="legend.automatic">автоматически</string>
+  <string key="legend.ignored">исключено</string>
+  <string key="legend.selected">выбор</string>
+  <string key="legend.counterpart">соответствие</string>
+  <string key="legend.absence">отсутствие</string>
+  <string key="legend.to_check">проверить (пунктир)</string>
 </translations>

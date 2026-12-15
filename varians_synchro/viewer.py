@@ -18,7 +18,7 @@ from .alto_geometry import page_line_polygons
 from .reading_stream import reading_stream
 from .selection_policy import update_line_selection
 from .ui_widgets import FlowLayout, call_soon, decode_page_image
-from PySide6.QtCore import Qt, QRectF, QPointF, QThread, Signal, QItemSelectionModel
+from PySide6.QtCore import Qt, QRectF, QPointF, QSize, QThread, Signal, QItemSelectionModel
 from PySide6.QtGui import QPixmap, QPen, QColor, QBrush, QPainter, QPolygonF, QPainterPath
 from shiboken6 import isValid
 from PySide6.QtWidgets import (
@@ -27,6 +27,64 @@ from PySide6.QtWidgets import (
     QAbstractItemView, QMenu, QSplitter, QSizePolicy, QToolButton)
 
 _ACTIVE_FETCH_THREADS = set()
+
+
+# Line outlines on the images: (pen colour, fill, pen width, pen style). The
+# legend of the synchronisation window draws its samples from the same table.
+_SELECTED_STYLE = (QColor(255, 160, 30), QColor(255, 155, 25, 78), 3.0, Qt.PenStyle.SolidLine)
+# Magenta: a linked line displayed for inspection, not selected.
+_COUNTERPART_STYLE = (QColor(245, 70, 216), QColor(245, 70, 216, 85), 3.4, Qt.PenStyle.SolidLine)
+_LINE_STYLES = {
+    'default': (QColor(116, 42, 201), QColor(116, 42, 201, 38), 2.15, Qt.PenStyle.SolidLine),
+    'ignored': (QColor(119, 119, 119), QColor(119, 119, 119, 19), 1.45, Qt.PenStyle.DashLine),
+    'manual_validated': (QColor(24, 143, 74), QColor(24, 143, 74, 58), 2.3, Qt.PenStyle.SolidLine),
+    'manual_uncertain': (QColor(24, 143, 74), QColor(24, 143, 74, 30), 2.2, Qt.PenStyle.DashLine),
+    'automatic_validated': (QColor(24, 97, 209), QColor(24, 97, 209, 55), 2.3, Qt.PenStyle.SolidLine),
+    'automatic_uncertain': (QColor(24, 97, 209), QColor(24, 97, 209, 28), 2.2, Qt.PenStyle.DashLine),
+    'absence': (QColor(214, 70, 70), QColor(214, 70, 70, 35), 2.0, Qt.PenStyle.DotLine),
+}
+
+
+def line_style(key, *, active=False, counterpart=False):
+    """The outline of a line: selected, inspected counterpart, or by its
+    synchronisation state (``overlay_filters.style_for_link``)."""
+    if active:
+        return _SELECTED_STYLE
+    if counterpart:
+        return _COUNTERPART_STYLE
+    return _LINE_STYLES.get(key, _LINE_STYLES['default'])
+
+
+class OneLineFirstLabel(QLabel):
+    """A wrapping label that asks for the width of its text on one line. In
+    a FlowLayout it stays on one line when there is room, and wraps only in a
+    narrow panel (a QLabel that wraps asks for a much narrower width)."""
+    def sizeHint(self):
+        hint = super().sizeHint()
+        margins = self.contentsMargins()
+        one_line = (max((self.fontMetrics().horizontalAdvance(line) for line in self.text().splitlines()),
+                        default=0)
+                    + margins.left() + margins.right() + 2 * self.margin() + 4)
+        return QSize(max(hint.width(), one_line), hint.height())
+
+
+class LegendSwatch(QWidget):
+    """A small sample of a line outline, for the colour legend (V0.8.6.3)."""
+    def __init__(self, style, parent=None):
+        super().__init__(parent)
+        self._style = style
+        self.setFixedSize(26, 14)
+
+    def paintEvent(self, event):
+        pen_colour, fill, width, pen_style = self._style
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        pen = QPen(pen_colour, min(width, 2.4))
+        pen.setStyle(pen_style)
+        painter.setPen(pen)
+        painter.setBrush(QBrush(fill))
+        painter.drawRect(self.rect().adjusted(2, 2, -2, -2))
+        painter.end()
 
 
 class FetchThread(QThread):
@@ -325,7 +383,7 @@ class LineImagePanel(QWidget):
         # Under the image, on one row when there is room (FlowLayout): the
         # image state, the number of selected lines and « Effacer sélection ».
         status_row = FlowLayout(); root.addLayout(status_row)
-        self.status = QLabel(tr('viewer.select_page')); self.status.setWordWrap(True)
+        self.status = OneLineFirstLabel(tr('viewer.select_page')); self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)   # shows a server's answer
         status_row.addWidget(self.status)
         self.selection_status = QLabel(tr('ui.0.ligne.selectionnee'))
@@ -473,21 +531,7 @@ class LineImagePanel(QWidget):
         self._preview_switched_page = False
 
     def _style_parameters(self, key, active=False, counterpart=False):
-        if active:
-            return QColor(255, 160, 30), QColor(255, 155, 25, 78), 3.0, Qt.PenStyle.SolidLine
-        if counterpart:
-            # Magenta: a linked line displayed for inspection, not selected.
-            return QColor(245, 70, 216), QColor(245, 70, 216, 85), 3.4, Qt.PenStyle.SolidLine
-        styles = {
-            'default': (QColor(116, 42, 201), QColor(116, 42, 201, 38), 2.15, Qt.PenStyle.SolidLine),
-            'ignored': (QColor(119, 119, 119), QColor(119, 119, 119, 19), 1.45, Qt.PenStyle.DashLine),
-            'manual_validated': (QColor(24, 143, 74), QColor(24, 143, 74, 58), 2.3, Qt.PenStyle.SolidLine),
-            'manual_uncertain': (QColor(24, 143, 74), QColor(24, 143, 74, 30), 2.2, Qt.PenStyle.DashLine),
-            'automatic_validated': (QColor(24, 97, 209), QColor(24, 97, 209, 55), 2.3, Qt.PenStyle.SolidLine),
-            'automatic_uncertain': (QColor(24, 97, 209), QColor(24, 97, 209, 28), 2.2, Qt.PenStyle.DashLine),
-            'absence': (QColor(214, 70, 70), QColor(214, 70, 70, 35), 2.0, Qt.PenStyle.DotLine),
-        }
-        return styles.get(key, styles['default'])
+        return line_style(key, active=active, counterpart=counterpart)
 
     def closeEvent(self, event):
         self._closed = True

@@ -14,7 +14,7 @@ espacements du Mac, police de 13 points) et vérifient :
 - la hauteur de la fenêtre à l'ouverture, prise sur l'écran ;
 - la place des images à 700 et 740 pixels de haut (``_floor``) ;
 - que la fenêtre tient encore sur un petit écran, dans les sept langues ;
-- que la liste du bas peut céder sa place aux images (séparateur) ;
+- que la liste des groupes est à côté des images (test_pair_window_layout_qt) ;
 - que l'image entière suit la taille de la vue tant qu'on n'a pas zoomé,
   et garde le zoom choisi ensuite."""
 from __future__ import annotations
@@ -26,7 +26,7 @@ pytest.importorskip('PySide6')
 from PySide6.QtCore import QCoreApplication, QEvent, QRectF
 from PySide6.QtGui import QFont, QImage, QPixmap
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QGraphicsScene, QProxyStyle, QSplitter, QStyle
+from PySide6.QtWidgets import QApplication, QGraphicsScene, QProxyStyle, QStyle
 
 from varians_synchro.i18n import set_language
 from test_stale_links import setting  # noqa: F401  (fixture)
@@ -102,20 +102,21 @@ def test_the_window_opens_with_most_of_the_screen_height():
         assert height >= int(screen_height * .9), (screen_width, screen_height)
         assert width <= screen_width and height <= screen_height
     assert pair_window_size(1366, 728)[1] <= 728                  # petit écran
-    assert pair_window_size(1920, 1040)[0] == 1170                # largeur d'avant
 
 
 def _floor(metrics, height):
     """Hauteur d'image attendue, en pixels, pour une fenêtre de *height*.
 
     Les polices diffèrent d'un système à l'autre : les seuils sont des parts
-    de la fenêtre, pas des mesures d'une machine. Mesures imitant macOS :
-    jamais sous le minimum de l'image (150 pixels ; jusqu'en V0.8.6.2, 7 et
-    13 pour 700 et 740 pixels de haut). Mesures du système : 35 % de la
-    fenêtre au moins (jusqu'en V0.8.6.2, 15 et 20 %). Relevés sur la CI pour
-    740 pixels : 181 (imitation, Linux), 151 (imitation, Windows) ; 338
-    (Linux), 293 (Windows), plus de 320 (vrai style de macOS)."""
-    return 150 if metrics == 'mac' else int(.35 * height)
+    de la fenêtre, pas des mesures d'une machine. Jusqu'en V0.8.6.2 : 1 à 2 %
+    avec les mesures du Mac, 15 à 20 % avec celles du système. Après la
+    première passe de V0.8.6.3 (rangées regroupées) : 150 pixels au moins et
+    35 %. Depuis l'étape 1 (barre unique, une rangée par témoin, révision sur
+    le côté) : 55 % avec les mesures du Mac, 65 % avec celles du système.
+    Relevés sans écran sous Linux, fenêtre de 1170 × 740 : 68 % (imitation
+    du Mac), 79 % (système) ; les polices de Windows, plus larges, peuvent
+    faire passer la barre du haut sur une rangée de plus."""
+    return int((.55 if metrics == 'mac' else .65) * height)
 
 
 @pytest.mark.parametrize('height', [700, 740])
@@ -153,24 +154,6 @@ def test_the_window_still_fits_a_small_screen(app, setting, language):
         app.setStyle(style)
         app.setFont(font)
         set_language('fr')
-
-
-def test_the_review_list_starts_small_and_can_be_enlarged(app, setting):
-    """La liste des groupes, sous un séparateur, ne prend d'abord que sa
-    hauteur minimale (les images ont le reste) ; on l'agrandit en tirant le
-    séparateur vers le haut."""
-    pair = _pair(setting, 740)
-    try:
-        splitter = pair.review_splitter
-        assert isinstance(splitter, QSplitter) and splitter.widget(0) is pair.tabs
-        assert splitter.isAncestorOf(pair.links)
-        assert pair.links.height() == pair.links.minimumHeight() >= 50
-        image, review = splitter.sizes()
-        splitter.setSizes([image - 150, review + 150])     # tirer le séparateur vers le haut
-        QCoreApplication.processEvents()
-        assert pair.links.height() >= pair.links.minimumHeight() + 140
-    finally:
-        _dispose(pair)
 
 
 def test_the_whole_page_follows_the_view_until_the_user_zooms(app):
@@ -227,14 +210,15 @@ def test_the_mouse_hints_are_on_the_image_not_in_the_status(app, setting):
     """La ligne d'état sous l'image ne dit plus que la taille de l'image (et
     les contours) : « molette : zoom ; glisser : déplacer » la faisait passer
     sur deux lignes ; ce rappel est dans la bulle d'aide de l'image, avec le
-    double-clic."""
+    double-clic (et, depuis l'étape 1, la consigne qui était au-dessus des
+    images : test_pair_window_layout_qt)."""
     from varians_synchro.i18n import tr
     status = tr('viewer.status', width=4000, height=6000)
     assert status == '4000 × 6000 pixels'
     pair = _pair(setting, 740)
     try:
         tip = pair.left_panel.view.toolTip()
-        assert tip == tr('viewer.view.tip') and 'molette' in tip.lower() and 'double-clic' in tip
+        assert tip.startswith(tr('viewer.view.tip')) and 'molette' in tip.lower() and 'double-clic' in tip
     finally:
         _dispose(pair)
 

@@ -955,4 +955,16 @@ Varians-Synchro takové cesty nikdy nezapisuje: pocházejí z přijatého nebo r
   <string key="resources.witness.pivot_kept.tip">Tento svědek je pivotem projektu. Chcete-li pivot změnit, otevřete kartu jiného svědka a zaškrtněte toto políčko.</string>
   <string key="viewer.display_menu">Zobrazení</string>
   <string key="viewer.display_menu.tip">Možnosti zobrazení tohoto svědka: text HTR, obrysy řádků, nenápadné značky.</string>
+  <string key="alignment.view.text">Textové zobrazení</string>
+  <string key="alignment.view.text.tip">Zobrazit řádky obou svědků jako text (nepovinné). Dalším kliknutím se vrátíte k obrázkům.</string>
+  <string key="alignment.view.review">Kontrola</string>
+  <string key="alignment.view.review.tip">Zobrazit nebo skrýt panel kontroly: seznam skupin, legenda barev a stav zarovnání. Tažením levého okraje jej rozšíříte.</string>
+  <string key="legend.unsynchronised">bez vazby</string>
+  <string key="legend.manual">ruční</string>
+  <string key="legend.automatic">automatická</string>
+  <string key="legend.ignored">ignorováno</string>
+  <string key="legend.selected">výběr</string>
+  <string key="legend.counterpart">protějšek</string>
+  <string key="legend.absence">absence</string>
+  <string key="legend.to_check">ke kontrole (čárkovaná)</string>
 </translations>

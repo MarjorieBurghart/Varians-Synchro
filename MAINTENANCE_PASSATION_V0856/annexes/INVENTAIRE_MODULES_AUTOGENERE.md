@@ -4,7 +4,7 @@ Génération reproductible : `python tools/generate_module_inventory.py` depuis 
 Inspection statique AST : **aucun module applicatif n’est importé ni exécuté**.
 Les numéros de ligne sont ceux de **cette livraison uniquement**.
 
-**58 fichiers Python** dans `varians_synchro/` (dont `__init__.py`).
+**59 fichiers Python** dans `varians_synchro/` (dont `__init__.py`).
 
 ## `varians_synchro/__init__.py` (3 lignes)
 **Dépendances internes observées** : `core`
@@ -67,6 +67,10 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Objet (docstring source)** : V0.7.3: safe, explicit, pair-local confirmed textual absences. No inference of omission from geometry or HTR. A selected passage in ONE witness is asserted to lack a counterpart in the other witness of this pair. Existing *uncertain automatic* groups can be partially peeled away; manual or validated groups are never silently rewritten. Preview and commit are separate, checked, all-or-nothing operations.
 **Dépendances internes observées** : `physical_alignment`, `reading_stream`
 **Fonctions au premier niveau** : `_digest` (l.20), `_selection` (l.25), `_runs` (l.47), `preview_confirmed_absence` (l.58), `confirm_absence` (l.94), `pair_exception_summary` (l.151)
+
+## `varians_synchro/group_labels.py` (38 lignes)
+**Objet (docstring source)** : Noms courts des lignes d'un groupe, pour la liste des groupes (V0.8.6.3). La liste des groupes est dans un panneau étroit, à droite des images. Une entrée y nommait chaque ligne (« BSB Clm 14713 2v:45, BSB Clm 14713 2v:46 ↔ … ») et tenait rarement sur une ligne. Les lignes consécutives d'une même page y sont désormais regroupées (« BSB Clm 14713 2v:45–46 ») ; l'entrée garde le texte complet dans sa bulle d'aide. Sans Qt.
+**Fonctions au premier niveau** : `compact_line_names` (l.11)
 
 ## `varians_synchro/gui.py` (44 lignes)
 **Objet (docstring source)** : Minimal PySide6 application shell for witness-centered Varians-Synchro. The historical V0.5 editor and its TXT interface were retired in V0.8.0. The legacy project *data* are still readable: no project migration discards older text resources or alignment sessions. The historical algorithm modules remain in the package for backwards-compatible project introspection.
@@ -229,11 +233,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `errors`, `hd_registry`, `i18n`, `imaging`, `page_management`, `page_order`, `physical_alignment`, `reading_stream`, `ui_batch_binding`, `ui_widgets`, `viewer`
 **Classes déclarées au premier niveau** : `DraggablePagesList` (l.27), `HDDownloadThread` (l.40), `HTRExportThread` (l.77), `PagesDialog` (l.102)
 
-## `varians_synchro/ui_pair.py` (1009 lignes)
+## `varians_synchro/ui_pair.py` (1086 lignes)
 **Objet (docstring source)** : Fenêtre « Synchronisation visuelle entre témoins » : groupes de lignes de deux témoins, propositions, révision rapide et revalidation.
-**Dépendances internes observées** : `correspondence_navigation`, `errors`, `exceptions`, `i18n`, `interpolation`, `line_scope`, `overlay_filters`, `physical_alignment`, `rapid_review`, `reading_stream`, `residual_alignment`, `tei_binding`, `textual_progress`, `ui_proposals`, `ui_reading_order`, `ui_widgets`, `viewer`
-**Classes déclarées au premier niveau** : `PairDialog` (l.43)
-**Fonctions au premier niveau** : `pair_window_size` (l.34)
+**Dépendances internes observées** : `correspondence_navigation`, `errors`, `exceptions`, `group_labels`, `i18n`, `interpolation`, `line_scope`, `overlay_filters`, `physical_alignment`, `rapid_review`, `reading_stream`, `residual_alignment`, `tei_binding`, `textual_progress`, `ui_proposals`, `ui_reading_order`, `ui_widgets`, `viewer`
+**Classes déclarées au premier niveau** : `PairDialog` (l.73)
+**Fonctions au premier niveau** : `pair_window_size` (l.36), `_beside` (l.62)
 
 ## `varians_synchro/ui_proposals.py` (88 lignes)
 **Objet (docstring source)** : Fenêtre où l'on choisit, parmi des propositions calculées, celles à enregistrer ; outils communs aux fenêtres de propositions de la synchronisation (HTR–HTR, progression textuelle, interpolation géométrique, lignes résiduelles). La fenêtre ne fait que montrer et sélectionner : chaque appelant garde ses vérifications, ses confirmations et son enregistrement (``add_buttons``).
@@ -282,10 +286,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `core`, `errors`, `hd_registry`, `tei_binding`, `varians_export`, `witness_ids`
 **Fonctions au premier niveau** : `_varians_safe_id` (l.34), `_source_path` (l.39), `_relative_or_absolute` (l.46), `_cache_varians_manifest` (l.52), `blank_tei_edition` (l.101), `export_varians_project` (l.146)
 
-## `varians_synchro/viewer.py` (807 lignes)
+## `varians_synchro/viewer.py` (851 lignes)
 **Objet (docstring source)** : Reusable manuscript page viewer with clickable ALTO overlay. Images can be IIIF or local. Full physical lines are the interaction unit; HTR is supplementary and never needed for visual selection. A 4200px-wide IIIF request provides useful magnification without downloading all canvases.
 **Dépendances internes observées** : `alto_geometry`, `errors`, `i18n`, `imaging`, `overlay_filters`, `overlay_selection`, `page_order`, `physical_alignment`, `reading_stream`, `selection_policy`, `ui_widgets`
-**Classes déclarées au premier niveau** : `FetchThread` (l.32), `ZoomableGraphicsView` (l.59), `ClickableLine` (l.105), `WitnessLineList` (l.174), `LineImagePanel` (l.196), `PageViewer` (l.790)
+**Classes déclarées au premier niveau** : `OneLineFirstLabel` (l.58), `LegendSwatch` (l.71), `FetchThread` (l.90), `ZoomableGraphicsView` (l.117), `ClickableLine` (l.163), `WitnessLineList` (l.232), `LineImagePanel` (l.254), `PageViewer` (l.834)
+**Fonctions au premier niveau** : `line_style` (l.48)
 
 ## `varians_synchro/witness_ids.py` (69 lignes)
 **Objet (docstring source)** : Sigle d'un témoin et identifiant XML que Varians en tire. Varians-Synchro garde le sigle saisi comme identifiant du témoin (il entre dans l'identifiant de chaque ligne et ne change donc jamais). Varians, lui, a besoin d'un ``xml:id`` (NCName) : quand le sigle n'en est pas un, il en tire un par :func:`witness_id_for_siglum` et garde le sigle pour l'affichage (``siglum`` dans project.xml, ``<idno type="siglum">`` dans la TEI). Cette règle est celle de Varians (module ``witness_ids``, V0.9.2.8.2), reprise à l'identique : les exports nomment les témoins et leurs fichiers comme Varians les nommerait (« BnF lat. 123 » → « BnF_lat._123 »). Module sa

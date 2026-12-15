@@ -955,4 +955,16 @@ Varians-Synchro non scrive mai percorsi simili: provengono da un progetto ricevu
   <string key="resources.witness.pivot_kept.tip">Questo testimone è il pivot del progetto. Per cambiare pivot, aprite la scheda di un altro testimone e spuntate questa casella.</string>
   <string key="viewer.display_menu">Visualizzazione</string>
   <string key="viewer.display_menu.tip">Opzioni di visualizzazione di questo testimone: testo HTR, contorni delle righe, indicatori discreti.</string>
+  <string key="alignment.view.text">Vista testuale</string>
+  <string key="alignment.view.text.tip">Mostra le righe dei due testimoni come testo (facoltativo). Fare di nuovo clic per tornare alle immagini.</string>
+  <string key="alignment.view.review">Verifica</string>
+  <string key="alignment.view.review.tip">Mostra o nasconde il pannello di verifica: elenco dei gruppi, legenda dei colori e stato dell’allineamento. Trascinarne il bordo sinistro per allargarlo.</string>
+  <string key="legend.unsynchronised">senza collegamento</string>
+  <string key="legend.manual">manuale</string>
+  <string key="legend.automatic">automatico</string>
+  <string key="legend.ignored">ignorata</string>
+  <string key="legend.selected">selezione</string>
+  <string key="legend.counterpart">corrispondenza</string>
+  <string key="legend.absence">assenza</string>
+  <string key="legend.to_check">da verificare (tratteggio)</string>
 </translations>

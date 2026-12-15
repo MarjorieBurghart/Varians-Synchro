@@ -105,3 +105,18 @@ def test_the_display_menu_is_named_in_every_language(app, setting, language):
         panel.deleteLater()
     finally:
         set_language('fr')
+
+
+def test_the_image_state_stays_on_one_line_when_there_is_room(app, setting):
+    """Une étiquette qui passe à la ligne demande d'ordinaire une largeur
+    étroite : « 500 × 800 pixels · 6 contours… » prenait deux lignes sous
+    l'image alors que la place ne manquait pas."""
+    panel = _panel(setting[1], 900)
+    try:
+        panel.status.setText(tr('viewer.status', width=1399, height=1984) + tr('viewer.no_polygon'))
+        QCoreApplication.processEvents()
+        panel.layout().activate()
+        QCoreApplication.processEvents()
+        assert panel.status.height() < 2 * panel.status.fontMetrics().lineSpacing()
+    finally:
+        panel.deleteLater()

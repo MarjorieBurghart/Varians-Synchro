@@ -1,0 +1,167 @@
+"""Fenêtre de synchronisation : les manuscrits d'abord (V0.8.6.3, étape 1).
+
+Une capture de l'interface anglaise (0.8.6.2) montrait les deux images sur
+14 % de la hauteur de la fenêtre : au-dessus, deux rangées d'actions, une
+consigne, les cadres visibles, la légende, les onglets, puis quatre rangées
+de commandes par témoin ; en dessous, la vérification et la liste des
+groupes. Pour lire l'écriture, il fallait zoomer page après page.
+
+Désormais :
+- une seule barre en haut (actions, menus, cadres visibles, recherche dans
+  le texte TEI, vue textuelle, panneau de révision), qui
+  passe sur deux rangées plutôt que de cacher des boutons ;
+- la vue textuelle par un bouton, plus d'onglets ;
+- la vérification, la liste des groupes, la légende et l'état dans un
+  panneau à droite des images, qu'on élargit ou qu'on masque : une page en
+  portrait est limitée par la hauteur de l'écran, pas par sa largeur ;
+- la légende reste visible, en échantillons de couleur ;
+- les entrées de la liste sont courtes (lignes consécutives regroupées),
+  le texte complet en bulle d'aide."""
+from __future__ import annotations
+
+import pytest
+pytest.importorskip('PySide6')
+from PySide6.QtCore import QCoreApplication, QPoint, Qt
+from PySide6.QtWidgets import QApplication
+
+from varians_synchro.i18n import set_language, tr
+from varians_synchro.physical_alignment import add_pair_link
+from test_stale_links import _uid, setting  # noqa: F401  (fixture)
+from test_pair_layout_qt import _dispose, _pair
+
+
+@pytest.fixture(scope='module')
+def app():
+    return QApplication.instance() or QApplication([])
+
+
+def _left(pair, widget):
+    return widget.mapTo(pair, QPoint(0, 0)).x()
+
+
+def _top(pair, widget):
+    return widget.mapTo(pair, QPoint(0, 0)).y()
+
+
+def test_one_bar_above_the_images_holds_every_window_command(app, setting):
+    pair = _pair(setting, 740)
+    try:
+        commands = (pair.associate_button, pair.unlink_button, pair.interpolate_button, pair.more_actions,
+                    pair.scope_actions, pair.overlay_filter, pair.text_view_button, pair.review_button)
+        for command in commands:
+            assert pair.toolbar.isAncestorOf(command) and command.isVisible()
+            assert _top(pair, command) + command.height() <= _top(pair, pair.tabs)
+        tallest = max(command.height() for command in commands)
+        assert pair.toolbar.height() <= 2 * tallest + 16               # deux rangées au plus
+    finally:
+        _dispose(pair)
+
+
+def test_the_text_view_is_a_button_not_a_tab(app, setting):
+    pair = _pair(setting, 740)
+    try:
+        assert pair.tabs.tabBar().isHidden()
+        assert pair.text_view_button.isCheckable() and not pair.text_view_button.isChecked()
+        pair.text_view_button.click()
+        assert pair.tabs.currentIndex() == 1
+        pair.tabs.setCurrentIndex(0)                    # un groupe ou une recherche ramène aux images
+        assert not pair.text_view_button.isChecked()
+        assert pair.text_view_button.text() == tr('alignment.view.text')
+    finally:
+        _dispose(pair)
+
+
+def test_the_review_panel_is_beside_the_images(app, setting):
+    pair = _pair(setting, 740)
+    try:
+        splitter = pair.review_splitter
+        assert splitter.orientation() == Qt.Orientation.Horizontal
+        assert splitter.widget(0) is pair.tabs and splitter.widget(1) is pair._review_area
+        assert _left(pair, pair._review_area) >= _left(pair, pair.tabs) + pair.tabs.width()
+        for widget in (pair.review_filter, pair.previous_review_button, pair.next_review_button,
+                       pair.validate_review_button, pair.batch_review_button, pair.local_review_button,
+                       pair.revalidate_button, pair.links, pair.legend, pair.status):
+            assert pair._review_area.isAncestorOf(widget) and widget.isVisible()
+        assert pair.links.height() >= .35 * pair.height()          # bien plus que deux groupes
+        assert pair._review_area.width() <= .3 * pair.width()
+    finally:
+        _dispose(pair)
+
+
+def test_the_review_panel_can_be_widened_or_hidden(app, setting):
+    pair = _pair(setting, 740)
+    try:
+        images, review = pair.review_splitter.sizes()
+        pair.review_splitter.setSizes([images - 200, review + 200])
+        QCoreApplication.processEvents()
+        assert pair._review_area.width() >= review + 190
+        wide_images = pair.tabs.width()
+        assert pair.review_button.isCheckable() and pair.review_button.isChecked()
+        pair.review_button.click()
+        QCoreApplication.processEvents()
+        assert pair._review_area.isHidden()
+        assert pair.tabs.width() > wide_images + 150
+        pair.review_button.click()
+        QCoreApplication.processEvents()
+        assert pair._review_area.isVisible()
+    finally:
+        _dispose(pair)
+
+
+def test_the_legend_stays_visible_as_colour_samples(app, setting):
+    pair = _pair(setting, 740)
+    try:
+        names = [label.text() for _swatch, label in pair.legend_items]
+        assert names == [tr(key) for key in ('legend.unsynchronised', 'legend.manual', 'legend.automatic',
+                                             'legend.ignored', 'legend.selected', 'legend.counterpart',
+                                             'legend.absence', 'legend.to_check')]
+        for swatch, label in pair.legend_items:
+            assert swatch.isVisible() and label.isVisible()
+        assert tr('scope.legend') in pair.legend.toolTip()
+        # La consigne d'usage, qui occupait une ligne, dans la bulle des images.
+        for panel in (pair.left_panel, pair.right_panel):
+            assert tr('ui.cliquez.sur.une.ligne.deja.liee.pour') in panel.view.toolTip()
+    finally:
+        _dispose(pair)
+
+
+def test_the_group_entries_are_short_and_their_tooltip_complete(app, setting):
+    project, a, b, session, _first, _last = setting
+    add_pair_link(project, session, [_uid(a, 'alpha 2'), _uid(a, 'alpha 3'), _uid(a, 'alpha 4')],
+                  [_uid(b, 'beta 2')])
+    pair = _pair(setting, 740)
+    try:
+        pair.review_filter.setCurrentIndex(pair.review_filter.findData('all'))
+        pair.populate()
+        entries = [pair.links.item(i) for i in range(pair.links.count())]
+        grouped = [e for e in entries if '–' in e.text()]
+        assert len(grouped) == 1
+        page = a['pages'][0].get('label') or a['pages'][0]['id']
+        assert f'{page}:2–4' in grouped[0].text()
+        assert f'{page}:2, {page}:3, {page}:4' in grouped[0].toolTip()
+        assert pair.links.wordWrap()
+    finally:
+        _dispose(pair)
+
+
+def test_the_window_opens_almost_as_wide_as_the_screen():
+    from varians_synchro.ui_pair import pair_window_size
+    for screen_width, screen_height in ((1366, 728), (1536, 826), (1920, 1040), (2560, 1400)):
+        width, _height = pair_window_size(screen_width, screen_height)
+        assert int(screen_width * .9) <= width <= screen_width
+
+
+@pytest.mark.parametrize('language', ['fr', 'en', 'de', 'it', 'cs', 'ru', 'ja'])
+def test_the_new_commands_are_named_in_every_language(app, setting, language):
+    set_language(language)
+    try:
+        pair = _pair(setting, 740)
+        try:
+            for button, key in ((pair.text_view_button, 'alignment.view.text'),
+                                (pair.review_button, 'alignment.view.review')):
+                assert button.text() == tr(key) != key
+                assert button.toolTip() and button.toolTip() != key + '.tip'
+        finally:
+            _dispose(pair)
+    finally:
+        set_language('fr')
