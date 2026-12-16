@@ -73,3 +73,13 @@ def test_the_reading_strip_is_described_after_the_window_layout(language):
     strip = _paragraph(text, 'bande-lecture')
     assert 'data-tr="alignment.view.strip"' in strip
     assert text.index('id="synchronisation-place"') < text.index('id="bande-lecture"') < text.index('<h3>', text.index('id="synchronisation-place"'))
+
+
+@pytest.mark.parametrize('language', LANGUAGES)
+def test_the_stacked_layout_is_described_after_the_reading_strip(language):
+    """Proposition 4 : un paragraphe sur l'option « Superposés », après
+    celui de la bande de lecture."""
+    text = (HELP / f'{language}.html').read_text(encoding='utf-8')
+    stacked = _paragraph(text, 'superposes')
+    assert 'data-tr="alignment.view.stacked"' in stacked and 'data-tr="alignment.view.strip"' in stacked
+    assert text.index('id="bande-lecture"') < text.index('id="superposes"') < text.index('<h3>', text.index('id="synchronisation-place"'))

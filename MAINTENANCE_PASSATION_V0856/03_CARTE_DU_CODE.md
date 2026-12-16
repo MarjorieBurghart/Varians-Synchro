@@ -48,7 +48,7 @@
 | `ui_tei_binding` | `TEIPhysicalBindingDialog` : liaison TEI ↔ lignes physiques |
 | `ui_reading_order`, `ui_scope` | ordre de lecture ; périmètre physique d'un témoin |
 | `ui_reading_strip` | `ReadingStrip` : bande de lecture de la fenêtre de synchronisation (lignes à lire en grand, sous les pages) |
-| `ui_widgets` | widgets Qt qui traduisent leurs textes (`QLabel`, `QMessageBox`…), `_run_modal`, et `FlowLayout` (commandes en rangée qui passent à la ligne, V0.8.6.3) |
+| `ui_widgets` | widgets Qt qui traduisent leurs textes (`QLabel`, `QMessageBox`…), `_run_modal`, `FlowLayout` (commandes en rangée qui passent à la ligne, V0.8.6.3) et `app_settings` (réglages retenus, redirigés par les tests) |
 
 Les fenêtres utilisent les widgets de `ui_widgets` à la place de ceux de PySide6 : un texte qui leur est passé est traduit. Un test qui remplace une boîte de dialogue (`QMessageBox.question`…) remplace la méthode de la classe de `ui_widgets`. Le module `viewer.py` définit plusieurs classes Qt. `alignment.py` est une couche historique TEI conservée ; ne pas la supprimer tant que des projets antérieurs la nécessitent. L'exportateur `varians_project_export.py` n'est **pas** un simple wrapper de `varians_export.py` : il prépare également XML projet, TEI copiée, cache IIIF et ressources sous contraintes propres.
 
