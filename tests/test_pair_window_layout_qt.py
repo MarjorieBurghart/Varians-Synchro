@@ -19,8 +19,6 @@ Désormais :
   le texte complet en bulle d'aide."""
 from __future__ import annotations
 
-import sys
-
 import pytest
 pytest.importorskip('PySide6')
 from PySide6.QtCore import QCoreApplication, QPoint, Qt
@@ -220,22 +218,21 @@ def test_the_review_panel_fits_its_share_of_a_laptop_screen(app, setting):
         _dispose(pair)
 
 
-def test_the_bar_rows_with_windows_widths(app, setting):
+def test_the_bar_rows_with_the_windows_style(app, setting):
     """CI Windows, étape 2 : le bouton « Bande de lecture » faisait passer
     la barre sur trois rangées, à 1311 pixels de large. Le menu des cadres
     visibles prenait la largeur de son choix le plus long ; il se règle sur
     quelques caractères, et les boutons d'affichage sont des boutons
-    d'outil, larges comme leur texte. Avec l'option « Superposés », trois
-    rangées à 1311 pixels, deux à 1474. Sous Linux, style « Windows » de Qt et police deux
-    fois plus grande : trois rangées sans la correction, comme sur la CI
-    Windows. Ailleurs, les vraies largeurs du système (sous Windows, la
-    police doublée faisait quatre rangées), comme test_small_screen_qt."""
-    from PySide6.QtGui import QFont
-    style, previous = app.style().name(), QFont(app.font())
+    d'outil, larges comme leur texte. Avec l'option « Superposés » : deux
+    rangées à 1474 pixels, trois au plus à 1311.
+
+    Le style « Windows » de Qt, avec les polices du système. Les vraies
+    largeurs de Windows sont vérifiées par les jobs Windows de la CI (ce
+    test et le précédent). Une police agrandie pour les imiter sous Linux
+    dépendait de la police installée : deux rangées dans un environnement,
+    trois sur la CI Ubuntu."""
+    style = app.style().name()
     app.setStyle('Windows')
-    larger = QFont(previous)
-    larger.setPointSizeF(previous.pointSizeF() * (2 if sys.platform.startswith('linux') else 1))
-    app.setFont(larger)
     try:
         pair = _pair(setting, 740, TYPICAL_WIDTH)
         try:
@@ -246,5 +243,4 @@ def test_the_bar_rows_with_windows_widths(app, setting):
         finally:
             _dispose(pair)
     finally:
-        app.setFont(previous)
         app.setStyle(style)
