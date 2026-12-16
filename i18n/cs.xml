@@ -976,4 +976,6 @@ Varians-Synchro takové cesty nikdy nezapisuje: pocházejí z přijatého nebo r
   <string key="strip.empty">Vyberte řádek na obrázku a přečtete si ho zde zvětšený.</string>
   <string key="strip.elsewhere">Vybrané řádky jsou na jiné stránce.</string>
   <string key="strip.more">(+{count} další)</string>
+  <string key="alignment.view.stacked">Pod sebou</string>
+  <string key="alignment.view.stacked.tip">Svědkové pod sebou, každá stránka přizpůsobená šířce: větší písmo, pro jednosloupcové rukopisy s dlouhými řádky. Dalším kliknutím se vrátíte k zobrazení vedle sebe. Volba se zapamatuje.</string>
 </translations>

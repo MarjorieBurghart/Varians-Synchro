@@ -976,4 +976,6 @@ Varians-Synchro schreibt solche Pfade nie: Sie stammen aus einem erhaltenen oder
   <string key="strip.empty">Wählen Sie eine Zeile im Bild aus, um sie hier groß zu lesen.</string>
   <string key="strip.elsewhere">Die ausgewählten Zeilen befinden sich auf einer anderen Seite.</string>
   <string key="strip.more">(+{count} weitere)</string>
+  <string key="alignment.view.stacked">Übereinander</string>
+  <string key="alignment.view.stacked.tip">Textzeugen übereinander, jede Seite auf die Breite eingepasst: größere Schrift, für einspaltige Handschriften mit langen Zeilen. Erneut klicken, um sie wieder nebeneinander zu zeigen. Die Wahl wird gespeichert.</string>
 </translations>

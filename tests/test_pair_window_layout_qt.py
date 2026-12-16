@@ -29,7 +29,7 @@ from PySide6.QtWidgets import QApplication
 from varians_synchro.i18n import set_language, tr
 from varians_synchro.physical_alignment import add_pair_link
 from test_stale_links import _uid, setting  # noqa: F401  (fixture)
-from test_pair_layout_qt import LAPTOP_WIDTH, _dispose, _pair
+from test_pair_layout_qt import LAPTOP_WIDTH, TYPICAL_WIDTH, _dispose, _pair
 
 
 @pytest.fixture(scope='module')
@@ -45,16 +45,29 @@ def _top(pair, widget):
     return widget.mapTo(pair, QPoint(0, 0)).y()
 
 
+def _rows(pair):
+    """Nombre de rangées de la barre du haut."""
+    row = pair._toolbar_row
+    tallest = max(row.itemAt(i).sizeHint().height() for i in range(row.count()))
+    return round((pair.toolbar.height() + 6) / (tallest + 6))
+
+
 def test_one_bar_above_the_images_holds_every_window_command(app, setting):
-    pair = _pair(setting, 740, LAPTOP_WIDTH)
+    """Deux rangées au plus sur un écran de 1536 pixels ; trois au plus sur
+    celui d'un petit portable (1366), où les polices de Windows, plus larges,
+    font passer les boutons d'affichage (étape 2 et option « Superposés »)
+    sur une troisième rangée."""
+    pair = _pair(setting, 740, TYPICAL_WIDTH)
     try:
         commands = (pair.associate_button, pair.unlink_button, pair.interpolate_button, pair.more_actions,
                     pair.scope_actions, pair.overlay_filter, pair.text_view_button, pair.review_button)
         for command in commands:
             assert pair.toolbar.isAncestorOf(command) and command.isVisible()
             assert _top(pair, command) + command.height() <= _top(pair, pair.tabs)
-        tallest = max(command.height() for command in commands)
-        assert pair.toolbar.height() <= 2 * tallest + 16               # deux rangées au plus
+        assert _rows(pair) <= 2
+        pair.resize(LAPTOP_WIDTH, 740)
+        QCoreApplication.processEvents()
+        assert _rows(pair) <= 3
     finally:
         _dispose(pair)
 
@@ -207,11 +220,13 @@ def test_the_review_panel_fits_its_share_of_a_laptop_screen(app, setting):
         _dispose(pair)
 
 
-def test_the_bar_keeps_two_rows_with_windows_widths(app, setting):
+def test_the_bar_rows_with_windows_widths(app, setting):
     """CI Windows, étape 2 : le bouton « Bande de lecture » faisait passer
     la barre sur trois rangées, à 1311 pixels de large. Le menu des cadres
     visibles prenait la largeur de son choix le plus long ; il se règle sur
-    quelques caractères. Sous Linux, style « Windows » de Qt et police deux
+    quelques caractères, et les boutons d'affichage sont des boutons
+    d'outil, larges comme leur texte. Avec l'option « Superposés », trois
+    rangées à 1311 pixels, deux à 1474. Sous Linux, style « Windows » de Qt et police deux
     fois plus grande : trois rangées sans la correction, comme sur la CI
     Windows. Ailleurs, les vraies largeurs du système (sous Windows, la
     police doublée faisait quatre rangées), comme test_small_screen_qt."""
@@ -222,10 +237,12 @@ def test_the_bar_keeps_two_rows_with_windows_widths(app, setting):
     larger.setPointSizeF(previous.pointSizeF() * (2 if sys.platform.startswith('linux') else 1))
     app.setFont(larger)
     try:
-        pair = _pair(setting, 740, LAPTOP_WIDTH)
+        pair = _pair(setting, 740, TYPICAL_WIDTH)
         try:
-            tallest = max(pair._toolbar_row.itemAt(i).sizeHint().height() for i in range(pair._toolbar_row.count()))
-            assert pair.toolbar.height() <= 2 * tallest + 16, (pair.toolbar.height(), tallest)
+            assert _rows(pair) <= 2
+            pair.resize(LAPTOP_WIDTH, 740)
+            QCoreApplication.processEvents()
+            assert _rows(pair) <= 3
         finally:
             _dispose(pair)
     finally:

@@ -976,4 +976,6 @@ Varians-Synchro non scrive mai percorsi simili: provengono da un progetto ricevu
   <string key="strip.empty">Selezionate una riga sull’immagine per leggerla qui in grande.</string>
   <string key="strip.elsewhere">Le righe selezionate sono su un’altra pagina.</string>
   <string key="strip.more">(+{count} altre)</string>
+  <string key="alignment.view.stacked">Sovrapposti</string>
+  <string key="alignment.view.stacked.tip">Testimoni l’uno sopra l’altro, ogni pagina adattata alla larghezza: scrittura più grande, per i manoscritti a una colonna e a righe lunghe. Fare di nuovo clic per tornare affiancati. La scelta viene ricordata.</string>
 </translations>

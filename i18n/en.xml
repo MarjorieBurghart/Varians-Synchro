@@ -983,4 +983,6 @@ Varians-Synchro never writes such paths: they come from a received or hand-edite
   <string key="strip.empty">Select a line on the image to read it here in large.</string>
   <string key="strip.elsewhere">The selected lines are on another page.</string>
   <string key="strip.more">(+{count} more)</string>
+  <string key="alignment.view.stacked">Stacked</string>
+  <string key="alignment.view.stacked.tip">Witnesses one above the other, each page fitted to the width: larger writing, for manuscripts with one column and long lines. Click again to return side by side. The choice is remembered.</string>
 </translations>

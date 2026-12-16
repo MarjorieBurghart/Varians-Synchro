@@ -181,6 +181,14 @@ def decode_page_image(data):
     return reader.read() if page_image_reader_ok(reader) else QImage()
 
 
+def app_settings():
+    """Les réglages de Varians-Synchro retenus d'une ouverture à l'autre
+    (``QSettings``) ; les tests les redirigent vers un fichier temporaire
+    (``tests/conftest.py``), pour ne jamais toucher à ceux de l'utilisateur."""
+    from PySide6.QtCore import QSettings
+    return QSettings('Varians', 'Varians-Synchro')
+
+
 def system_shortcut(action, parent, slot):
     """Le raccourci de *action* (``shortcuts.ACTIONS``) sur *parent*, avec
     les séquences du système : sous macOS, l'équivalent du Mac d'abord

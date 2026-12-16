@@ -237,11 +237,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `errors`, `hd_registry`, `i18n`, `imaging`, `page_management`, `page_order`, `physical_alignment`, `reading_stream`, `ui_batch_binding`, `ui_widgets`, `viewer`
 **Classes déclarées au premier niveau** : `DraggablePagesList` (l.27), `HDDownloadThread` (l.40), `HTRExportThread` (l.77), `PagesDialog` (l.102)
 
-## `varians_synchro/ui_pair.py` (1234 lignes)
+## `varians_synchro/ui_pair.py` (1277 lignes)
 **Objet (docstring source)** : Fenêtre « Synchronisation visuelle entre témoins » : groupes de lignes de deux témoins, propositions, révision rapide et revalidation.
 **Dépendances internes observées** : `correspondence_navigation`, `errors`, `exceptions`, `group_labels`, `i18n`, `interpolation`, `line_scope`, `overlay_filters`, `physical_alignment`, `rapid_review`, `reading_stream`, `residual_alignment`, `shortcuts`, `tei_binding`, `textual_progress`, `ui_proposals`, `ui_reading_order`, `ui_reading_strip`, `ui_widgets`, `viewer`
-**Classes déclarées au premier niveau** : `PairDialog` (l.84)
-**Fonctions au premier niveau** : `pair_window_size` (l.38), `_beside` (l.64), `_flowing` (l.75)
+**Classes déclarées au premier niveau** : `PairDialog` (l.98)
+**Fonctions au premier niveau** : `pair_window_size` (l.39), `_beside` (l.68), `_toggle` (l.79), `_flowing` (l.89)
 
 ## `varians_synchro/ui_proposals.py` (88 lignes)
 **Objet (docstring source)** : Fenêtre où l'on choisit, parmi des propositions calculées, celles à enregistrer ; outils communs aux fenêtres de propositions de la synchronisation (HTR–HTR, progression textuelle, interpolation géométrique, lignes résiduelles). La fenêtre ne fait que montrer et sélectionner : chaque appelant garde ses vérifications, ses confirmations et son enregistrement (``add_buttons``).
@@ -274,11 +274,11 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `errors`, `i18n`, `tei_binding`, `tei_visual`, `ui_widgets`, `viewer`
 **Classes déclarées au premier niveau** : `TEILineFetchThread` (l.23), `TEIReviewCard` (l.39), `TEIPhysicalBindingDialog` (l.164)
 
-## `varians_synchro/ui_widgets.py` (526 lignes)
+## `varians_synchro/ui_widgets.py` (534 lignes)
 **Objet (docstring source)** : Widgets Qt qui traduisent leurs textes, ouverture modale d'une fenêtre et appels différés liés à une fenêtre. Les fenêtres de l'interface utilisent ces classes à la place de celles de PySide6 : un texte passé à ``QLabel``, ``setWindowTitle`` ou ``QMessageBox.warning`` est une clé de traduction (ou un texte français connu des catalogues) et s'affiche dans la langue choisie. Sous macOS, deux comportements de Qt sont compensés ici : le titre d'une boîte de message, que Qt n'y affiche pas, en devient le message principal (``set_alert_texts``) ; Entrée ouvre l'élément choisi d'une liste, ce que Qt n'y fait pas (``_ReturnOpens``).
 **Dépendances internes observées** : `i18n`, `shortcuts`
-**Classes déclarées au premier niveau** : `FlowLayout` (l.194), `QLabel` (l.302), `QPushButton` (l.318), `_ReturnOpens` (l.332), `QListWidget` (l.349), `QComboBox` (l.357), `QTabWidget` (l.364), `QTreeWidget` (l.369), `QDialog` (l.377), `QMainWindow` (l.435), `QMessageBox` (l.487), `QInputDialog` (l.508), `QFileDialog` (l.517)
-**Fonctions au premier niveau** : `_run_modal` (l.31), `call_soon` (l.43), `start_detached` (l.62), `install_qt_translation` (l.103), `fit_to_screen` (l.125), `_stop_detached_threads` (l.138), `_text_format` (l.144), `plain_tip` (l.155), `page_image_reader_ok` (l.167), `decode_page_image` (l.172), `system_shortcut` (l.184), `on_macos` (l.327), `title_of` (l.443), `set_alert_texts` (l.449), `message_box` (l.465), `_answer` (l.478)
+**Classes déclarées au premier niveau** : `FlowLayout` (l.202), `QLabel` (l.310), `QPushButton` (l.326), `_ReturnOpens` (l.340), `QListWidget` (l.357), `QComboBox` (l.365), `QTabWidget` (l.372), `QTreeWidget` (l.377), `QDialog` (l.385), `QMainWindow` (l.443), `QMessageBox` (l.495), `QInputDialog` (l.516), `QFileDialog` (l.525)
+**Fonctions au premier niveau** : `_run_modal` (l.31), `call_soon` (l.43), `start_detached` (l.62), `install_qt_translation` (l.103), `fit_to_screen` (l.125), `_stop_detached_threads` (l.138), `_text_format` (l.144), `plain_tip` (l.155), `page_image_reader_ok` (l.167), `decode_page_image` (l.172), `app_settings` (l.184), `system_shortcut` (l.192), `on_macos` (l.335), `title_of` (l.451), `set_alert_texts` (l.457), `message_box` (l.473), `_answer` (l.486)
 
 ## `varians_synchro/validation.py` (193 lignes)
 **Objet (docstring source)** : Read-only V0.7.4 preflight for documentary streams and physical pairs. The audit NEVER repairs historical links, guesses an omission, or modifies data. Warnings may reflect unavailable external resources on a different workstation. Hard errors mark contradictions that must not be silently treated as reliable.
@@ -295,10 +295,10 @@ Pas de fonction ou classe déclarée au premier niveau.
 **Dépendances internes observées** : `core`, `errors`, `hd_registry`, `tei_binding`, `varians_export`, `witness_ids`
 **Fonctions au premier niveau** : `_varians_safe_id` (l.34), `_source_path` (l.39), `_relative_or_absolute` (l.46), `_cache_varians_manifest` (l.52), `blank_tei_edition` (l.101), `export_varians_project` (l.146)
 
-## `varians_synchro/viewer.py` (891 lignes)
+## `varians_synchro/viewer.py` (929 lignes)
 **Objet (docstring source)** : Reusable manuscript page viewer with clickable ALTO overlay. Images can be IIIF or local. Full physical lines are the interaction unit; HTR is supplementary and never needed for visual selection. A 4200px-wide IIIF request provides useful magnification without downloading all canvases.
 **Dépendances internes observées** : `alto_geometry`, `errors`, `i18n`, `imaging`, `overlay_filters`, `overlay_selection`, `page_order`, `physical_alignment`, `reading_stream`, `reading_strip`, `selection_policy`, `ui_widgets`
-**Classes déclarées au premier niveau** : `OneLineFirstLabel` (l.59), `LegendSwatch` (l.72), `FetchThread` (l.91), `ZoomableGraphicsView` (l.118), `ClickableLine` (l.164), `WitnessLineList` (l.233), `LineImagePanel` (l.255), `PageViewer` (l.874)
+**Classes déclarées au premier niveau** : `OneLineFirstLabel` (l.59), `LegendSwatch` (l.72), `FetchThread` (l.91), `ZoomableGraphicsView` (l.118), `ClickableLine` (l.191), `WitnessLineList` (l.260), `LineImagePanel` (l.282), `PageViewer` (l.912)
 **Fonctions au premier niveau** : `line_style` (l.49)
 
 ## `varians_synchro/witness_ids.py` (69 lignes)

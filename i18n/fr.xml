@@ -983,4 +983,6 @@ Varians-Synchro n’écrit jamais de tels chemins : ils viennent d’un projet r
   <string key="strip.empty">Sélectionnez une ligne sur l’image pour la lire ici en grand.</string>
   <string key="strip.elsewhere">Les lignes sélectionnées sont sur une autre page.</string>
   <string key="strip.more">(+{count} autre(s))</string>
+  <string key="alignment.view.stacked">Superposés</string>
+  <string key="alignment.view.stacked.tip">Témoins l’un au-dessus de l’autre, chaque page ajustée à la largeur : l’écriture plus grande, pour les manuscrits à une colonne et à longues lignes. Cliquer de nouveau pour revenir côte à côte. Le choix est retenu.</string>
 </translations>

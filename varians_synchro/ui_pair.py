@@ -27,6 +27,7 @@ from .textual_progress import suggest_textual_progress
 from .ui_proposals import ask, line_names, named, ProposalReviewDialog, replaced_machine_groups
 from .ui_reading_order import ReadingOrderDialog
 from .ui_reading_strip import ReadingStrip
+from . import ui_widgets
 from .group_labels import compact_line_names
 from .shortcuts import is_mac
 from .viewer import LegendSwatch, OneLineFirstLabel, line_style
@@ -46,6 +47,9 @@ def pair_window_size(screen_width, screen_height):
     height = min(screen_height, max(320, int(screen_height * .92)))
     return width, height
 
+
+# Saved choice of the stacked layout (ui_widgets.app_settings).
+STACKED_SETTING = 'alignment/stacked'
 
 # The colour legend, beside the list of groups: (outline, text).
 _LEGEND = (
@@ -70,6 +74,16 @@ def _beside(*widgets):
     for widget in widgets:
         layout.addWidget(widget)
     return box
+
+
+def _toggle(text):
+    """A display switch of the bar (text view, stacked, reading strip,
+    review panel, focus mode): a tool button, as wide as its text. Push
+    buttons, wider under Windows, put the bar on three rows there."""
+    button = QToolButton()
+    button.setText(text)
+    button.setCheckable(True)
+    return button
 
 
 def _flowing(*widgets):
@@ -252,21 +266,26 @@ class PairDialog(QDialog):
         """Au bout de la barre : vue textuelle, bande de lecture, panneau de
         vérification, concentration, des interrupteurs (V0.8.6.3 ; la vue
         textuelle était un onglet)."""
-        self.text_view_button = QPushButton(tr('alignment.view.text'))
+        self.text_view_button = _toggle(tr('alignment.view.text'))
         self.text_view_button.setCheckable(True)
         self.text_view_button.setToolTip(tr('alignment.view.text.tip'))
         self._toolbar_row.addWidget(self.text_view_button)
-        self.strip_button = QPushButton(tr('alignment.view.strip'))
+        # Side by side or stacked, depending on the manuscript (proposal 4).
+        self.stacked_button = _toggle(tr('alignment.view.stacked'))
+        self.stacked_button.setCheckable(True)
+        self.stacked_button.setToolTip(tr('alignment.view.stacked.tip'))
+        self._toolbar_row.addWidget(self.stacked_button)
+        self.strip_button = _toggle(tr('alignment.view.strip'))
         self.strip_button.setCheckable(True)
         self.strip_button.setChecked(True)
         self.strip_button.setToolTip(tr('alignment.view.strip.tip'))
         self._toolbar_row.addWidget(self.strip_button)
-        self.review_button = QPushButton(tr('alignment.view.review'))
+        self.review_button = _toggle(tr('alignment.view.review'))
         self.review_button.setCheckable(True)
         self.review_button.setChecked(True)
         self.review_button.setToolTip(tr('alignment.view.review.tip'))
         self._toolbar_row.addWidget(self.review_button)
-        self.focus_button = QPushButton(tr('alignment.view.focus'))
+        self.focus_button = _toggle(tr('alignment.view.focus'))
         self.focus_button.setCheckable(True)
         self.focus_button.setToolTip(tr('alignment.view.focus.tip'))
         self._toolbar_row.addWidget(self.focus_button)
@@ -277,6 +296,9 @@ class PairDialog(QDialog):
         self.tabs.currentChanged.connect(self._sync_text_view_button)
         self.review_button.toggled.connect(self._review_area.setVisible)
         self.strip_button.toggled.connect(self._show_strip)
+        self.stacked_button.toggled.connect(self.set_stacked)
+        if str(ui_widgets.app_settings().value(STACKED_SETTING, 'false')).lower() == 'true':
+            self.stacked_button.setChecked(True)
         self.focus_button.toggled.connect(self.set_focus_mode)
         self.focus_shortcut = system_shortcut('focus_mode', self, self.toggle_focus_mode)
 
@@ -349,6 +371,27 @@ class PairDialog(QDialog):
             self.focus_button.setChecked(False)
             return
         super().reject()
+
+    def set_stacked(self, on):
+        """Témoins superposés (proposition 4) : le témoin de gauche en haut,
+        celui de droite en dessous, chacun sur toute la largeur, sa page
+        ajustée à la largeur ; sinon côte à côte, page entière. Le choix est
+        retenu d'une ouverture à l'autre."""
+        self.visual_splitter.setOrientation(Qt.Orientation.Vertical if on else Qt.Orientation.Horizontal)
+        sizes = self.visual_splitter.sizes()
+        total = sum(sizes)
+        if total > 0:
+            self.visual_splitter.setSizes([total // 2, total - total // 2])
+        ui_widgets.app_settings().setValue(STACKED_SETTING, bool(on))
+        # Fitted once the splitter has given the panels their new size.
+        mode = 'width' if on else 'page'
+        for panel in (self.left_panel, self.right_panel):
+            panel.fit_mode = mode
+        call_soon(self, self._fit_pages)
+
+    def _fit_pages(self):
+        for panel in (self.left_panel, self.right_panel):
+            panel.fit_page()
 
     def _show_strip(self, on):
         self.reading_strip.setVisible(on)

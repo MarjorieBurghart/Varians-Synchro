@@ -82,6 +82,9 @@ def _real_images(setting):
 # La fenêtre s'ouvre à 96 % de la largeur de l'écran : 1311 pixels sur un
 # écran de 1366, le plus étroit des portables courants.
 LAPTOP_WIDTH = 1311
+# 96 % d'un écran de 1536 pixels : 1920 × 1080 à 125 %, le réglage le plus
+# courant des portables sous Windows (celui de la capture de l'utilisatrice).
+TYPICAL_WIDTH = 1474
 
 
 def _pair(setting, height=None, width=1170):

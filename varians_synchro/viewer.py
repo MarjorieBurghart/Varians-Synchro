@@ -25,7 +25,7 @@ from shiboken6 import isValid
 from PySide6.QtWidgets import (
     QWidget, QDialog, QVBoxLayout, QLabel, QGraphicsView, QGraphicsScene,
     QGraphicsRectItem, QListWidget, QComboBox,
-    QAbstractItemView, QMenu, QSplitter, QSizePolicy, QToolButton)
+    QAbstractItemView, QMenu, QSplitter, QSizePolicy, QStyle, QToolButton)
 
 _ACTIVE_FETCH_THREADS = set()
 
@@ -125,6 +125,7 @@ class ZoomableGraphicsView(QGraphicsView):
     def __init__(self, scene, parent=None):
         super().__init__(scene, parent)
         self._whole = None      # rectangle montré entier, tant qu'on n'a pas zoomé
+        self._width_of = None   # rectangle ajusté à la largeur, tant qu'on n'a pas zoomé
         self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
         self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
@@ -135,19 +136,45 @@ class ZoomableGraphicsView(QGraphicsView):
         self.resetTransform()
         super().fitInView(rect, Qt.AspectRatioMode.KeepAspectRatio)
         self._whole = QRectF(rect)
+        self._width_of = None
+
+    def fit_width(self, rect, *, top=True):
+        """La page ajustée à la largeur de la vue (témoins superposés,
+        V0.8.6.3), sans défilement de côté ; la vue la garde ajustée quand
+        elle change de taille, jusqu'au prochain zoom. *top* : le haut de la
+        page ; sinon, le centre de ce qui était montré reste au centre."""
+        if rect.width() <= 0:
+            return
+        centre = self.mapToScene(self.viewport().rect().center())
+        width = self.viewport().width()
+        bar = self.verticalScrollBar()
+        if not bar.isVisible() and rect.height() * width / rect.width() > self.viewport().height():
+            # The vertical scroll bar about to appear takes its width.
+            width -= self.style().pixelMetric(QStyle.PixelMetric.PM_ScrollBarExtent)
+        factor = max(1, width - 1) / rect.width()
+        self.resetTransform()
+        super().scale(factor, factor)
+        self._whole = None
+        self._width_of = QRectF(rect)
+        if top:
+            self.centerOn(rect.center().x(), rect.top() + self.viewport().height() / (2 * factor))
+        else:
+            self.centerOn(rect.center().x(), centre.y())
 
     def fitInView(self, *args, **kwargs):
-        self._whole = None
+        self._whole = self._width_of = None
         super().fitInView(*args, **kwargs)
 
     def scale(self, sx, sy):
-        self._whole = None
+        self._whole = self._width_of = None
         super().scale(sx, sy)
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
         if self._whole is not None:
             super().fitInView(self._whole, Qt.AspectRatioMode.KeepAspectRatio)
+        elif self._width_of is not None:
+            self.fit_width(self._width_of, top=False)
 
     def wheelEvent(self, event):
         if event.angleDelta().y():
@@ -291,6 +318,7 @@ class LineImagePanel(QWidget):
         self._counterpart_ids = set()  # transient; NEVER in selected_ids()
         self._preview_focus_pending = False
         self._preview_switched_page = False
+        self.fit_mode = 'page'           # or 'width' (stacked witnesses)
         self._line_to_page = {}
         for page in self.pages:
             data = mapped_alto_page(self.witness, page) or {}
@@ -522,9 +550,10 @@ class LineImagePanel(QWidget):
         combined = QRectF(rectangles[0])
         for rect in rectangles[1:]:
             combined = combined.united(rect)
-        if self._preview_switched_page:
+        if self._preview_switched_page and self.fit_mode != 'width':
             # Leave enough page context to read the passage, not just a crop
             # of a single line. On the same folio, preserve the user's zoom.
+            # Stacked witnesses keep their page fitted to the width.
             scene = self.scene.sceneRect()
             dx = max(scene.width() * 0.07, combined.width() * 0.28)
             dy = max(scene.height() * 0.05, combined.height() * 1.6)
@@ -656,10 +685,19 @@ class LineImagePanel(QWidget):
         self._focus_counterparts()
 
     def fit_page(self):
-        """« Adapter » : la page entière, qui suit ensuite la taille de la vue
-        jusqu'au prochain zoom (``ZoomableGraphicsView.fit_whole``)."""
+        """« Adapter » : la page entière, ou, témoins superposés, la page
+        ajustée à la largeur (``fit_mode``) ; la vue la garde ainsi quand elle
+        change de taille, jusqu'au prochain zoom."""
         if self._pixmap_item:
-            self.view.fit_whole(self.scene.sceneRect())
+            if self.fit_mode == 'width':
+                self.view.fit_width(self.scene.sceneRect())
+            else:
+                self.view.fit_whole(self.scene.sceneRect())
+
+    def set_fit_mode(self, mode):
+        """``page`` (page entière) ou ``width`` (ajustée à la largeur)."""
+        self.fit_mode = mode
+        self.fit_page()
 
     def zoom_to_line(self, index):
         if not 0 <= index < len(self._rectangles): return

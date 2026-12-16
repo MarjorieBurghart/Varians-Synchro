@@ -976,4 +976,6 @@ Varians-Synchro никогда не записывает такие пути: о
   <string key="strip.empty">Выделите строку на изображении, чтобы прочитать её здесь крупно.</string>
   <string key="strip.elsewhere">Выделенные строки находятся на другой странице.</string>
   <string key="strip.more">(ещё {count})</string>
+  <string key="alignment.view.stacked">Друг под другом</string>
+  <string key="alignment.view.stacked.tip">Свидетели друг под другом, каждая страница вписана по ширине: письмо крупнее, для рукописей в одну колонку с длинными строками. Нажмите ещё раз, чтобы вернуться к показу рядом. Выбор запоминается.</string>
 </translations>

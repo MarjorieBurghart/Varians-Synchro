@@ -976,4 +976,6 @@ Varians-Synchro がこのようなパスを書くことはありません。受�
   <string key="strip.empty">画像上で行を選択すると、ここに大きく表示されます。</string>
   <string key="strip.elsewhere">選択した行は別のページにあります。</string>
   <string key="strip.more">（ほか {count} 行）</string>
+  <string key="alignment.view.stacked">上下に表示</string>
+  <string key="alignment.view.stacked.tip">伝本を上下に並べ、各ページを幅に合わせて表示します。文字が大きくなり、1 段組で行の長い写本に向いています。もう一度クリックすると左右に戻ります。選択は保存されます。</string>
 </translations>
