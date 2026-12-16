@@ -16,7 +16,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from datetime import datetime, timezone
 from .errors import Localized, localized
 
-VERSION = '0.8.6.3'
+VERSION = '0.8.6.4'
 SCHEMA = 'varians-synchro-project'
 
 
