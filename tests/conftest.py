@@ -30,6 +30,22 @@ def _isolated_error_log(tmp_path_factory, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _settings_in_a_temporary_file(tmp_path_factory, monkeypatch):
+    """Les réglages retenus par les fenêtres (``ui_widgets.app_settings``,
+    par exemple la disposition de la fenêtre de synchronisation) vont dans
+    un fichier propre à chaque test, jamais dans ceux de l'utilisateur."""
+    try:
+        from PySide6.QtCore import QSettings
+        from varians_synchro import ui_widgets
+    except ImportError:
+        yield
+        return
+    path = str(tmp_path_factory.mktemp('reglages') / 'Varians-Synchro.ini')
+    monkeypatch.setattr(ui_widgets, 'app_settings', lambda: QSettings(path, QSettings.Format.IniFormat))
+    yield
+
+
+@pytest.fixture(autouse=True)
 def _shortcuts_of_windows_and_linux(monkeypatch):
     """Les raccourcis de Windows et Linux pour tous les tests, même sous
     macOS (CI) : ``test_mac_shortcuts_qt.py`` vérifie ceux du Mac."""

@@ -180,12 +180,14 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 
 <h2 id="synchronisation">9. 同期ウィンドウ</h2>
 <p>二つの伝本が並べて表示され、技術的なピボットは左側です。行の輪郭は状態に応じて色分けされます。作業はすべてメモリ上で行われます。ウィンドウを閉じた後、メインウィンドウでプロジェクトを保存してください。ここで <kbd>F1</kbd> を押すと、ヘルプのこの節が開きます。</p>
-<p id="synchronisation-place">画面が小さい場合はウィンドウを大きくしてください。広がった分は画像に使われます。<b class="ui" data-tr="viewer.fit_page">全体表示</b> はページ全体を表示し、次にズームするまで、ウィンドウの大きさが変わってもページ全体を表示し続けます。下のグループの一覧は、その上の区切り線を上へドラッグすると大きくなります。</p>
+<p id="synchronisation-place">画像がウィンドウのほぼ全体を占めます。上部の 1 本のバーにウィンドウのコマンドがまとめられ、幅が足りないときは 2 段になります。各画像の上の 1 段はページの切り替えとズームに使い、その<b class="ui" data-tr="viewer.display_menu">表示</b>メニューで HTR テキスト、行の輪郭、簡略マーカーを設定します。<b class="ui" data-tr="viewer.fit_page">全体表示</b> はページ全体を表示し、次にズームするまで、ウィンドウの大きさが変わってもページ全体を表示し続けます。右側の確認パネルには、グループの一覧、色の凡例、整列の状況がまとめられています。左端をドラッグすると幅を広げられ、<b class="ui" data-tr="alignment.view.review">確認</b>ボタンで非表示にできます。画像だけを画面全体に表示するには<b class="ui" data-tr="alignment.view.focus">集中モード</b>（<kbd>F11</kbd>）をクリックします。細いバーに必要な操作（関連付け、関連付けの解除、前後のグループ、承認して次へ）が残り、<kbd>Esc</kbd> または<b class="ui" data-tr="alignment.focus.exit">集中モードを終了</b>でウィンドウは元に戻ります。</p>
+<p id="bande-lecture">二つのページの下にある<b class="ui" data-tr="alignment.view.strip">行の拡大表示</b>は、読むべき行を大きく表示します。上が左の伝本の行、その下が右の伝本の行です。各伝本について、表示中のページで選択した行を、選択がなければピンクの対応行を、最大 6 行表示します。各行はフル解像度の画像から切り出されます。ページは位置の確認と選択に、帯は読むことに使います。上の区切り線をドラッグすると大きくなり、同じ名前のボタンで非表示にできます。</p>
+<p id="superposes">写本によっては、伝本を上下に並べることもできます。<b class="ui" data-tr="alignment.view.stacked">上下に表示</b>ボタンを押すと、左の伝本が上、右の伝本が下になり、それぞれ全幅で、ページは幅に合わせて表示されます。文字はページ全体表示のおよそ 2 倍の大きさになり、ページはスクロールして読みます。行をクリックすると、もう一方の伝本の対応行が表示されます。この配置は 1 段組で行の長い写本に向いています。2 段組のページでは左右の並びのほうが適しています。各ページの高さは小さくなるので、必要に応じて<b class="ui" data-tr="alignment.view.strip">行の拡大表示</b>を非表示にしてください。選択は次に開くときにも保たれます。</p>
 <h3>推奨する手順</h3>
 <ol>
 <li><strong>アンカーを置く。</strong> 確実な行をいくつか、冒頭、末尾、そして写本どうしが食い違う箇所（段の変わり目、欠損、加筆）で結び付けます。左右それぞれで 1 行または複数行を選び、<b class="ui" data-tr="alignment.action.link_lines">行を関連付ける</b>（<kbd>Ctrl+Enter</kbd>）を実行します。こうして作成したグループは手動かつ承認済みです（緑の実線）。</li>
 <li><strong>残りを提案させる。</strong> <b class="ui" data-tr="progress.action">アンカー間を整列（テキスト）</b>は、二つのアンカーの間で、各行のテキスト量から最も確からしい対応を計算します。提案はウィンドウに表示されるので、適切なものを残して<b class="ui" data-tr="progress.save">選択内容を保存</b>をクリックします。保存された提案は要確認の状態になります（青の破線）。</li>
-<li><strong>確認して承認する。</strong> 下部で<b class="ui" data-tr="review.filter.pending">要確認</b>フィルターを選び、<b class="ui" data-tr="review.next">次へ ▶</b>（<kbd>F8</kbd>）と<b class="ui" data-tr="review.previous">◀ 前へ</b>（<kbd>Shift+F8</kbd>）でグループを順に見ていきます。選んだグループは、両方の画像上でピンクで表示されます。<b class="ui" data-tr="review.validate.next">承認して次へ</b>（<kbd>Alt+V</kbd>）は、そのグループを承認して次のグループに進みます。</li>
+<li><strong>確認して承認する。</strong> 右側のパネルで<b class="ui" data-tr="review.filter.pending">要確認</b>フィルターを選び、<b class="ui" data-tr="review.next">次へ ▶</b>（<kbd>F8</kbd>）と<b class="ui" data-tr="review.previous">◀ 前へ</b>（<kbd>Shift+F8</kbd>）でグループを順に見ていきます。選んだグループは、両方の画像上でピンクで表示されます。<b class="ui" data-tr="review.validate.next">承認して次へ</b>（<kbd>Alt+V</kbd>）は、そのグループを承認して次のグループに進みます。</li>
 <li><strong>修正する。</strong> グループに行を加えるには、その行をグループ内の行と一緒に選択し、<b class="ui" data-tr="alignment.action.link_lines">行を関連付ける</b>を実行します。行を外すには、その行を選択して<b class="ui" data-tr="alignment.action.unlink_lines">関連付けを解除</b>を実行します。修正したグループは手動（緑）になり、保護されます。</li>
 <li><strong>欠落を処理し</strong>（<a href="#absences">後述</a>を参照）、ウィンドウを閉じて保存します。</li>
 </ol>
@@ -195,7 +197,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <li><kbd>Ctrl</kbd>+クリックで行を追加または除外します。<kbd>Shift</kbd>+クリックで、伝本の読み順に沿って、ページをまたいで連続する行を選択します。</li>
 <li>すでに関連付けられた行をクリックすると、もう一方の伝本で対応する行がピンクで表示されます（必要ならページが切り替わります）。ピンクは選択ではありません。</li>
 <li>ホイール：拡大縮小。ドラッグ：画像の移動。ダブルクリック：行を拡大。<b class="ui" data-tr="viewer.fit_page">全体表示</b>でページ全体が表示されます。</li>
-<li><b class="ui" data-tr="viewer.htr.toggle">HTR テキスト</b>は、画像の下に行のテキストを表示します（TEI の対応付けが有効な場合は TEI テキスト）。<b class="ui" data-tr="viewer.alto.toggle">行の輪郭</b>は輪郭の表示・非表示を切り替え、<b class="ui" data-tr="viewer.clear_selection">選択を解除</b>は選択を空にします。</li>
+<li>各伝本の<b class="ui" data-tr="viewer.display_menu">表示</b>メニューには、画像の下に行のテキストを表示する<b class="ui" data-tr="viewer.htr.toggle">HTR テキスト</b>（TEI の対応付けが有効な場合は TEI テキスト）と、輪郭の表示・非表示を切り替える<b class="ui" data-tr="viewer.alto.toggle">行の輪郭</b>があります。画像の下の<b class="ui" data-tr="viewer.clear_selection">選択を解除</b>は選択を空にします。</li>
 </ul>
 <h3>色</h3>
 <table>
@@ -208,9 +210,10 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <tr><td>赤の破線</td><td>確定した欠落</td></tr>
 <tr><td>灰色の破線</td><td>無視した行</td></tr>
 </table>
+<p>これらの色の凡例は、右側のパネルのグループ一覧の下にあります。ツールチップに詳しい説明があります。</p>
 <p><b class="ui" data-tr="alignment.filter.title">表示する輪郭</b>の設定で表示を<b class="ui" data-tr="alignment.filter.unlinked">未対応の行</b>または<b class="ui" data-tr="alignment.filter.automatic_review">要確認の自動対応</b>に絞り込むと、残りの作業を見つけやすくなります。</p>
 <h3 id="revision">グループの一覧</h3>
-<p>下部の<b class="ui" data-tr="review.queue.label">確認</b>のメニューでグループを絞り込みます：<b class="ui" data-tr="review.filter.all">すべてのグループ</b>、<b class="ui" data-tr="review.filter.pending">要確認</b>、<b class="ui" data-tr="review.filter.validated">承認済み</b>、<b class="ui" data-tr="review.filter.absences">確定した欠落</b>、<b class="ui" data-tr="review.filter.stale">失効</b>。各グループは状態と行によって示され、行は <code>ページ:行</code>（ページのラベル、行の番号）の形で表されます。複数のグループを選択して（<kbd>Ctrl</kbd>、<kbd>Shift</kbd>）、<b class="ui" data-tr="review.validate.selected">選択内容を承認…</b>を実行できます。</p>
+<p>右側のパネルの<b class="ui" data-tr="review.queue.label">確認</b>のメニューでグループを絞り込みます：<b class="ui" data-tr="review.filter.all">すべてのグループ</b>、<b class="ui" data-tr="review.filter.pending">要確認</b>、<b class="ui" data-tr="review.filter.validated">承認済み</b>、<b class="ui" data-tr="review.filter.absences">確定した欠落</b>、<b class="ui" data-tr="review.filter.stale">失効</b>。各グループは状態と行によって示され、行は <code>ページ:行</code>（ページのラベル、行の番号）の形で表されます。同じページで続く行はまとめて表示され（<code>2v:45–47</code>）、項目のツールチップにはすべての行が示されます。複数のグループを選択して（<kbd>Ctrl</kbd>、<kbd>Shift</kbd>）、<b class="ui" data-tr="review.validate.selected">選択内容を承認…</b>を実行できます。</p>
 <p><b class="ui" data-tr="review.recalculate.next">局所再計算…</b>は、選んだアンカーに続く区間だけについて提案をやり直します。たとえばアンカーを追加した後に使います。</p>
 <h3 id="absences">確定した欠落</h3>
 <p>一方の伝本の行に、もう一方の伝本で対応するものがない場合は、それらの行を片側だけで選択し、<b class="ui" data-tr="alignment.action.more">その他の操作</b> → <b class="ui" data-tr="exception.action.confirm">選択した行の欠落を確定（Ctrl+Shift+A）</b>を実行します。それらの行は「未対応」ではなくなり、赤で表示されます。<b class="ui" data-tr="exception.action.revoke">一覧から選択した欠落を解除</b>は、<b class="ui" data-tr="review.filter.absences">確定した欠落</b>フィルターで選んだ欠落を取り消します。</p>
@@ -223,7 +226,7 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <li><b class="ui" data-tr="stream.window.action">読書順と区間…</b>は、領域分割から正しい順序が得られない場合に、伝本のページ、領域（段）、行の順序を修正し、アンカー間の区間を表示します。</li>
 <li><b class="ui" data-tr="progress.legacy.geometry">旧幾何学的補間（互換性）</b>と<b class="ui" data-tr="progress.legacy.residual">旧残余行補完（互換性）</b>は以前の方法で、それらを使っていたプロジェクトのために残されています。</li>
 </ul>
-<p><b class="ui" data-tr="alignment.tab.text">テキスト表示（任意）</b>タブには、二つの伝本の行がテキストで表示されます。コマンドは、表示中のタブでの選択に作用します。</p>
+<p><b class="ui" data-tr="alignment.view.text">テキスト表示</b>ボタンを押すと、二つの伝本の行がテキストで表示されます。もう一度押すと画像に戻ります。コマンドは、表示中のビューでの選択に作用します。</p>
 
 <h2 id="etape4">10. ステップ 4：完了と書き出し</h2>
 <p><b class="ui" data-tr="ui.final.refresh">概要を更新</b>は、伝本と同期の概要を示し、変更された行や見つからないファイルを報告します。</p>
@@ -348,14 +351,15 @@ ul,ol{padding-left:1.4em}.toc a{text-decoration:none}
 <tr><td><kbd>F1</kbd></td><td>どのウィンドウからでもヘルプを開く（同期ウィンドウでは、その節を開く）。</td></tr>
 <tr><td><kbd>Ctrl+S</kbd> / <kbd>Ctrl+O</kbd> / <kbd>Ctrl+N</kbd></td><td>メインウィンドウで：保存、開く、新規プロジェクト。</td></tr>
 <tr><td><kbd>Enter</kbd></td><td>一覧では、ダブルクリックと同じ（編集画面を開く、ページを表示する、グループに移動する）。フォーカスのないボタンを Enter で押すことはありません。確認の問いでは「いいえ」が既定です。</td></tr>
-<tr><td><kbd>Esc</kbd></td><td>何も適用せずにウィンドウを閉じる。伝本の編集画面や対象範囲に変更がある場合は、まず破棄するかどうかを尋ねます。</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>何も適用せずにウィンドウを閉じる。伝本の編集画面や対象範囲に変更がある場合は、まず破棄するかどうかを尋ねます。同期ウィンドウの集中モードでは、<kbd>Esc</kbd> はまずこのモードを終了します。</td></tr>
 <tr><td><kbd>Ctrl+Enter</kbd></td><td><b class="ui" data-tr="alignment.action.link_lines">行を関連付ける</b>（選択した行）。</td></tr>
 <tr><td><kbd>Ctrl+Shift+A</kbd></td><td>選択した行の欠落を確定。</td></tr>
 <tr><td><kbd>F8</kbd> / <kbd>Shift+F8</kbd></td><td>一覧の次 / 前のグループ。</td></tr>
 <tr><td><kbd>Alt+V</kbd></td><td><b class="ui" data-tr="review.validate.next">承認して次へ</b>。</td></tr>
+<tr><td><kbd>F11</kbd></td><td>同期ウィンドウ：集中モード（画像だけを画面全体に表示）。もう一度 <kbd>F11</kbd> または <kbd>Esc</kbd> で戻ります。</td></tr>
 <tr><td>クリック / <kbd>Ctrl</kbd>+クリック / <kbd>Shift</kbd>+クリック</td><td>行を選択 / 行を追加または除外 / 連続する行を選択。</td></tr>
 <tr><td>ダブルクリック、ホイール</td><td>行を拡大。拡大縮小。</td></tr>
 <tr><td><kbd>Ctrl+F</kbd>, <kbd>F3</kbd> / <kbd>Shift+F3</kbd></td><td>ヘルプ内：検索、次 / 前の一致。</td></tr>
 </table>
-<p id="raccourcis-mac"><strong>Mac の場合</strong> macOS では、このヘルプとインターフェースはショートカットを Mac の書き方で表示します。⌘（Command）が Ctrl、⌥（Option）が Alt、⇧ が Shift の代わりとなり、Ctrl を押しながらのクリックは ⌘ を押しながらのクリックになります。ほとんどの Mac ではファンクションキーに fn キーが必要なため、それぞれに代わりのショートカットがあります（ヘルプは ⌘?、ヘルプ内の検索は ⌘G と ⇧⌘G、要確認のグループの移動は ⌘↓ と ⌘↑）。ファンクションキーもそのまま使えます。macOS では ⌥ と文字キーで記号が入力されるため、<b class="ui" data-tr="review.validate.next">承認して次へ</b> は ⌥⌘V です。Windows と Linux では何も変わりません。</p>
+<p id="raccourcis-mac"><strong>Mac の場合</strong> macOS では、このヘルプとインターフェースはショートカットを Mac の書き方で表示します。⌘（Command）が Ctrl、⌥（Option）が Alt、⇧ が Shift の代わりとなり、Ctrl を押しながらのクリックは ⌘ を押しながらのクリックになります。ほとんどの Mac ではファンクションキーに fn キーが必要なため、それぞれに代わりのショートカットがあります（ヘルプは ⌘?、ヘルプ内の検索は ⌘G と ⇧⌘G、要確認のグループの移動は ⌘↓ と ⌘↑、集中モードは ⇧⌘F）。ファンクションキーもそのまま使えます（ただし集中モードのキーは、macOS がデスクトップの表示に使います）。macOS では ⌥ と文字キーで記号が入力されるため、<b class="ui" data-tr="review.validate.next">承認して次へ</b> は ⌥⌘V です。Windows と Linux では何も変わりません。</p>
 </body></html>
