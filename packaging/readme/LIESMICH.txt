@@ -99,6 +99,9 @@ gewählten Sprache („Sprache“).
 
 KOMPONENTEN
 -----------
+Varians-Synchro ist freie Software unter der GNU GPL, Version 3 oder (nach
+Ihrer Wahl) jeder späteren Version; ihr Text steht in licences/GPL-3.0.txt.
+
 Varians-Synchro wird geliefert mit: Python (PSF-Lizenz); Qt und PySide6
 (LGPL v3: eigene, austauschbare Bibliotheken; Quellen unter
 https://code.qt.io); certifi (MPL 2.0); unter Linux Bibliotheken des
