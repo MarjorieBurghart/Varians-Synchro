@@ -14,6 +14,7 @@
 - [Internationalisation](docs/developer/INTERNATIONALISATION.md) : catalogues, `tr`, aide en sept langues.
 - [Portabilité](docs/developer/PORTABILITE.md) : installation sous Windows, macOS, Linux.
 - [Version prête à l'emploi](packaging/LISEZMOI.md) : construction par PyInstaller, vérification `--self-test`, publication avec chaque release.
+- [Code signing policy](docs/CODE_SIGNING_POLICY.md) : politique de signature de la version prête à l'emploi (SignPath Foundation), rôles, confidentialité.
 - [Red team](docs/RED_TEAM.md) : faiblesses trouvées avant publication, décisions, corrections et limites connues.
 
 **Historique** : [`CHANGELOG.md`](CHANGELOG.md) résume chaque version ; les anciennes notes de livraison (journaux, recettes, anciens guides) sont dans l'historique Git, recensées dans [`docs/HISTORIQUE.md`](docs/HISTORIQUE.md).

@@ -51,3 +51,7 @@ Les tests de l'interface pilotent les fenêtres Qt (sans écran : `QT_QPA_PLATFO
 ## Licence
 
 Varians-Synchro est un logiciel libre, distribué sous la licence GNU GPL, version 3 ou (à votre choix) toute version ultérieure : voir [LICENSE](LICENSE). Les composants livrés avec la version prête à l'emploi (Python, Qt et PySide6, certifi…) gardent leur propre licence ; leurs textes sont dans `packaging/licences/` et le LISEZMOI des archives les nomme.
+
+## Code signing policy
+
+Politique de signature de la version prête à l'emploi, condition de la signature gratuite de SignPath Foundation : voir [docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md) (rôles de l'équipe, ce qui est signé, confidentialité).
