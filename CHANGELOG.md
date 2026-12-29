@@ -1,3 +1,7 @@
+## Non publié
+
+- Windows : `Varians-Synchro.exe` porte son nom et sa version (ressource VERSIONINFO : nom du produit, version du produit et du fichier, nom de fichier d'origine, licence), qu'exige la signature par SignPath ; la construction refuse l'archive Windows si l'exécutable ne les porte pas (`packaging/windows_version.py`, `packaging/build.py`).
+
 ## V0.8.6.5 — licence libre et politique de signature (29/12/2026)
 
 - Licence : Varians-Synchro est un logiciel libre, distribué sous la licence GNU GPL, version 3 ou (au choix) toute version ultérieure. Le texte est à la racine du dépôt (`LICENSE`, que GitHub reconnaît) et dans le dossier `licences` des archives ; le README, les sept LISEZMOI des archives et l'aide (« Installer et lancer ») le disent, dans les sept langues. Une licence approuvée par l'OSI permet de demander la signature gratuite de SignPath Foundation (plus d'avertissement « Windows a protégé votre ordinateur ») ; la GPL figure aussi parmi les licences autorisées pour le code des administrations françaises. Les composants livrés gardent leur propre licence.
