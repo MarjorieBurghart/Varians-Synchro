@@ -1,7 +1,8 @@
-## Non publié
+## V0.8.6.5 — licence libre et politique de signature (29/12/2026)
 
 - Licence : Varians-Synchro est un logiciel libre, distribué sous la licence GNU GPL, version 3 ou (au choix) toute version ultérieure. Le texte est à la racine du dépôt (`LICENSE`, que GitHub reconnaît) et dans le dossier `licences` des archives ; le README, les sept LISEZMOI des archives et l'aide (« Installer et lancer ») le disent, dans les sept langues. Une licence approuvée par l'OSI permet de demander la signature gratuite de SignPath Foundation (plus d'avertissement « Windows a protégé votre ordinateur ») ; la GPL figure aussi parmi les licences autorisées pour le code des administrations françaises. Les composants livrés gardent leur propre licence.
 - Politique de signature (« Code signing policy », `docs/CODE_SIGNING_POLICY.md`), condition de la signature gratuite de SignPath Foundation : ce qui est signé (le programme Windows des versions prêtes à l'emploi), les rôles (Marjorie Burghart, seule personne de l'équipe, relit et fusionne les PR proposées par un assistant IA et approuve chaque signature) et la confidentialité (le réseau ne sert qu'aux manifestes et images IIIF dont l'utilisateur donne l'adresse). Le README y renvoie. Rien n'est encore signé : la demande à SignPath reste à faire.
+- Version 0.8.6.5 (`core.VERSION`).
 
 ## V0.8.6.4 — fenêtre de synchronisation : les manuscrits d'abord (16/12/2026)
 
