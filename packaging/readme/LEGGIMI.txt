@@ -96,6 +96,10 @@ Mac: ⌘?), nella lingua scelta in alto nella finestra ("Lingua").
 
 COMPONENTI
 ----------
+Varians-Synchro è software libero, distribuito secondo la licenza GNU GPL,
+versione 3 o (a vostra scelta) qualsiasi versione successiva; il testo si
+trova in licences/GPL-3.0.txt.
+
 Varians-Synchro include: Python (licenza PSF); Qt e PySide6 (LGPL v3:
 librerie distinte, sostituibili; sorgenti su https://code.qt.io); certifi
 (MPL 2.0); su Linux, librerie del sistema di compilazione (per esempio

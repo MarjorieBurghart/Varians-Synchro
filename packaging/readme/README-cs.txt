@@ -94,6 +94,10 @@ nahoře v okně („Jazyk“).
 
 SOUČÁSTI
 --------
+Varians-Synchro je svobodný software šířený pod licencí GNU GPL verze 3 nebo
+(podle vaší volby) jakékoli pozdější verze; její text je v
+licences/GPL-3.0.txt.
+
 Varians-Synchro obsahuje: Python (licence PSF); Qt a PySide6 (LGPL v3:
 samostatné, nahraditelné knihovny; zdrojové kódy na https://code.qt.io);
 certifi (MPL 2.0); v Linuxu knihovny systému, na kterém byl program
