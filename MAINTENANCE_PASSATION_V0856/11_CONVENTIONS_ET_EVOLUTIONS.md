@@ -36,6 +36,7 @@
 - Historique : `CHANGELOG.md` (un résumé par version) et l'historique Git ; les anciennes notes de livraison sont recensées dans [`docs/HISTORIQUE.md`](../docs/HISTORIQUE.md). Ne plus ajouter de fichier de notes à la racine ; ne jamais réécrire rétroactivement des rapports anciens comme s'ils appartenaient à la version présente.
 - Intégrité des fichiers : l'historique Git du dépôt (les anciennes listes `MANIFEST_SHA256.json` et `SHA256SUMS.txt` ont été retirées).
 - Distribution : fournir l'archive source **et** le dossier autonome ; l'archive ZIP n'est pas un installateur signé ni un exécutable autonome.
+- Politique de signature : [`docs/CODE_SIGNING_POLICY.md`](../docs/CODE_SIGNING_POLICY.md), condition de la signature gratuite de SignPath Foundation (rôles, ce qui est signé, confidentialité). Le README et la description de chaque release y renvoient sous le titre « Code signing policy ». Elle est à revoir si Varians-Synchro se met à contacter le réseau sans que l'utilisateur le demande (vérification de mise à jour, par exemple).
 
 ## Règles d'acceptation
 
